@@ -65,11 +65,16 @@ class Tabuleiro {
         return null
     }
 
+    private fun passo(origem: Int, destino: Int): Int {
+        if (destino > origem) return 1
+        if (destino < origem) return -1
+        return 0
+    }
+
     // Só chamamos esta função depois de confirmar a geometria da jogada.
     private fun caminhoLivre(peca: Peca, x: Int, y: Int): Boolean {
-        // Em cada eixo avançamos uma casa (+1), recuamos (-1) ou ficamos (0).
-        val passoX = (x - peca.posicaoX).coerceIn(-1, 1)
-        val passoY = (y - peca.posicaoY).coerceIn(-1, 1)
+        val passoX = passo(peca.posicaoX, x)
+        val passoY = passo(peca.posicaoY, y)
         var coluna = peca.posicaoX + passoX
         var linha = peca.posicaoY + passoY
         while (coluna != x || linha != y) {

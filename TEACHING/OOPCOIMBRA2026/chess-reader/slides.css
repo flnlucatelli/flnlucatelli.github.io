@@ -1,0 +1,42 @@
+#slide-content{container-type:inline-size}
+.chess-page{box-sizing:border-box;aspect-ratio:16/9;width:100%;padding:2.1% 4.07% 1.5%;display:flex;flex-direction:column;background:#f8f7f3;color:#172c3d;font-family:Arial,"Liberation Sans",sans-serif}
+.chess-page .chess-overline{font:700 1.12cqw/1.15 Arial,"Liberation Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#126e72;margin:0}
+.chess-page .chess-title{font:700 3.08cqw/1.1 Arial,"Liberation Sans",sans-serif;letter-spacing:-.025em;color:inherit;margin:1.2cqw 0 3.2cqw}
+.chess-middle{display:grid;grid-template-columns:minmax(0,1.88fr) minmax(0,1fr);gap:2.4cqw;align-items:start}
+.chess-file{font:600 1.12cqw/1.3 Arial,"Liberation Sans",sans-serif;color:#526575;margin:0 0 .45cqw}
+.chess-listing{background:#eef1f0;border:1px solid #d8dfe0;border-left:3px solid #126e72;padding:.7cqw .65cqw;--code-scale:1;font:400 calc(1.55cqw * var(--code-scale))/1.3 "Liberation Mono",Consolas,monospace}
+.chess-line{display:grid;grid-template-columns:2.6cqw minmax(0,1fr);min-height:1.3em}
+.chess-line-number{color:#798b94;font:inherit;text-align:right;padding-right:.9cqw;user-select:none}
+.chess-line code{white-space:pre;color:#172c3d;font:inherit;background:transparent;padding:0}
+.chess-keyword{color:#70458f;font-weight:600}.chess-literal{color:#905027}.chess-comment{color:#526575}
+.chess-page .chess-lead{font:400 1.65cqw/1.33 Arial,"Liberation Sans",sans-serif;margin:1.7cqw 0 0;color:#172c3d}
+.chess-task{margin-top:2.2cqw}.chess-task p{font:400 1.7cqw/1.3 Arial,"Liberation Sans",sans-serif;margin:.5cqw 0;color:#172c3d}
+.chess-page code:not(.chess-line code){font-family:Consolas,"Liberation Mono",monospace;font-size:.92em}
+.chess-foot{display:flex;align-items:end;justify-content:space-between;gap:1em;color:#526575;margin-top:auto;padding-top:1.3cqw;font:400 1.06cqw/1.15 Arial,"Liberation Sans",sans-serif}
+.chess-cover{background:#172c3d;color:#fff;padding:6% 5% 5%}
+.chess-cover .chess-overline{color:#a5d2c9;font-size:1.5cqw}
+.chess-cover .chess-title{margin:6.4cqw 0 6.7cqw;font-size:4.7cqw;line-height:1.17}
+.chess-subtitle{font:400 2.5cqw/1.25 Arial,"Liberation Sans",sans-serif;color:#d9e5e9;margin:0}
+.chess-cover-author{margin-top:auto;color:#fff;font:400 1.8cqw/1.45 Arial,"Liberation Sans",sans-serif}
+.chess-year{color:#a5d2c9;font-size:1.6cqw}
+.chess-code-source .code-block pre,.complete-code>.solution-details .code-block pre{max-height:68vh;overflow:auto}
+.complete-code>.solution-details{margin-top:1.2rem}
+.reader-main .complete-code .solution-details summary,.reader-main .reading-pane .solution-details summary{cursor:pointer}
+@container (max-width:570px){
+  .chess-page{aspect-ratio:auto;min-height:0;padding:1.1rem .9rem 1rem}
+  .chess-page .chess-overline{font-size:.65rem}
+  .chess-page .chess-title{font-size:1.45rem;margin:.65rem 0 1rem}
+  .chess-middle{display:flex;flex-direction:column;gap:.8rem}
+  .chess-source{width:100%;min-width:0}
+  .chess-file{font-size:.72rem;margin-bottom:.26rem}
+  .chess-listing{font-size:.75rem;padding:.55rem .4rem;overflow:auto}
+  .chess-line{grid-template-columns:1.4rem max-content}
+  .chess-line-number{padding-right:.45rem}
+  .chess-page .chess-lead,.chess-task p{font-size:.95rem;line-height:1.42;margin:0}
+  .chess-task{margin-top:1.1rem}.chess-task p{margin-top:.3rem}
+  .chess-foot{font-size:.64rem;padding-top:1.3rem}
+  .chess-cover{min-height:17rem;padding:1.4rem}
+  .chess-cover .chess-title{font-size:2.2rem;margin:2rem 0 .65rem}
+  .chess-cover .chess-subtitle{font-size:1rem}
+  .chess-cover-author{font-size:.9rem;padding-top:1.5rem}.chess-year{font-size:.8rem}
+}
