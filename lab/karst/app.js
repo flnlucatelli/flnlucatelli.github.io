@@ -237,6 +237,16 @@ select.addEventListener("change", () => {
   const chosen = examples.find(example => example.id === select.value);
   if (chosen) choose(chosen);
 });
+for (const link of document.querySelectorAll("a[data-example]")) {
+  link.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const example = examples.find(item => item.id === link.dataset.example);
+    if (!example) return;
+    select.value = example.id;
+    choose(example);
+    editor.focus({ preventScroll: true });
+  });
+}
 editor.addEventListener("input", () => { drawEditor(); afterEdit(); });
 editor.addEventListener("compositionstart", () => { composing = true; afterEdit(); });
 editor.addEventListener("compositionend", () => { composing = false; drawEditor(); afterEdit(); });

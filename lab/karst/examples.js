@@ -67,5 +67,19 @@ arrow loss(x : Weights) : Score =
 
 loss((0,0); 1);
 eval loss((1,2));`
+  },
+  {
+    id: "mix",
+    title: "An arrow between two triples",
+    file: "mix.tgt",
+    note: "Inspect the separate choices of point carrier and linear space at each end of the arrow.",
+    source: `type Line = (Q, Q, id);
+type Probe = (Q, Q[2], id);
+
+arrow mix(x : Line) : Probe =
+  x + 1 | w => fst(w) + 2*snd(w);
+
+eval mix(3);
+mix(3; (4,5));`
   }
 ];

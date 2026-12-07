@@ -10,6 +10,7 @@
   <link rel="icon" href="../karst/mark.svg" type="image/svg+xml">
   <link rel="license" href="../karst/runtime/NOTICE.txt">
   <link rel="stylesheet" href="../karst/style.css">
+  <link rel="stylesheet" href="./guide.css">
   <script type="module" src="../karst/app.js"></script>
 </head>
 <body>
@@ -17,7 +18,7 @@
   <header class="masthead">
     <div class="wrap masthead-inner">
       <div class="signature"><img src="../karst/mark.svg" width="30" height="30" alt=""><span>Fernando Lucatelli Nunes</span></div>
-      <a class="guide-link" href="#reference"><span aria-hidden="true" class="book-icon"></span> Language notes</a>
+      <a class="guide-link" href="#reference"><span aria-hidden="true" class="book-icon"></span> Syntax and semantics</a>
     </div>
   </header>
 
@@ -26,7 +27,7 @@
       <div class="intro-copy">
         <h1 id="title">KLEI</h1>
         <p class="expansion">Karoubi Language with Explicit Idempotents</p>
-        <p class="intro-blurb">An executable language for points, linear maps and idempotents.</p>
+        <p class="intro-blurb">A language for <span class="model-name">Kar(Copow(Vect<sub>ℚ</sub><sup>op</sup>))</span>. Points move forwards and rational linear maps act in the opposite direction.</p>
       </div>
       <figure class="map-figure" aria-label="An arrow from (X,V) to (Y,W) sends points from X to Y by f, and at x sends vectors from W to V by L sub x.">
         <div class="diagram" aria-hidden="true">
@@ -91,26 +92,59 @@
     </section>
 
     <section id="reference" class="reference" aria-labelledby="reference-title">
-      <h2 id="reference-title">Language notes</h2>
-      <div class="notes">
-        <article>
-          <h3>Declare an object</h3>
-          <p>An object is a triple <code>(X, V, e)</code>. Choose a carrier of points, a rational vector space and an idempotent. For example, <code>(Q, Q[2], id)</code> has rational points and two linear coordinates.</p>
-        </article>
-        <article>
-          <h3>Write an arrow</h3>
-          <p>In <code>arrow f(x : A) : B = t | w =&gt; s;</code>, the term <code>t</code> computes the output point. At that input, <code>s</code> sends a vector from the space of <code>B</code> to the space of <code>A</code>.</p>
-        </article>
-        <article>
-          <h3>Observe a computation</h3>
-          <p><code>eval f(x);</code> displays the point. <code>f(x; w);</code> displays the point and the linear result for <code>w</code>. In <code>g . f</code> the point goes through <code>f</code> first. Linear inputs pass through the maps in the opposite order.</p>
-        </article>
+      <h2 id="reference-title">Syntax and semantics</h2>
+      <div class="reader-grid">
+        <nav class="reader-nav" aria-label="Language reference">
+          <a href="#first-arrow">Read an arrow</a>
+          <a href="#objects">Objects and projectors</a>
+          <a href="#arrows">Morphisms</a>
+          <a href="#type-formers">Type formation</a>
+          <a href="#evaluation">Evaluation</a>
+        </nav>
+        <div class="reader-body">
+          <section id="first-arrow">
+            <h3>Read an arrow</h3>
+            <p>Here are two types with the same rational points and different linear spaces. The first clause of <code>mix</code> sends a point forwards. At that point, the second sends a vector backwards. You choose both clauses.</p>
+            <pre class="sample" aria-label="KLEI program"><code>type Line = (Q, Q, id);
+type Probe = (Q, Q[2], id);
+
+arrow mix(x : Line) : Probe =
+  x + 1 | w =&gt; fst(w) + 2*snd(w);
+
+eval mix(3);
+mix(3; (4,5));</code></pre>
+            <p>The point at <code>3</code> is <code>4</code>. The second query supplies the vector <code>(4,5)</code> in the linear space of <code>Probe</code>. Its image in the linear space of <code>Line</code> is <code>4 + 2*5 = 14</code>. Changing the coefficient in the second clause changes this answer independently of the point map.</p>
+            <a class="example-link" data-example="mix" href="#playground-title">Open this example in the playground</a>
+          </section>
+          <section id="objects">
+            <h3>Objects and projectors</h3>
+            <p>An object <span class="math">(X, V, e)</span> consists of a set of points, a rational vector space and an ambient endomorphism with <span class="math">e ∘ e = e</span>. The declaration <code>type Probe = (Q, Q[2], id);</code> chooses the identity projector. The point carrier <code>Q</code> leaves the choice of linear space entirely to you.</p>
+            <p>One can also give an idempotent on an existing object. For example, on <code>(Unit, Q[2], id)</code>, the linear map <span class="math">(u, v) ↦ (u + v, 0)</span> is idempotent. If <code>p</code> is the corresponding arrow, <code>type Image = split p;</code> makes its splitting a type. Applying <code>identity[Image]</code> to the ambient coordinates <code>(4,5)</code> returns <code>(9,0)</code>.</p>
+            <a class="example-link" data-example="projector" href="#playground-title">Open the projector example</a>
+          </section>
+          <section id="arrows">
+            <h3>Morphisms</h3>
+            <p>In <span class="math">Copow(Vect<sub>ℚ</sub><sup>op</sup>)</span>, an arrow from <span class="math">(X, V)</span> to <span class="math">(Y, W)</span> consists of a function <span class="math">f : X → Y</span> and a linear map <span class="math">L<sub>x</sub> : W → V</span> for each <span class="math">x ∈ X</span>. If a second arrow has components <span class="math">(g, M)</span>, their composite <code>g . f</code> sends <span class="math">x</span> to <span class="math">g(f(x))</span> and acts on vectors by <span class="math">L<sub>x</sub> ∘ M<sub>f(x)</sub></span>.</p>
+            <p>For objects with projectors <span class="math">e</span> and <span class="math">d</span>, a Karoubi morphism <span class="math">h</span> satisfies <span class="math">h = d ∘ h ∘ e</span>. Given raw clauses <span class="math">k</span> in an <code>arrow</code> declaration, the interpreter assigns the meaning <span class="math">d ∘ k ∘ e</span>. Hence the declared arrow respects both projectors whenever the stated idempotence laws hold. The identity on <span class="math">(X, V, e)</span> is <span class="math">e</span> itself.</p>
+            <p>The linear clause is checked in its own language. It allows linear combinations of the input vector with coefficients computed from the point. A clause such as <code>w =&gt; w*w</code> is rejected.</p>
+          </section>
+          <section id="type-formers">
+            <h3>Type formation</h3>
+            <dl class="syntax-list">
+              <div><dt><code>Q[n]</code></dt><dd>An <i>n</i>-tuple of rationals. It can occur in the point carrier or the linear space of a triple.</dd></div>
+              <div><dt><code>A * B</code></dt><dd>A product has a pair of points and a pair of linear inputs. Its projector applies the two projectors componentwise.</dd></div>
+              <div><dt><code>A + B</code></dt><dd>A point is tagged <code>left(x)</code> or <code>right(y)</code>. The common linear space holds both coordinates. The projector retains the active summand and zeros the other one. <a data-example="coproduct" href="#playground-title">Try the coproduct</a>.</dd></div>
+              <div><dt><code>A -&gt; B</code></dt><dd>A function can be applied at a point of <code>A</code>. Its linear input is a finite sum of weighted calls such as <code>calls [2 =&gt; 3, 5 =&gt; -1]</code>. <a data-example="calls" href="#playground-title">Try a higher-order map</a>.</dd></div>
+            </dl>
+          </section>
+          <section id="evaluation">
+            <h3>Evaluation and checking</h3>
+            <p><code>typeof f;</code> displays the type of a named arrow. <code>eval f(x);</code> asks for its point. <code>f(x; w);</code> asks for both its point and the result of applying its linear map to <code>w</code>. A <code>map</code> built from existing arrows inherits their linear action by composition, pairing or another structural operation.</p>
+            <p>The interpreter checks declarations in order. It checks both arms of a conditional and evaluates the selected one. Point expressions are evaluated on demand, and local point bindings share their results. Running the editor starts a fresh session for the whole program.</p>
+            <p>The built-in <code>id</code> is available for every carrier. For a user-defined projector the checker tests the point equation at every enumerable point and the linear equation on a finite basis when these are available. On an infinite carrier such as <code>Q</code>, a general projector requires a proof from the programmer. Writing <code>type Image = assume split p;</code> records that assumption.</p>
+          </section>
+        </div>
       </div>
-      <details id="evaluation" class="evaluation">
-        <summary>How are programs evaluated?<span aria-hidden="true" class="summary-sign"></span></summary>
-        <p>The interpreter checks declarations in order, including both clauses of each arrow and both branches of a conditional. Point expressions are evaluated on demand. A local <code>let</code> shares the value it computes, and a conditional evaluates the selected branch. At an input <code>x</code>, an arrow gives a point and a linear map. A point query asks for the point. Supplying <code>w</code> also asks for the result of applying that linear map to <code>w</code>.</p>
-        <p>One check can itself require computation. To verify a finite projector, the interpreter evaluates its action on the available points and basis vectors. Each time the playground runs, it starts a fresh session for the text in the editor.</p>
-      </details>
     </section>
   </main>
 </body>
