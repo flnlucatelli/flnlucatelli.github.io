@@ -1,0 +1,15 @@
+KARST · Browser interpreter
+
+The playground runs the Haskell kar-target interpreter compiled to WebAssembly.
+target.wasm and target.wasm.gz contain the same executable. The latter is its
+gzip-compressed representation for browsers supporting native decompression.
+
+The accompanying relink.zip contains the compiled application object files,
+instructions for rebuilding the module, and the notices for the Haskell, GHC,
+GNU MP and WASI libraries used by the executable. Use this archive to relink
+the interpreter with a modified library.
+
+This program uses the GNU MP Library under the GNU Lesser General Public
+License, version 3 or later. See the license texts and source information in
+relink.zip. The GHC project maintains the corresponding sources and patches:
+https://gitlab.haskell.org/ghc/gmp-tarballs/-/tree/01149ce3471128e9fe0feca607579981f4b64395
