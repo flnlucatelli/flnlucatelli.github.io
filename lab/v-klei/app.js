@@ -236,18 +236,32 @@ for (const example of examples) {
 select.value = current.id;
 select.addEventListener("change", () => {
   const chosen = examples.find(example => example.id === select.value);
-  if (chosen) choose(chosen);
+  if (!chosen) return;
+  choose(chosen);
+  const url = new URL(location.href);
+  url.searchParams.set("example", chosen.id);
+  history.replaceState(null, "", url);
 });
 for (const link of document.querySelectorAll("a[data-example]")) {
   link.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const example = examples.find(item => item.id === link.dataset.example);
     if (!example) return;
+    event.preventDefault();
     select.value = example.id;
     choose(example);
+    history.pushState(null, "", link.href);
+    byId("playground-title").scrollIntoView();
     editor.focus({ preventScroll: true });
   });
 }
+window.addEventListener("popstate", () => {
+  const id = new URLSearchParams(location.search).get("example");
+  const example = examples.find(item => item.id === id) || examples[0];
+  if (current === example) return;
+  select.value = example.id;
+  choose(example);
+});
 editor.addEventListener("input", () => { drawEditor(); afterEdit(); });
 editor.addEventListener("compositionstart", () => { composing = true; afterEdit(); });
 editor.addEventListener("compositionend", () => { composing = false; drawEditor(); afterEdit(); });

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#172a40"><title>The finite table semantics · P-KLEI studio</title><style>:root{
+  color-scheme:light;--ink:#172a40;--muted:#4f6073;--blue:#193853;--copper:#88431d;
+  --copper-light:#f4e8da;--paper:#f9f8f4;--panel:#fff;--line:#cfcec8;--wash:#edf2f3;
+  --serif:Georgia,Cambria,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--copper);text-underline-offset:3px} button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #a95726;outline-offset:3px} [hidden]{display:none!important}
+.skip{position:absolute;background:white;left:1rem;top:-5rem;z-index:9;padding:.6rem}.skip:focus{top:.4rem}
+header{color:#fff;background:var(--ink);border-bottom:3px solid #c69462}
+.head{max-width:1610px;margin:auto;min-height:67px;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem clamp(1rem,3.5vw,3.4rem)}
+.brand{display:inline-flex;gap:.78rem;align-items:center;color:white;text-decoration:none;letter-spacing:.025em;font-weight:600}
+.mark{width:32px;height:33px;display:grid;place-items:center;color:#f3d3ac;border:1px solid #bdab96;font:italic 26px/1 var(--serif)}
+.author{font-size:.86rem;color:#dce3e9}.shell{display:grid;grid-template-columns:185px minmax(0,1fr);max-width:1610px;margin:auto;gap:clamp(1.2rem,3vw,3rem);padding:2rem clamp(1rem,3.5vw,3.4rem) 3rem}
+nav{border-right:1px solid var(--line);padding-right:1rem}nav h2{font:.68rem/1.4 var(--sans);font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:1.5rem 0 .4rem .6rem}nav h2:first-of-type{margin-top:.28rem}
+nav a{color:var(--ink);display:block;padding:.32rem .58rem;text-decoration:none;font-size:.88rem;border-left:2px solid transparent}nav a:hover{background:#f0eee7}nav a[aria-current=page]{background:var(--copper-light);border-color:var(--copper);color:#6b3114;font-weight:650}
+.nav-mobile{display:none}main{min-width:0}h1{font:normal clamp(2.5rem,4vw,3.65rem)/1.05 var(--serif);letter-spacing:-.048em;margin:0 0 .68rem}h2{font:normal 1.6rem/1.22 var(--serif);margin:1.4rem 0 .65rem;letter-spacing:-.02em}.intro{color:var(--muted);margin:0 0 1.65rem;max-width:76ch}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,198px),1fr));gap:.7rem;margin-bottom:1.45rem}.card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-top:2px solid #b17042;border-radius:.25rem;padding:1rem 1.1rem}.card:hover,.card:focus-visible{border-color:var(--copper)}.card strong{display:block;color:var(--ink);font:normal 1.5rem var(--serif);margin-bottom:.3rem}.card span{color:var(--muted);font-size:.91rem}.toolbar{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.75rem 1rem;margin:0 0 .95rem}.field{display:flex;flex-direction:column;font-weight:640;font-size:.8rem;gap:.2rem;color:var(--muted)}.field select{font-size:.925rem;font-weight:450;max-width:100%;background:white;border:1px solid var(--line);padding:.44rem .65rem;border-radius:.25rem;min-height:37px}
+.run{border:none;border-radius:.3rem;min-height:38px;background:var(--blue);color:white;font-weight:620;cursor:pointer;font-size:.92rem;padding:.5rem 1.25rem}.run:disabled{opacity:.55;cursor:wait}.live{font-size:.86rem;color:var(--muted);display:inline-flex;gap:.3rem;align-items:center;min-height:38px}.live input{width:16px;height:16px;accent-color:var(--blue)}
+.panels{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);display:grid;border:1px solid var(--line);border-radius:.35rem;background:#fff;overflow:hidden}.panel{display:flex;flex-direction:column;min-width:0}.panel+.panel{border-left:1px solid var(--line);background:var(--wash)}.panelbar{display:flex;align-items:center;justify-content:space-between;min-height:44px;border-bottom:1px solid var(--line);padding:.42rem .85rem}.panelbar h2{font:650 .85rem/1.45 var(--sans);margin:0}.panelbar button,.carry{color:var(--copper);font-size:.85rem;font-weight:630}.panelbar button{background:none;border:0;text-decoration:underline;cursor:pointer;padding:.2rem .1rem}.panelbar button:disabled{color:var(--muted);text-decoration:none;opacity:.65;cursor:default}
+textarea{padding:.9rem;width:100%;border:0;background:transparent;resize:vertical;min-height:355px;flex:1;tab-size:2;font:.91rem/1.6 var(--mono);color:var(--ink)}textarea:focus-visible{outline-offset:-3px}pre{overflow-wrap:anywhere;white-space:pre-wrap;font:.88rem/1.6 var(--mono);margin:0;max-height:65vh;overflow:auto}#result{padding:.9rem;min-height:95px}.probe{padding:.5rem .85rem .7rem;border-top:1px solid var(--line);background:#fff}.probe label{font-weight:650;color:var(--muted);font-size:.75rem;display:block;margin-bottom:.25rem}.probe input{font:.84rem/1.5 var(--mono);min-height:32px;width:100%;border:1px solid var(--line);border-radius:.2rem;padding:.3rem .45rem}
+.response{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:.65rem}#status{font-size:.84rem;color:var(--muted);margin:0}#status[data-state=error]{color:#8a301c}.passing{display:flex;gap:1rem;align-items:baseline}
+.help{padding-top:.8rem;margin:.9rem 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}.help a{font-size:.88rem}
+article{max-width:80ch;font:1.06rem/1.65 var(--serif)}article h2{font-size:1.7rem}article h3{font:600 1.09rem var(--sans);margin:1.65rem 0 .45rem}article p{margin:.65rem 0 1rem}article li{padding:.1rem 0}article pre{padding:.7rem .9rem;background:#f1f1ed;border:1px solid var(--line);border-radius:.3rem}article code{font-family:var(--mono);font-size:.86em}article table{font-family:var(--sans);font-size:.9rem;border-collapse:collapse}article td,article th{padding:.4rem .6rem;text-align:left;border-bottom:1px solid var(--line)}article math[display=block]{max-width:100%;overflow:auto;padding:.25rem 0}details.runtime{margin:1.25rem 0 0;font:.78rem var(--sans);color:var(--muted)}.runtime pre{font-size:.75rem;padding:1rem;max-height:13rem}
+@media(max-width:950px){.shell{grid-template-columns:147px minmax(0,1fr);gap:1.1rem}nav{padding-right:.5rem}.panels{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:775px){.shell{display:block;padding-top:.65rem}nav{display:none}.nav-mobile{display:block;margin:0 0 1rem;border-bottom:1px solid var(--line);font-size:.9rem}.nav-mobile summary{cursor:pointer;min-height:38px;color:var(--blue);font-weight:620}.nav-mobile nav{display:block;border:0;padding-bottom:.7rem}.panels{grid-template-columns:1fr}.panel+.panel{border-left:0;border-top:1px solid var(--line)}textarea{min-height:245px}.head{min-height:54px}.author{font-size:.74rem}.intro{margin-bottom:1rem}}
+@media(max-width:430px){.field{max-width:100%}.toolbar{gap:.55rem}.head{gap:.5rem}.author{font-size:.67rem}.brand{font-size:.94rem;gap:.45rem}}
+
+/* Each studio has the same editorial layout. P-KLEI uses a copper rule and an ink-green masthead. */
+:root{--ink:#162c32;--blue:#183e40;--copper:#87451d;--paper:#fafaf7;--line:#d5dcd8;--wash:#f0f4f1;--muted:#496064}
+header{background:#193639;border-bottom:2px solid #b98458}
+.head{max-width:1560px}
+.brand{font-size:1.1rem;letter-spacing:.015em}
+.mark{border-color:#b99c79;color:#efdbb5;border-radius:.1rem}
+.author{font-size:.91rem}
+.shell{max-width:1560px;grid-template-columns:181px minmax(0,1fr);gap:clamp(1.4rem,3.8vw,3.6rem);padding-top:clamp(1.4rem,3.4vw,3.1rem)}
+.rail h2,.nav-mobile nav h2{font-size:.76rem}
+.rail a,.nav-mobile nav a{font-size:.91rem;line-height:1.45;padding:.38rem .55rem}
+.category,.math-label{font-family:var(--mono);color:var(--copper);letter-spacing:.015em}
+.category{font-size:.91rem;line-height:1.45;margin:0 0 .65rem;font-weight:600}
+.category sub,.math-label sub{font-size:.8em}
+.category sup,.math-label sup{font-size:.72em}
+h1{font-size:clamp(2.55rem,4.8vw,4.25rem);margin:0 0 .7rem;line-height:1.07}
+h2{margin-top:1.75rem}
+.landing-intro{max-width:65ch;font-size:clamp(1.03rem,1.45vw,1.21rem);line-height:1.55}
+.language-grid{display:grid;gap:.8rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.language-card{display:flex;flex-direction:column;padding:clamp(1rem,1.8vw,1.55rem);background:#fff;border:1px solid var(--line);border-top:3px solid #a46a43;border-radius:.25rem}
+.language-card:nth-child(2){border-top-color:#567372}
+.language-card:nth-child(3){border-top-color:#62754c}
+.language-card h3{font:normal clamp(1.65rem,2.4vw,2.15rem)/1.16 var(--serif);letter-spacing:-.032em;margin:.55rem 0}
+.language-card h3 a{color:var(--ink);text-decoration:none}
+.language-card h3 a:hover{text-decoration:underline}
+.language-card p{font-size:1rem;line-height:1.55;color:var(--muted);margin:.1rem 0 1.1rem}
+.math-label{font-size:.82rem}
+.card-actions{margin-top:auto;display:flex;gap:.4rem 1rem;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.75rem}
+.card-actions a,.reading-links a,.editor-links a,.reference-actions a,.carry{font-size:.91rem;font-weight:580}
+.translation-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5rem}
+.translation-item{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem .6rem;padding:.75rem .1rem;border-top:1px solid var(--line);text-decoration:none}
+.translation-item:hover strong{text-decoration:underline}
+.translation-item strong{font-weight:630;color:var(--ink)}
+.translation-item>span{color:var(--muted);font-size:.88rem}
+.reading-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.3rem}
+.editor-intro{max-width:73ch;font-size:1.035rem;margin:0 0 .4rem}
+.editor-links,.reference-actions{margin:0 0 1.25rem;color:var(--muted)}
+.help{font-size:.875rem;margin-top:.65rem}
+.toolbar{padding:.85rem 0 .15rem}
+.field,.probe label,.live,#status,.panelbar h2,.help a{font-size:.875rem}
+.field select{min-height:40px;padding-right:1.9rem}
+.run{min-height:40px}
+section.orientation{max-width:76ch;padding-top:.3rem}
+.orientation h2{font-size:1.55rem}
+.orientation p{line-height:1.6;margin:.65rem 0}
+.orientation pre{width:max-content;max-width:100%;padding:.72rem .85rem;background:#eff2ed;border:1px solid var(--line);border-left:3px solid #9b744d;border-radius:.16rem}
+.orientation .reading-links{margin-top:.8rem}
+article>p:first-of-type{font-size:1.12rem}
+summary{cursor:pointer}
+@media(max-width:1080px){
+  .shell{gap:1.4rem;grid-template-columns:163px minmax(0,1fr)}
+  .language-grid{gap:.5rem}
+  .translation-item{display:grid;justify-content:start}
+}
+@media(max-width:775px){
+  .shell{display:block}
+  .language-card{padding:.8rem}
+  .nav-mobile{padding-bottom:.18rem}
+}
+@media(max-width:650px){
+  .language-grid{grid-template-columns:1fr}
+  .language-card{padding:1rem}
+  .language-card h3{margin:.4rem 0}
+  .language-card p{margin:.1rem 0 .65rem}
+  .translation-list{grid-template-columns:1fr}
+  .translation-item{display:flex;justify-content:space-between}
+  .author{font-size:.8rem}
+  .landing-intro{margin-bottom:1rem}
+}
+@media(max-width:415px){
+  .author{max-width:9rem;text-align:right;font-size:.78rem}
+  .field{width:100%}.field select{width:100%}
+}
+
+.source-link{color:#f3f5ef;font-size:.92rem;text-underline-offset:.25em}.opening-links{display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;margin:1.15rem 0 1.9rem}.opening-links a{font-weight:600}.paper-note{max-width:71ch;margin:1.25rem 0;line-height:1.6}.paper-note a{white-space:nowrap}
+.project-links{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;margin-top:1.75rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
+
+.syntax-shortcuts{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;align-items:baseline;padding:.65rem 0;border-block:1px solid var(--line);margin:-.45rem 0 .45rem}
+.syntax-shortcuts a{font:500 .9rem/1.5 var(--mono,monospace);text-decoration-thickness:1px;text-underline-offset:.2em;color:var(--blue)}
+.syntax-shortcuts a:hover,.syntax-shortcuts a:focus-visible{color:var(--copper)}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="head"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">p</span> P-KLEI studio</a><a class="source-link" href="../../point/">P-KLEI playground</a></div></header>
+<div class="shell"><nav class="rail" aria-label="Studio navigation"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav><main id="main"><details class="nav-mobile"><summary>Studio pages</summary><nav aria-label="Browse studio"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav></details><p class="category">Notes</p><h1>The finite table semantics</h1><article>
+<p>The syntax and semantic tables live in a Haskell library called
+<code>pointed-core</code>. The independent libraries <code>PKlei</code>,
+<code>PBase</code> and <code>PFam</code> select a particular type
+system. Each has its own executable and its own programs. The compilers
+between them are in a fourth package,
+<code>pointed-transforms</code>.</p>
+<h2 id="syntax-tree-and-concrete-grammar">Syntax tree and concrete
+grammar</h2>
+<p>In <code>src/Pointed/Syntax.hs</code>, the datatype
+<code>TypeExpr</code> has constructors for a literal carrier, named
+type, split, product, sum and exponential, as well as the chosen
+terminal and initial objects. <code>Term</code> distinguishes raw
+tables, explicit sandwiching by projectors, named arrows, composition
+and the introduction and elimination forms. For instance,
+<code>f . g . h</code> parses to
+<code>Comp (Ref "f") (Comp (Ref "g") (Ref "h"))</code>. Source terms
+remain available for inspection before they are elaborated. This is a
+deep embedding.</p>
+<p>Here is the declaration grammar. Brackets in quotes are literal
+tokens. The question mark and the superscript star are grammar notation
+for optional and repeated phrases; the bare direction <code>*</code> in
+a program means the basepoint.</p>
+<pre class="text"><code>program     ::= statement*
+statement   ::= &quot;type&quot; name &quot;=&quot; type &quot;;&quot;
+              | &quot;arrow&quot; name &quot;:&quot; name &quot;-&gt;&quot; name &quot;=&quot; term &quot;;&quot;
+              | &quot;show&quot; name &quot;;&quot; | &quot;typeof&quot; name &quot;;&quot;
+              | &quot;equal&quot; name &quot;,&quot; name &quot;;&quot;
+              | &quot;run&quot; name &quot;(&quot; label &quot;;&quot; label &quot;)&quot; &quot;;&quot;
+type        ::= name | &quot;unit&quot; | &quot;empty&quot;
+              | labels &quot;*&quot; labels (&quot;split&quot; table)?
+              | &quot;{&quot; (label &quot;:&quot; labels &quot;;&quot;)* &quot;}&quot;
+              | &quot;product&quot; &quot;(&quot; name &quot;,&quot; name &quot;)&quot;
+              | &quot;sum&quot; &quot;(&quot; name &quot;,&quot; name &quot;)&quot;
+              | &quot;exp&quot; &quot;(&quot; name &quot;,&quot; name &quot;)&quot; | &quot;split&quot; &quot;(&quot; name &quot;)&quot;
+labels      ::= &quot;[&quot; (label (&quot;,&quot; label)*)? &quot;]&quot;
+table       ::= &quot;{&quot; (label &quot;-&gt;&quot; label labels &quot;;&quot;)* &quot;}&quot;
+term        ::= name | table | &quot;project&quot; table | &quot;identity&quot; &quot;[&quot; name &quot;]&quot;
+              | term &quot;.&quot; term | &quot;(&quot; term &quot;)&quot;
+              | (&quot;fst&quot;|&quot;snd&quot;|&quot;inl&quot;|&quot;inr&quot;|&quot;eval&quot;) &quot;(&quot; name &quot;,&quot; name &quot;)&quot;
+              | (&quot;pair&quot;|&quot;case&quot;) &quot;(&quot; term &quot;,&quot; term &quot;)&quot;
+              | (&quot;terminal&quot;|&quot;initial&quot;|&quot;section&quot;|&quot;retraction&quot;) &quot;(&quot; name &quot;)&quot;
+              | (&quot;curry&quot;|&quot;uncurry&quot;) &quot;(&quot; name &quot;,&quot; name &quot;,&quot; name &quot;,&quot; term &quot;)&quot;</code></pre>
+<p>A bare name starts with a letter or underscore; later characters may
+also be digits or <code>@</code>. Any label may be quoted with Haskell
+string escaping. Quoting a reserved word permits using it as a name when
+the parser would otherwise read a type or term former. <code>--</code>
+begins a line comment. A non-base direction cannot be called
+<code>*</code>: the basepoint is always implicit. The language
+references specify the admissible formers for each mode. A literal map
+table requires its own typed map declaration. Once named, that table can
+occur in composites and other expressions.</p>
+<h2 id="finite-tables">Finite tables</h2>
+<p>In <code>src/Pointed/Core.hs</code>, <code>Uniform xs ds</code>
+stores the carrier of both PBase and P-KLEI. It records the pointed host
+even when the set of positions is empty. <code>Indexed [(x,ds)]</code>
+records a PFam family. A list of directions stores only the non-base
+elements. A backward map sends the elements of its target fibre into its
+source fibre. For a branch from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>,
+<code>Row x y outs</code> stores those images in the declared order at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.</p>
+<p>An <code>Object</code> pairs its carrier with its projector. In PBase
+and PFam this projector is the ambient identity. In P-KLEI it consists
+of the user’s checked rows. An <code>Arrow</code> records its two
+endpoint names and its rows. Every table produced by the surface
+language is checked. The raw Haskell record constructors are also
+available for compiler authors; use <code>checkProgram</code> on records
+received from outside the checker.</p>
+<p>The function <code>composeRows</code> uses the intermediate position.
+In a composite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">g f</annotation></semantics></math>
+there are two lookups. Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to read the row of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,
+then use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>
+to read the row of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>.
+For each value in the latter row apply the backward map of the former.
+<code>backAt</code> handles the basepoint without looking up a stored
+entry. Thus substitution gives composition in the opposite direction for
+the pointed maps.</p>
+<h2 id="the-two-checks">The two checks</h2>
+<p><code>checkObject</code> first validates the carrier and every row.
+It puts the cases in source position order. Consequently comparing the
+table for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">e e</annotation></semantics></math>
+with that for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+is a decision procedure for idempotence. <code>checkArrow</code> checks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>e</mi><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">he=h</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>h</mi><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">dh=h</annotation></semantics></math>
+by the same procedure. There is no sampling, axiom command or external
+proof checker. Finiteness makes exhaustive comparison possible.</p>
+<p><code>src/Pointed/Image.hs</code> computes the fixed indices and
+fixed directions at those indices. When an index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+moves to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u(x)</annotation></semantics></math>
+the backward transport is still the entire row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>x</mi></msub><annotation encoding="application/x-tex">e_x</annotation></semantics></math>.
+Simply replacing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u(x)</annotation></semantics></math>
+would drop part of the underlying arrow. Compare <code>splitRows</code>
+with <code>packRows</code>, and run the P-KLEI moving-point example. The
+former restricts to image families; the latter extends a checked
+image-family arrow along the two splittings. A table computed directly
+on the image fibres can therefore be presented as a genuine P-KLEI
+arrow.</p>
+<h2 id="function-positions-and-their-directions">Function positions and
+their directions</h2>
+<p>In <code>src/Pointed/Structure.hs</code>, the position labels
+<code>m0</code>, <code>m1</code>, … of a function type enumerate the
+possible families of backward maps. At each source position choose a
+target position and one source direction (possibly the basepoint) for
+each non-base target direction. Each resulting position has a direction
+for every pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,d)</annotation></semantics></math>
+for which the backward map returns <code>*</code>.
+<code>functionBranches</code> performs precisely this enumeration. It is
+finite, but the number of positions can grow exponentially.</p>
+<p>For <code>eval</code>, look up the row of the selected function at
+the selected argument. If a queried direction has a non-base image, emit
+that direction in the argument summand. Otherwise emit its stored
+residual direction in the function summand. For <code>curry</code>, read
+the supplied table
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>×</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">X\times A\to B</annotation></semantics></math>
+at a context position
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and separate its values in the two wedge summands. The argument values
+determine a position of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mi>A</mi></msup><annotation encoding="application/x-tex">B^A</annotation></semantics></math>.
+The context values specify the backward component there. Uncurrying is
+ordinary evaluation after pairing with the argument. Both constructions
+work for empty position sets and singleton pointed direction sets.</p>
+<p>PBase accepts the function types whose fibres fit one uniform pointed
+set. P-KLEI computes a common pointed host and a projector onto the
+correct fibre at each position. PFam records the fibres directly. Run
+<code>examples/function.riet</code> and
+<code>examples/function.tak</code> in their respective packages to
+observe the same evaluation from both presentations.</p>
+<h2 id="elaboration-and-the-haskell-interface">Elaboration and the
+Haskell interface</h2>
+<p><code>Pointed.Language</code> consumes declarations from left to
+right. References resolve against earlier declarations. It computes
+finite tables for the structural terms. An observation looks up one row
+and reads the supplied direction. An equality query compares all rows of
+two parallel maps. The core is pure; <code>Pointed.CLI</code> only reads
+files or standard input and reports a result. A failed check stops the
+file at the first erroneous declaration. Printing a checked program
+yields standalone executable source with each computed object and arrow
+expanded.</p>
+<p>Each standalone API has this form (use <code>PFam</code> or
+<code>PBase</code> for the other two languages):</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="kw">qualified</span> <span class="dt">PKlei</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>answer <span class="ot">=</span> PKlei.run <span class="st">&quot;type L = [x] * [a]; arrow k : L -&gt; L = identity[L]; run k(x; a);&quot;</span></span></code></pre></div>
+<p>This uses Haskell 2010 without language extensions. Ordinary
+algebraic datatypes suffice for the deep embedding; finite tables carry
+their own runtime type witnesses as endpoint names checked against the
+declaration environment. <code>ReadP</code> from <code>base</code>
+supplies the parser combinators.</p>
+<p>To add a structural term, add its constructor in
+<code>Pointed.Syntax</code>, its denotation in
+<code>Pointed.Structure</code>, and its typing clause in
+<code>Pointed.Language</code>. Decide which modes admit it before adding
+the parser entry. A new primitive finite arrow can usually be declared
+directly in the surface language.</p>
+</article>
+<footer class="project-links"><a href="../../../../klei-ad/studio/">KarCHAD</a><a href="../../runtime/NOTICE.txt">Runtime licences and relinking</a></footer></main></div>
+</body></html>

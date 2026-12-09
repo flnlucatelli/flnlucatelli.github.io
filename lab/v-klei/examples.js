@@ -70,16 +70,98 @@ eval loss((1,2));`
   },
   {
     id: "mix",
-    title: "An arrow between two triples",
+    title: "Two channels",
     file: "mix.tgt",
-    note: "The point increases by one. The second coordinate of an incoming weight counts twice.",
+    note: "The second coordinate counts twice. Changing its coefficient leaves the point computation alone.",
     source: `type Line = (Q, Q, id);
 type Probe = (Q, Q[2], id);
 
 arrow mix(x : Line) : Probe =
   x + 1 | w => fst(w) + 2*snd(w);
 
+typeof mix;
 eval mix(3);
 mix(3; (4,5));`
+  },
+  {
+    id: "gate",
+    title: "A Boolean gate",
+    file: "gate.tgt",
+    note: "At false every incoming vector is sent to zero. At true the identity leaves it alone.",
+    source: `type Gate = (Bool, Q,
+  b => b | w => if b then w else zero);
+
+arrow gateId : Gate -> Gate = identity[Gate];
+gateId(false; 7);
+gateId(true; 7);`
+  },
+  {
+    id: "compose",
+    title: "Composition",
+    file: "compose.tgt",
+    note: "Read the point computation from right to left in f . g . h. The vector passes through f first.",
+    source: `type Line = (Q, Q, id);
+arrow h(x : Line) : Line = x+1 | w => w;
+arrow g(x : Line) : Line = 2*x | w => 2*w;
+arrow f(x : Line) : Line = x*x | w => 2*x*w;
+
+arrow k : Line -> Line = f . g . h;
+typeof k;
+eval k(2);
+k(2; 1);`
+  },
+  {
+    id: "flag",
+    title: "A moving point",
+    file: "flag.tgt",
+    note: "At false, the point moves to true. A second application sees the linear action at true.",
+    source: `type Flag = (Bool, Q,
+  b => true | w => if b then w else 2*w);
+
+arrow i : Flag -> Flag = identity[Flag];
+i(false; 3);
+i(true; 3);
+(i . i)(false; 3);`
+  },
+  {
+    id: "split",
+    title: "The two composites of a splitting",
+    file: "split.tgt",
+    note: "The two composites have different types. Both use the same ambient coordinates for the answer.",
+    source: `type Host = (Bool, Q[2], id);
+arrow p(b : Host) : Host =
+  true | w => (fst(w) + snd(w), zero);
+type Image = split p;
+
+arrow inc : Image -> Host = embedMap[Image];
+arrow ret : Host -> Image = projectMap[Image];
+
+eval embed(project[Image](false));
+(inc . ret)(false; (4,5));
+(ret . inc)(project[Image](false); (4,5));`
+  },
+  {
+    id: "assume",
+    title: "An idempotent over Q",
+    file: "assume.tgt",
+    note: "Applying (u,v) ↦ (u+v,0) twice gives (u+v+0,0). This calculation works at every rational point.",
+    source: `type T = (Q, Q[2],
+  assume x => x | w => (fst(w) + snd(w), zero));
+
+arrow i : T -> T = identity[T];
+i(8; (3,4));`
+  },
+  {
+    id: "assume-split",
+    title: "Splitting over Q",
+    file: "assume-split.tgt",
+    note: "The proof is the same as for the triple. Here p is already an arrow, so I can name its image with split.",
+    source: `type Host = (Q, Q[2], id);
+arrow p(x : Host) : Host =
+  x | w => (fst(w) + snd(w), zero);
+type T = assume split p;
+
+arrow i : T -> T = identity[T];
+i(8; (3,4));`
   }
 ];

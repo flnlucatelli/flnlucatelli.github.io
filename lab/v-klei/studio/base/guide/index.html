@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Implementing VBase · V-KLEI studio</title><style>:root { color-scheme: light; --paper:#f8f8f4; --panel:#fff; --ink:#202c28; --green:#165d4b; --muted:#52625a; --border:#ced7ce; --tint:#e3eee7; --serif:Georgia,Cambria,serif; --sans:system-ui,-apple-system,"Segoe UI",sans-serif; --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.5 var(--sans); }
+a { color:var(--green); text-underline-offset:3px }
+button,select,input,textarea { font:inherit; color:inherit }
+button,a,select,input { touch-action:manipulation }
+:focus-visible { outline:3px solid #3c8f75; outline-offset:3px }
+.skip { position:absolute; top:-100px; left:15px; padding:10px; background:white; z-index:10 }
+.skip:focus { top:10px }
+header { background:#163e33; color:white; border-bottom:4px solid #739f84 }
+.headerwrap { max-width:1600px; margin:auto; height:66px; padding:0 clamp(16px,3.5vw,55px); display:flex; align-items:center; justify-content:space-between }
+header a { color:inherit; text-decoration:none }
+.brand { display:inline-flex; align-items:center; gap:12px; font-weight:650; font-size:17px; letter-spacing:-.02em }
+.mark { border:1px solid #b5cfbc; height:31px; width:31px; display:grid; place-items:center; font:italic 23px/1 var(--serif) }
+.author { color:#dcE9DF; font-size:13px; letter-spacing:.015em }
+.shell { display:grid; grid-template-columns:190px minmax(0,1fr); gap:clamp(22px,3vw,52px); max-width:1600px; margin:auto; padding:32px clamp(16px,3.5vw,55px) 48px }
+.studio-menu nav { padding:8px 16px 0 0; border-right:1px solid var(--border) }
+.studio-menu nav h2 { margin:0 0 7px 9px; font:600 11px/1.5 var(--sans); letter-spacing:.09em; text-transform:uppercase; color:var(--muted) }
+.studio-menu nav h2:not(:first-child) { margin-top:30px }
+.studio-menu nav a { display:block; text-decoration:none; padding:7px 10px; margin:2px 0; border-radius:4px; font-size:14px; color:var(--ink) }
+.studio-menu nav a[aria-current=page] { background:var(--tint); font-weight:650; color:var(--green) }
+.studio-menu nav a:hover, .studio-menu nav a:focus-visible { background:var(--tint) }
+main { min-width:0 }
+h1 { margin:0; font:normal clamp(36px,4vw,59px)/1.06 var(--serif); letter-spacing:-.045em }
+.intro { max-width:76ch; margin:11px 0 23px; color:var(--muted); font-size:15px }
+.toolbar { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:flex-end; margin:0 0 15px }
+.field { display:flex; flex-direction:column; gap:4px; font-weight:550; font-size:12px; color:var(--muted); min-width:0 }
+.field select { max-width:100% }
+select,.field input { min-height:37px; padding:5px 8px; border-radius:4px; border:1px solid var(--border); background:var(--panel); color:var(--ink); font-size:14px; font-weight:400 }
+.action { border:1px solid var(--green); background:var(--green); padding:8px 18px; border-radius:4px; color:white; font-weight:620; cursor:pointer; min-height:38px }
+.action:hover { background:#104737 }
+.action:disabled { opacity:.65; cursor:wait }
+.live { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:13px; min-height:38px }
+input[type=checkbox] { accent-color:var(--green); width:16px; height:16px }
+.panels { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.88fr); min-height:370px; border:1px solid var(--border); background:var(--panel); border-radius:7px; overflow:hidden }
+.panel { display:flex; flex-direction:column; min-width:0 }
+.panel + .panel { border-left:1px solid var(--border); background:#f1f5ef }
+.panelbar { display:flex; justify-content:space-between; align-items:center; padding:9px 15px; border-bottom:1px solid var(--border); min-height:43px; gap:10px }
+.panelbar h2 { margin:0; font:600 13px var(--sans) }
+.panelbar button,.text-action { border:0; background:none; color:var(--green); font-size:12px; font-weight:600; padding:2px; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+.panelbar button:disabled { color:var(--muted); cursor:default; text-decoration:none }
+textarea { display:block; width:100%; flex:1; min-height:345px; padding:15px; font:14px/1.65 var(--mono); border:0; background:transparent; resize:vertical; tab-size:2; border-radius:0; color:var(--ink) }
+textarea:focus-visible { outline-offset:-3px }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:15px; font:14px/1.65 var(--mono); max-height:62vh; overflow:auto }
+.controls { display:flex; align-items:flex-end; flex-wrap:wrap; gap:9px; margin-bottom:14px }
+.controls .field input { width:155px; font-family:var(--mono); font-size:13px }
+.controls [hidden], [hidden] { display:none !important }
+.statusline { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; margin-top:8px }
+.status { color:var(--muted); font-size:13px; margin:0 }
+.status[data-state=error] { color:#8c3428 }
+.footer { margin-top:23px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted) }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:13px 0 28px }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:18px; display:block; color:var(--ink); text-decoration:none }
+.card:hover { border-color:var(--green) }
+.card strong { display:block; font:normal 24px var(--serif); color:var(--green); margin-bottom:6px }
+.card span { font-size:14px; color:var(--muted) }
+.section-title { font:normal 23px var(--serif); margin:25px 0 0 }
+@media(max-width:1000px) { .shell { grid-template-columns:150px minmax(0,1fr); gap:16px } .panels { grid-template-columns:1.1fr 1fr } .panelbar {padding:9px 10px} }
+@media(max-width:760px) { .shell {display:block; padding-top:12px} .studio-menu nav {display:flex; gap:4px; flex-wrap:wrap; margin:0 0 18px; padding:0 0 8px; border-right:0; border-bottom:1px solid var(--border)} .studio-menu nav h2 {display:none} .studio-menu nav a {padding:5px 7px; font-size:12px} .panels{grid-template-columns:1fr; min-height:0} .panel + .panel{border-left:0;border-top:1px solid var(--border)} textarea{min-height:260px} pre{min-height:95px} .intro{margin-bottom:15px} .author{font-size:11px} .headerwrap {height:54px} }
+@media(max-width:400px){.author{display:none}.field select{max-width:calc(100vw - 40px)}.toolbar{gap:8px}.controls .field input{width:110px}}
+article { max-width:78ch; font:17px/1.65 var(--serif); }
+article h2 {font:normal 28px/1.2 var(--serif); margin:1.2em 0 .4em}
+article math {font-size:.98em}
+article math[display=block] {overflow:auto; max-width:100%; padding:12px 0}
+details {margin-top:12px; color:var(--muted);max-width:80ch;font-size:13px}
+details summary {cursor:pointer; color:var(--green);font-weight:550}
+.doc-link { color:var(--green); font:600 13px var(--sans); white-space:nowrap; }
+article {margin:1.2rem 0 2rem;overflow-wrap:anywhere}
+article p,article ul,article ol {margin:.65rem 0 1rem}
+article h3,article h4 {line-height:1.25;margin:1.4rem 0 .45rem}
+article pre {background:var(--panel);border:1px solid var(--border);border-radius:5px;white-space:pre-wrap;max-height:none;margin:1rem 0;line-height:1.55}
+article code {font: .84em var(--mono);background:var(--tint);border-radius:2px;padding:.09em .14em}
+article pre code {background:transparent;padding:0;font:inherit}
+article table {border-collapse:collapse;max-width:100%;font: .9em var(--sans);margin:1rem 0;display:block;overflow:auto}
+article td,article th {border-bottom:1px solid var(--border);text-align:left;padding:.6em .7em;vertical-align:top}
+.chapter {padding:.3rem 0 1rem}
+.chapter + .chapter {border-top:1px solid var(--border)}
+.contents {padding:.9rem 2rem;background:var(--tint);border-radius:5px;font:1rem/1.8 var(--sans)}
+.doc-actions {font:600 .9rem var(--sans)}
+body {font-size:16px}
+.outbound {display:flex;gap:7px 18px;flex-wrap:wrap;margin-top:14px}
+.outbound a {font-weight:550;font-size:.85rem}
+
+/* Studio frame */
+:root {--paper:#fafbf9;--border:#ccd8d0;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--green:#195943}
+.shell {max-width:1536px;grid-template-columns:clamp(164px,14.2vw,216px) minmax(0,1fr);padding-top:clamp(26px,3vw,48px)}
+.shell main {max-width:1280px}
+main > h1 {font-size:clamp(2.4rem,4.3vw,4.3rem);text-wrap:balance}
+.studio-menu {margin:0;max-width:none;font-size:1rem}
+.studio-menu > summary {display:none}
+.studio-menu nav {border:0;padding:0 10px 0 0}
+.sidebar {border-right:1px solid var(--border)}
+.studio-menu nav h2 {margin-top:1.6rem;color:#53665b;font-size:.75rem}
+.studio-menu nav a,.live,.doc-link,.panelbar h2 {font-size:.875rem}
+.studio-menu nav a {line-height:1.4}
+.studio-menu nav a[aria-current=page] {box-shadow:inset 3px 0 var(--green)}
+.category {display:block;color:var(--green);font:normal 1.32rem/1.35 var(--serif);margin:.6rem 0 .2rem;letter-spacing:.005em}
+.category sub,.category sup {font-size:.67em;line-height:0}
+main > .direction {margin-top:.6rem}
+.intro {font-size:1rem;line-height:1.6;margin-bottom:1rem}
+.lead {max-width:61ch;margin:1.1rem 0 1.7rem;font-size:clamp(1.08rem,1.4vw,1.24rem)}
+.page-actions {display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin: .6rem 0 1.3rem}
+.field {font-size:.875rem}
+.field select {min-height:40px; padding-right:2.25rem;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23385449' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .7rem center}
+.action {min-height:40px}
+.status,.footer {font-size:.84rem}
+.orientation {padding:1rem 0 1.25rem;border-bottom:1px solid var(--border);margin-bottom:1rem}
+.orientation h2,.project-section h2,.background h2 {font:normal clamp(1.55rem,2.2vw,2rem)/1.2 var(--serif);margin:0 0 .65rem;letter-spacing:-.025em}
+.example-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 1.5rem;align-items:start}
+.example-layout pre {background:#edf3ee;color:#153f32;border-left:3px solid #74a28a;max-height:none;min-height:0}
+.example-layout p {margin:0 0 .65rem}
+.example-layout p code {font-size:.89em}
+.example-layout pre code {font:inherit}
+
+/* Each card identifies a language by its category before giving the links. */
+.language-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-top:3px solid var(--green);border-radius:4px;background:white}
+.language-card {display:flex;flex-direction:column;min-width:0;padding:clamp(16px,2vw,28px)}
+.language-card + .language-card {border-left:1px solid var(--border)}
+.language-card h3 {font:normal clamp(1.66rem,2.5vw,2.45rem)/1.1 var(--serif);margin:0 0 .3rem;letter-spacing:-.035em}
+.language-card .category {font-size:1.075rem;margin:.3rem 0 .32rem}
+.language-card p {color:var(--muted);font-size:1rem;line-height:1.55;margin:.5rem 0 1.3rem}
+.card-links {display:flex;gap:.45rem 1rem;flex-wrap:wrap;margin-top:auto}
+.card-links a {font-size:.88rem;font-weight:600}
+.card-links a:first-child,.doc-link {text-decoration-thickness:1.5px}
+.project-section,.background {margin:clamp(1.9rem,4vw,3.2rem) 0}
+.project-section > p,.background p {color:var(--muted);max-width:74ch}
+.transform-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.8vw,3rem)}
+.transform-groups h3 {font-size:1rem;margin:.55rem 0;color:var(--green)}
+.transform-list {list-style:none;padding:0;margin:0}
+.transform-list li {border-top:1px solid var(--border)}
+.transform-list a {padding:.8rem 0 1rem;display:grid;gap:.2rem;text-decoration:none}
+.transform-list a:hover strong,.transform-list a:focus-visible strong {text-decoration:underline}
+.direction {display:block;color:var(--green);font:550 .875rem/1.4 var(--sans)}
+.transform-list strong {font:normal 1.38rem/1.35 var(--serif);color:var(--ink)}
+.explain {color:var(--muted);font-size:.95rem}
+.background {border-top:1px solid var(--border);padding-top:1.4rem}
+@media(min-width:761px) {.studio-menu:not([open]) > nav {display:block}}
+@media(max-width:1060px) {
+ .language-card {padding:16px}
+ .example-layout {grid-template-columns:1fr}
+}
+@media(max-width:760px) {
+ .shell {display:block;padding-top:0}
+ .sidebar {border-right:0;border-bottom:1px solid var(--border);margin-bottom:1.25rem}
+ .studio-menu > summary {display:list-item;padding:.75rem .2rem;font-size:.9rem}
+ .studio-menu nav {display:block;padding:0 0 12px;margin:0;border-bottom:0}
+ .studio-menu nav h2 {display:block;margin:1rem 0 .3rem .6rem}
+ .studio-menu nav a {display:inline-block;margin:2px;padding:7px 8px}
+ .studio-menu nav a[aria-current=page] {box-shadow:none}
+ .language-grid {grid-template-columns:1fr}
+ .language-card + .language-card {border-left:0;border-top:1px solid var(--border)}
+ .language-card p {margin:.45rem 0 .7rem}
+ .transform-groups {grid-template-columns:1fr}
+ .field, .live, .doc-link,.card-links a,.panelbar button {font-size:.9rem}
+}
+@media print {
+ header,.sidebar,.skip,.page-actions,.doc-actions {display:none}
+ body,.shell {background:white}
+ .shell {display:block;padding:0} main > h1{font-size:34pt}
+ article {max-width:none;font-size:11pt} article pre {break-inside:avoid}
+}
+
+
+.project-lead{max-width:70ch;font-size:1.04rem;line-height:1.62;margin:.7rem 0 1.1rem}.repo{color:#e2eee8;font-size:.92rem;text-underline-offset:.2em}.project-links{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;border-top:1px solid var(--border);padding:1.1rem 0;margin-top:1.6rem;font-size:.95rem}.project-links a{color:var(--green)}
+.ref-article { --ref-ink: var(--ink, #20352c); --ref-rule: var(--border, #cdd8cf); --ref-wash: var(--tint, #e8f1ea); max-width: 53rem; color: var(--ref-ink) }
+.ref-article .ref-contents { display:flex; flex-wrap:wrap; gap:.4rem 1.15rem; margin:.8rem 0 2rem; padding:.7rem 0; border:0; border-block:1px solid var(--ref-rule); font-size:.94rem }
+.ref-contents a { padding: .15rem 0; margin: 0; color: var(--green, #165d4b); text-decoration: underline; text-underline-offset:.2em }
+.ref-article section { margin: 0 0 2.2rem; scroll-margin-top:1rem }
+.ref-article section h2 { font:500 clamp(1.55rem,2.5vw,2rem)/1.22 Georgia,Cambria,serif; letter-spacing:-.022em; margin:0 0 .7rem }
+.ref-article section p { font-size:1rem; line-height:1.63; max-width:76ch; margin:.45rem 0 1rem }
+.ref-formula { border-left:3px solid var(--green,#24654c); background:var(--ref-wash); padding:.7rem 1rem; margin:.7rem 0 1rem; font:1.16rem/1.55 Georgia,Cambria,serif; overflow-wrap:anywhere }
+.ref-sample { background:#fff; border:1px solid var(--ref-rule); border-radius:.32rem; margin:.8rem 0 }
+.ref-sample figcaption { border-radius:.32rem .32rem 0 0; padding:.45rem .9rem; color:var(--ref-ink); background:var(--ref-wash); font:600 .875rem/1.4 system-ui,sans-serif }
+.ref-article .ref-sample pre { padding:.8rem .9rem; max-height:none; margin:0; border:0; background:transparent; color:var(--ref-ink); overflow:auto; font: .91rem/1.58 var(--mono,ui-monospace,monospace); white-space:pre }
+.ref-sample pre code { background:transparent; padding:0; font:inherit; white-space:inherit; color:inherit }
+.ref-table { margin: .65rem 0 1rem; overflow-x:auto }
+.ref-table table { width:100%; margin:0; border-collapse:collapse; text-align:left; font:.95rem/1.52 system-ui,sans-serif }
+.ref-table th, .ref-table td { padding:.58rem .7rem; border:0; border-bottom:1px solid var(--ref-rule); vertical-align:top }
+.ref-table th { background:var(--ref-wash); font-weight:630 }
+.ref-table td code { overflow-wrap:anywhere; white-space:normal }
+.ref-math { font: 1.08em Georgia,Cambria,serif }
+@media(max-width:36rem) {
+  .ref-table td,.ref-table th { padding:.53rem .4rem }
+  .ref-article .ref-contents { gap:.25rem .75rem }
+  .ref-article .ref-sample pre { white-space:pre-wrap; overflow-wrap:anywhere }
+}
+.ref-article .ref-action { margin: -.1rem 0 1rem; font-size:.94rem; font-weight:600 }
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="headerwrap"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">k</span>V-KLEI studio</a><a class="repo" href="../../klei/">V-KLEI playground</a></div></header>
+<div class="shell"><div class="sidebar"><details class="studio-menu" open><summary>Studio navigation</summary><nav aria-label="Studio pages"><a href="../../index.html">Studio overview</a><h2>Languages</h2><a href="../../klei/index.html">V-KLEI</a><a href="../../base/index.html">VBase</a><a href="../../fam/index.html">VFam</a><h2>Equivalence</h2><a href="../../fam/from-klei/index.html">V-KLEI → VFam</a><a href="../../klei/from-fam/index.html">VFam → V-KLEI</a><h2>Ambient maps</h2><a href="../../base/from-klei/index.html">V-KLEI → VBase</a><a href="../../fam/from-base/index.html">VBase → VFam</a><h2>Syntax and semantics</h2><a href="../../reference/klei/index.html">V-KLEI reference</a><a href="../../reference/base/index.html">VBase reference</a><a href="../../reference/fam/index.html">VFam reference</a><h2>Background</h2><a href="../../background/index.html">Idempotents as types</a><a href="../../klei/guide/index.html">Haskell implementation</a></nav></details></div>
+<main id="main"><h1>Implementing VBase</h1><span class="category">Copow(<i>Vect</i><sub>ℚ</sub><sup>op</sup>)</span><p class="intro">Build simply typed terms in the ambient category. Use finite tables or rational rules to work directly with their coordinates.</p><div class="page-actions"><a class="doc-link" href="../../base/index.html">Open playground</a><a class="doc-link" href="../../reference/base/index.html">Syntax and semantics</a></div><article><ol class="contents"><li><a href="#chapter-0">Simply typed terms</a></li><li><a href="#chapter-1">Finite tables and rational rules</a></li><li><a href="#chapter-2">The coordinate interpreter</a></li></ol><section class="chapter" id="chapter-0" aria-label="Simply typed terms"><h2 id="ch-0-vbase">VBase</h2>
+<p>VBase is the simply typed language of ambient vector copowers. A ground object consists of a point carrier and one rational vector space. The two entries in its declaration are independent.</p>
+<pre class="text"><code>type Line = (Q, Q);
+type Pair = Line * Line;
+arrow times(p : Pair) : Line =
+  fst(p)*snd(p) | w =&gt; (snd(p)*w, fst(p)*w);
+arrow scale : Line -&gt; Line -&gt; Line = curry(times);
+
+eval scale(7)(3);
+scale(7)(3; 2);
+scale(7; calls [2 =&gt; 3, 5 =&gt; -1]);</code></pre>
+<p>The three observations return 21, then 21 with coordinate 14, then a function with coordinate 1. In the last observation the caller sends two contributions to the captured parameter. The result is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\cdot3+5\cdot(-1)</annotation></semantics></math>.</p>
+<p>The VBase command is <code>vbase</code>. Run <code>cabal run exe:vbase -- examples/application.veen</code> from this directory. The full example also calls <code>evalMap[Line,Line]</code> with a function and argument. The independent finite-table and symbolic rational ground languages are described in <a href="../../base/guide/index.html#chapter-1">the copower reference</a>.</p>
+<h3 id="ch-0-types-and-programs">Types and programs</h3>
+<p>Declare a ground object by <code>type A = (X, V);</code>. Point carriers include Unit, Void, Bool, Q, Q[n], products, and tagged sums of point carriers. Linear carriers include Zero, Q, Q[n], products and <code>Calls[X,V]</code> for finitely supported families. Ground types are named. Products use <code>A * B</code>, functions use <code>A -&gt; B</code>, and <code>One</code> is terminal. The arrow associates to the right.</p>
+<p>An <code>arrow</code> declaration supplies its point expression followed by <code>| w =&gt;</code> and its linear action on a seed, or by a coefficient matrix. An <code>arrow</code> with a type signature and no point binder combines existing arrows. The constructors include <code>identity[A]</code>, <code>first[A,B]</code>, <code>second[A,B]</code>, <code>pair(f,g)</code>, <code>terminal[A]</code>, <code>curry(f)</code> and <code>evalMap[A,B]</code>. Composition is <code>g . f</code>. Use <code>typeof f;</code> for a type, <code>eval f(x);</code> for a point, and <code>f(x; w);</code> for a point and a linear result. The <a href="../../klei/guide/index.html#chapter-0">shared expression reference</a> documents numerical and vector primitives. Explicit projector clauses, splits and categorical variant objects belong to V-KLEI. Tagged point data inside a single ground carrier can still be used in VBase.</p>
+<h3 id="ch-0-why-an-ambient-function-type-exists">Why an ambient function type exists</h3>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(X,V)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=(Y,W)</annotation></semantics></math>. A point of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mi>A</mi></msup><annotation encoding="application/x-tex">B^A</annotation></semantics></math> is an ambient arrow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> given by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><msub><mi>L</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x\mapsto(y,L_x)</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>x</mi></msub><mo>:</mo><mi>W</mi><mo>→</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">L_x:W\to V</annotation></semantics></math>. Its common vector space is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>⨁</mo><mrow><mi>x</mi><mo>∈</mo><mi>X</mi></mrow></msub><mi>W</mi></mrow><annotation encoding="application/x-tex">\bigoplus_{x\in X} W</annotation></semantics></math>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(h,x)</annotation></semantics></math>, evaluation returns <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> and sends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ι</mi><mi>x</mi></msub><mi>w</mi><mo>,</mo><msub><mi>L</mi><mi>x</mi></msub><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\iota_x w,L_xw)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ι</mi><mi>x</mi></msub><annotation encoding="application/x-tex">\iota_x</annotation></semantics></math> inserts into summand <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p>Given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>:</mo><mi>C</mi><mo>×</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">k:C\times A\to B</annotation></semantics></math>, its linear component at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c,x)</annotation></semantics></math> takes values in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>⊕</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">U\oplus V</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> is the space of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>. The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>-component determines the function point at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. Summing the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>-components against the finitely many contributions determines the linear action of its curry. Projecting these two components back out proves the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math> equations. Exactly the same argument works for infinite <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>. No enumeration of the possible functions is involved.</p>
+<h3 id="ch-0-implementation">Implementation</h3>
+<p><code>Veen.Typed</code> parses the shared deeply embedded syntax, checks that type formers and arrows lie in the ambient fragment, then uses the shared typed evaluator and linearity checker. Products of identity presentations and their function types carry ambient identities, by the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math> equations above. The interpreter evaluates function points as closures and call contributions as finite sums; it prints a function point as <code>&lt;function&gt;</code>. Haskell 2010 suffices for the VBase front end. Its evaluator uses the GADT witnesses for products, functions and linear spaces documented in <a href="../../klei/guide/index.html#chapter-2">the implementation notes</a>.</p>
+</section><section class="chapter" id="chapter-1" aria-label="Finite tables and rational rules"><h2 id="ch-1-copowers-of-rational-vector-spaces">Copowers of rational vector spaces</h2>
+<p>An object is a pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,V)</annotation></semantics></math>. I may choose the set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> of points and the rational vector space <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> independently. The same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> occurs at every point. An arrow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(X,V)\to(Y,W)</annotation></semantics></math> consists of a function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">f:X\to Y</annotation></semantics></math> and, for each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, a linear map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>x</mi></msub><mo>:</mo><mi>W</mi><mo>→</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">L_x:W\to V</annotation></semantics></math>. To run the arrow I give it <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> and a vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">w\in W</annotation></semantics></math>. It returns <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><msub><mi>L</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(f(x),L_x(w))</annotation></semantics></math>.</p>
+<p>There are two executable notations. A finite table describes finitely many indices with a uniform space of any finite dimension. A scalar rule describes all rational indices with a uniform rational line. The Haskell interpretation also accepts arbitrary representable point and vector types.</p>
+<h3 id="ch-1-a-finite-copower">A finite copower</h3>
+<p>Save the following declarations in a file called <code>gate.co</code>.</p>
+<pre class="text"><code>object &quot;Flags&quot; = [&quot;false&quot;, &quot;true&quot;] * Q[1];
+arrow &quot;gate&quot; : &quot;Flags&quot; -&gt; &quot;Flags&quot; {
+  &quot;false&quot; -&gt; &quot;false&quot; | [[0]];
+  &quot;true&quot;  -&gt; &quot;true&quot;  | [[1]];
+}
+map &quot;unit&quot; = identity[&quot;Flags&quot;];
+map &quot;twice&quot; = &quot;gate&quot; . &quot;gate&quot;;</code></pre>
+<p>From this directory, run</p>
+<pre class="sh"><code>cabal run -v0 copower-run -- check gate.co
+cabal run -v0 copower-run -- run gate.co gate false &#39;[7]&#39;
+cabal run -v0 copower-run -- run gate.co unit false &#39;[7]&#39;</code></pre>
+<p>The first computation returns <code>point = false, vector = [0]</code>. The second returns <code>point = false, vector = [7]</code>. A copower can have an idempotent endomorphism such as <code>gate</code>. Its ambient identity fixes every point and every vector.</p>
+<p>A declaration must give exactly one branch at each source point. For an arrow from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><msup><mi>ℚ</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,\mathbb Q^n)</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><msup><mi>ℚ</mi><mi>m</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(Y,\mathbb Q^m)</annotation></semantics></math> each branch uses an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> matrix. Its rows are source coordinates and its columns are target coordinates. Integer and fraction literals, empty sets and zero-dimensional spaces are supported. The notation <code>[]</code> represents an empty vector. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n=0</annotation></semantics></math> the matrix is <code>[]</code>; when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m=0</annotation></semantics></math> it consists of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> empty rows.</p>
+<pre class="text"><code>file        ::= declaration*
+declaration ::= &quot;object&quot; string &quot;=&quot; array(string) &quot;*&quot; &quot;Q&quot; &quot;[&quot; natural &quot;]&quot; &quot;;&quot;
+              | &quot;arrow&quot; string &quot;:&quot; string &quot;-&gt;&quot; string &quot;{&quot; branch* &quot;}&quot;
+              | &quot;map&quot; string &quot;=&quot; &quot;identity&quot; &quot;[&quot; string &quot;]&quot; &quot;;&quot;
+              | &quot;map&quot; string &quot;=&quot; string &quot;.&quot; string &quot;;&quot;
+branch      ::= string &quot;-&gt;&quot; string &quot;|&quot; array(array(rational)) &quot;;&quot;
+array(t)    ::= &quot;[&quot; [t (&quot;,&quot; t)*] &quot;]&quot;
+rational    ::= [&quot;-&quot;] natural [&quot;/&quot; positive]</code></pre>
+<p>Use quoted strings for names and points. Object names are in scope throughout the file. A composite refers to earlier arrow declarations. The checker verifies totality of the point table, membership of its images, all matrix dimensions and the intermediate object of a composite. The name on the right of the dot is applied first. The standalone command <code>compose FILE OUTER INNER NAME</code> prints the expanded program with the new composite.</p>
+<h3 id="ch-1-rational-points">Rational points</h3>
+<p>When the points themselves are rational, I can write an arithmetic rule once and calculate at any input. Save this program as <code>square.coq</code>.</p>
+<pre class="text"><code>object Line = Q * Q;
+arrow square : Line -&gt; Line = x*x | 2*x;
+arrow twice = square . square;
+arrow unit = identity[Line];
+square(3; [2]);
+twice(3; [2]);</code></pre>
+<p>Run <code>cabal run -v0 copower-run -- scalar square.coq</code>. The outputs have points <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>81</mn><annotation encoding="application/x-tex">81</annotation></semantics></math>, and vectors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>12</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[12]</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>216</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[216]</annotation></semantics></math>. Read the clause after the bar as a coefficient. It multiplies the seed by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>. Nothing in the grammar forces that coefficient to be a derivative.</p>
+<p>The rational notation uses identifiers for object and arrow names. Each program is a sequence of semicolon-terminated declarations or queries.</p>
+<pre class="text"><code>object A = Q * Q;
+arrow f : A -&gt; B = point-expression | coefficient-expression;
+arrow f = identity[A];
+arrow h = g . f;
+eval f(3/2);
+f(3/2; [2]);</code></pre>
+<p>Expressions use the variable <code>x</code>, rational literals, parentheses, addition, subtraction, multiplication and <code>if condition then u else v</code>. Conditions are <code>true</code>, <code>false</code>, <code>lt(u,v)</code> or <code>eq(u,v)</code>. Every seed has one coordinate, even at a point where the arrow’s coefficient vanishes. The interpreter evaluates exactly in rational arithmetic. Object and map names must be declared before use. The examples and the compiler require no language extensions or external libraries to execute the scalar syntax.</p>
+<h3 id="ch-1-in-haskell">In Haskell</h3>
+<p><code>Copower.Semantics</code> exposes an ambient map with four independent carrier parameters. It is useful even when neither a finite table nor a scalar polynomial would describe the map.</p>
+<pre class="haskell"><code>import qualified Copower.Semantics as C
+
+square :: C.CopowerMap Rational Rational Rational Rational
+square = C.primitive (\x -&gt; (x*x, (2*x *)))
+
+sample :: (Rational, Rational)
+sample = C.evaluate (C.compose square square) 3 2</code></pre>
+<p>Here <code>sample</code> evaluates to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>81</mn><mo>,</mo><mn>216</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(81,216)</annotation></semantics></math>. Haskell callers introducing an open primitive supply its linearity law. Each of the two textual languages enforces linearity by construction, using matrices or coefficients.</p>
+<p><a href="../../base/guide/index.html#chapter-2">Implementation tutorial</a></p>
+</section><section class="chapter" id="chapter-2" aria-label="The coordinate interpreter"><h2 id="ch-2-implementing-a-copower-interpreter">Implementing a copower interpreter</h2>
+<h3 id="ch-2-start-with-composition">Start with composition</h3>
+<p>Suppose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><msub><mi>L</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)=(y,L_x)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>,</mo><msub><mi>M</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(y)=(z,M_y)</annotation></semantics></math>. The composite sends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> and uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>x</mi></msub><mo>∘</mo><msub><mi>M</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">L_x\circ M_y</annotation></semantics></math> on the seed. In <code>src/Copower/Semantics.hs</code>, look first at <code>atPoint</code>. It evaluates the point maps in their ordinary order, so it obtains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> before choosing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>y</mi></msub><annotation encoding="application/x-tex">M_y</annotation></semantics></math>. The function composition on the last line is in the opposite order. The identity returns the original point and the identity linear function.</p>
+<p>I use the <code>GADTs</code> extension for this small embedded language. It allows the identity constructor to require equal endpoint types, and the composition constructor to use the same types for its intermediate point set and vector space. The module does not export the constructors. A client introduces a trusted linear primitive with <code>primitive</code> and combines maps with <code>compose</code>. The Haskell type of an open primitive cannot establish additivity.</p>
+<h3 id="ch-2-give-the-finite-syntax-a-checker">Give the finite syntax a checker</h3>
+<p>Read <code>src/Copower.hs</code>. The <code>Object</code> constructor stores the points and the uniform dimension. The <code>Arrow</code> constructor stores source, target and rows indexed by source point. A user of the Haskell library calls the checked functions <code>object</code>, <code>arrow</code> and <code>program</code>. Each parser takes the same route. This lets the checker enforce the same conditions for text written by hand and for tables produced by a compiler.</p>
+<p>At a point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, extract the row of the point table and the corresponding matrix. Multiplying this matrix by a seed returns the linear result. Composition multiplies the first matrix by the matrix of the second arrow at the intermediate point. For an empty matrix the source and target dimensions in the object declarations still specify its shape. The finite program parser, type checker and evaluator use Haskell 2010.</p>
+<h3 id="ch-2-replace-a-table-by-a-rational-rule">Replace a table by a rational rule</h3>
+<p>The symbolic interpreter uses <code>Copower.Rational</code> and <code>Rational.Expression</code>. A rule is a pair of arithmetic expressions in one rational variable. One computes the output point. The other computes the coefficient of the linear map. The evaluator introduces the rule as a primitive in the same embedded copower language described above. Rational syntax uses Haskell 2010 and the <code>ReadP</code> parser from <code>base</code>. The common expression module contains no copower, family or V-KLEI syntax.</p>
+</section></article>
+<footer class="project-links"><a href="../../../../klei-ad/studio/">KarCHAD</a><a href="../../runtime/NOTICE.txt">Runtime licences and relinking</a></footer></main></div>
+<script>(()=>{const menu=document.querySelector('.studio-menu');const narrow=window.matchMedia('(max-width: 760px)');const size=()=>{menu.open=!narrow.matches};size();narrow.addEventListener('change',size)})()</script>
+</body></html>

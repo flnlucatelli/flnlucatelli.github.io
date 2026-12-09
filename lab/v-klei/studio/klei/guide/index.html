@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Implementing V-KLEI · V-KLEI studio</title><style>:root { color-scheme: light; --paper:#f8f8f4; --panel:#fff; --ink:#202c28; --green:#165d4b; --muted:#52625a; --border:#ced7ce; --tint:#e3eee7; --serif:Georgia,Cambria,serif; --sans:system-ui,-apple-system,"Segoe UI",sans-serif; --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.5 var(--sans); }
+a { color:var(--green); text-underline-offset:3px }
+button,select,input,textarea { font:inherit; color:inherit }
+button,a,select,input { touch-action:manipulation }
+:focus-visible { outline:3px solid #3c8f75; outline-offset:3px }
+.skip { position:absolute; top:-100px; left:15px; padding:10px; background:white; z-index:10 }
+.skip:focus { top:10px }
+header { background:#163e33; color:white; border-bottom:4px solid #739f84 }
+.headerwrap { max-width:1600px; margin:auto; height:66px; padding:0 clamp(16px,3.5vw,55px); display:flex; align-items:center; justify-content:space-between }
+header a { color:inherit; text-decoration:none }
+.brand { display:inline-flex; align-items:center; gap:12px; font-weight:650; font-size:17px; letter-spacing:-.02em }
+.mark { border:1px solid #b5cfbc; height:31px; width:31px; display:grid; place-items:center; font:italic 23px/1 var(--serif) }
+.author { color:#dcE9DF; font-size:13px; letter-spacing:.015em }
+.shell { display:grid; grid-template-columns:190px minmax(0,1fr); gap:clamp(22px,3vw,52px); max-width:1600px; margin:auto; padding:32px clamp(16px,3.5vw,55px) 48px }
+.studio-menu nav { padding:8px 16px 0 0; border-right:1px solid var(--border) }
+.studio-menu nav h2 { margin:0 0 7px 9px; font:600 11px/1.5 var(--sans); letter-spacing:.09em; text-transform:uppercase; color:var(--muted) }
+.studio-menu nav h2:not(:first-child) { margin-top:30px }
+.studio-menu nav a { display:block; text-decoration:none; padding:7px 10px; margin:2px 0; border-radius:4px; font-size:14px; color:var(--ink) }
+.studio-menu nav a[aria-current=page] { background:var(--tint); font-weight:650; color:var(--green) }
+.studio-menu nav a:hover, .studio-menu nav a:focus-visible { background:var(--tint) }
+main { min-width:0 }
+h1 { margin:0; font:normal clamp(36px,4vw,59px)/1.06 var(--serif); letter-spacing:-.045em }
+.intro { max-width:76ch; margin:11px 0 23px; color:var(--muted); font-size:15px }
+.toolbar { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:flex-end; margin:0 0 15px }
+.field { display:flex; flex-direction:column; gap:4px; font-weight:550; font-size:12px; color:var(--muted); min-width:0 }
+.field select { max-width:100% }
+select,.field input { min-height:37px; padding:5px 8px; border-radius:4px; border:1px solid var(--border); background:var(--panel); color:var(--ink); font-size:14px; font-weight:400 }
+.action { border:1px solid var(--green); background:var(--green); padding:8px 18px; border-radius:4px; color:white; font-weight:620; cursor:pointer; min-height:38px }
+.action:hover { background:#104737 }
+.action:disabled { opacity:.65; cursor:wait }
+.live { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:13px; min-height:38px }
+input[type=checkbox] { accent-color:var(--green); width:16px; height:16px }
+.panels { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.88fr); min-height:370px; border:1px solid var(--border); background:var(--panel); border-radius:7px; overflow:hidden }
+.panel { display:flex; flex-direction:column; min-width:0 }
+.panel + .panel { border-left:1px solid var(--border); background:#f1f5ef }
+.panelbar { display:flex; justify-content:space-between; align-items:center; padding:9px 15px; border-bottom:1px solid var(--border); min-height:43px; gap:10px }
+.panelbar h2 { margin:0; font:600 13px var(--sans) }
+.panelbar button,.text-action { border:0; background:none; color:var(--green); font-size:12px; font-weight:600; padding:2px; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+.panelbar button:disabled { color:var(--muted); cursor:default; text-decoration:none }
+textarea { display:block; width:100%; flex:1; min-height:345px; padding:15px; font:14px/1.65 var(--mono); border:0; background:transparent; resize:vertical; tab-size:2; border-radius:0; color:var(--ink) }
+textarea:focus-visible { outline-offset:-3px }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:15px; font:14px/1.65 var(--mono); max-height:62vh; overflow:auto }
+.controls { display:flex; align-items:flex-end; flex-wrap:wrap; gap:9px; margin-bottom:14px }
+.controls .field input { width:155px; font-family:var(--mono); font-size:13px }
+.controls [hidden], [hidden] { display:none !important }
+.statusline { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; margin-top:8px }
+.status { color:var(--muted); font-size:13px; margin:0 }
+.status[data-state=error] { color:#8c3428 }
+.footer { margin-top:23px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted) }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:13px 0 28px }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:18px; display:block; color:var(--ink); text-decoration:none }
+.card:hover { border-color:var(--green) }
+.card strong { display:block; font:normal 24px var(--serif); color:var(--green); margin-bottom:6px }
+.card span { font-size:14px; color:var(--muted) }
+.section-title { font:normal 23px var(--serif); margin:25px 0 0 }
+@media(max-width:1000px) { .shell { grid-template-columns:150px minmax(0,1fr); gap:16px } .panels { grid-template-columns:1.1fr 1fr } .panelbar {padding:9px 10px} }
+@media(max-width:760px) { .shell {display:block; padding-top:12px} .studio-menu nav {display:flex; gap:4px; flex-wrap:wrap; margin:0 0 18px; padding:0 0 8px; border-right:0; border-bottom:1px solid var(--border)} .studio-menu nav h2 {display:none} .studio-menu nav a {padding:5px 7px; font-size:12px} .panels{grid-template-columns:1fr; min-height:0} .panel + .panel{border-left:0;border-top:1px solid var(--border)} textarea{min-height:260px} pre{min-height:95px} .intro{margin-bottom:15px} .author{font-size:11px} .headerwrap {height:54px} }
+@media(max-width:400px){.author{display:none}.field select{max-width:calc(100vw - 40px)}.toolbar{gap:8px}.controls .field input{width:110px}}
+article { max-width:78ch; font:17px/1.65 var(--serif); }
+article h2 {font:normal 28px/1.2 var(--serif); margin:1.2em 0 .4em}
+article math {font-size:.98em}
+article math[display=block] {overflow:auto; max-width:100%; padding:12px 0}
+details {margin-top:12px; color:var(--muted);max-width:80ch;font-size:13px}
+details summary {cursor:pointer; color:var(--green);font-weight:550}
+.doc-link { color:var(--green); font:600 13px var(--sans); white-space:nowrap; }
+article {margin:1.2rem 0 2rem;overflow-wrap:anywhere}
+article p,article ul,article ol {margin:.65rem 0 1rem}
+article h3,article h4 {line-height:1.25;margin:1.4rem 0 .45rem}
+article pre {background:var(--panel);border:1px solid var(--border);border-radius:5px;white-space:pre-wrap;max-height:none;margin:1rem 0;line-height:1.55}
+article code {font: .84em var(--mono);background:var(--tint);border-radius:2px;padding:.09em .14em}
+article pre code {background:transparent;padding:0;font:inherit}
+article table {border-collapse:collapse;max-width:100%;font: .9em var(--sans);margin:1rem 0;display:block;overflow:auto}
+article td,article th {border-bottom:1px solid var(--border);text-align:left;padding:.6em .7em;vertical-align:top}
+.chapter {padding:.3rem 0 1rem}
+.chapter + .chapter {border-top:1px solid var(--border)}
+.contents {padding:.9rem 2rem;background:var(--tint);border-radius:5px;font:1rem/1.8 var(--sans)}
+.doc-actions {font:600 .9rem var(--sans)}
+body {font-size:16px}
+.outbound {display:flex;gap:7px 18px;flex-wrap:wrap;margin-top:14px}
+.outbound a {font-weight:550;font-size:.85rem}
+
+/* Studio frame */
+:root {--paper:#fafbf9;--border:#ccd8d0;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--green:#195943}
+.shell {max-width:1536px;grid-template-columns:clamp(164px,14.2vw,216px) minmax(0,1fr);padding-top:clamp(26px,3vw,48px)}
+.shell main {max-width:1280px}
+main > h1 {font-size:clamp(2.4rem,4.3vw,4.3rem);text-wrap:balance}
+.studio-menu {margin:0;max-width:none;font-size:1rem}
+.studio-menu > summary {display:none}
+.studio-menu nav {border:0;padding:0 10px 0 0}
+.sidebar {border-right:1px solid var(--border)}
+.studio-menu nav h2 {margin-top:1.6rem;color:#53665b;font-size:.75rem}
+.studio-menu nav a,.live,.doc-link,.panelbar h2 {font-size:.875rem}
+.studio-menu nav a {line-height:1.4}
+.studio-menu nav a[aria-current=page] {box-shadow:inset 3px 0 var(--green)}
+.category {display:block;color:var(--green);font:normal 1.32rem/1.35 var(--serif);margin:.6rem 0 .2rem;letter-spacing:.005em}
+.category sub,.category sup {font-size:.67em;line-height:0}
+main > .direction {margin-top:.6rem}
+.intro {font-size:1rem;line-height:1.6;margin-bottom:1rem}
+.lead {max-width:61ch;margin:1.1rem 0 1.7rem;font-size:clamp(1.08rem,1.4vw,1.24rem)}
+.page-actions {display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin: .6rem 0 1.3rem}
+.field {font-size:.875rem}
+.field select {min-height:40px; padding-right:2.25rem;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23385449' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .7rem center}
+.action {min-height:40px}
+.status,.footer {font-size:.84rem}
+.orientation {padding:1rem 0 1.25rem;border-bottom:1px solid var(--border);margin-bottom:1rem}
+.orientation h2,.project-section h2,.background h2 {font:normal clamp(1.55rem,2.2vw,2rem)/1.2 var(--serif);margin:0 0 .65rem;letter-spacing:-.025em}
+.example-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 1.5rem;align-items:start}
+.example-layout pre {background:#edf3ee;color:#153f32;border-left:3px solid #74a28a;max-height:none;min-height:0}
+.example-layout p {margin:0 0 .65rem}
+.example-layout p code {font-size:.89em}
+.example-layout pre code {font:inherit}
+
+/* Each card identifies a language by its category before giving the links. */
+.language-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-top:3px solid var(--green);border-radius:4px;background:white}
+.language-card {display:flex;flex-direction:column;min-width:0;padding:clamp(16px,2vw,28px)}
+.language-card + .language-card {border-left:1px solid var(--border)}
+.language-card h3 {font:normal clamp(1.66rem,2.5vw,2.45rem)/1.1 var(--serif);margin:0 0 .3rem;letter-spacing:-.035em}
+.language-card .category {font-size:1.075rem;margin:.3rem 0 .32rem}
+.language-card p {color:var(--muted);font-size:1rem;line-height:1.55;margin:.5rem 0 1.3rem}
+.card-links {display:flex;gap:.45rem 1rem;flex-wrap:wrap;margin-top:auto}
+.card-links a {font-size:.88rem;font-weight:600}
+.card-links a:first-child,.doc-link {text-decoration-thickness:1.5px}
+.project-section,.background {margin:clamp(1.9rem,4vw,3.2rem) 0}
+.project-section > p,.background p {color:var(--muted);max-width:74ch}
+.transform-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.8vw,3rem)}
+.transform-groups h3 {font-size:1rem;margin:.55rem 0;color:var(--green)}
+.transform-list {list-style:none;padding:0;margin:0}
+.transform-list li {border-top:1px solid var(--border)}
+.transform-list a {padding:.8rem 0 1rem;display:grid;gap:.2rem;text-decoration:none}
+.transform-list a:hover strong,.transform-list a:focus-visible strong {text-decoration:underline}
+.direction {display:block;color:var(--green);font:550 .875rem/1.4 var(--sans)}
+.transform-list strong {font:normal 1.38rem/1.35 var(--serif);color:var(--ink)}
+.explain {color:var(--muted);font-size:.95rem}
+.background {border-top:1px solid var(--border);padding-top:1.4rem}
+@media(min-width:761px) {.studio-menu:not([open]) > nav {display:block}}
+@media(max-width:1060px) {
+ .language-card {padding:16px}
+ .example-layout {grid-template-columns:1fr}
+}
+@media(max-width:760px) {
+ .shell {display:block;padding-top:0}
+ .sidebar {border-right:0;border-bottom:1px solid var(--border);margin-bottom:1.25rem}
+ .studio-menu > summary {display:list-item;padding:.75rem .2rem;font-size:.9rem}
+ .studio-menu nav {display:block;padding:0 0 12px;margin:0;border-bottom:0}
+ .studio-menu nav h2 {display:block;margin:1rem 0 .3rem .6rem}
+ .studio-menu nav a {display:inline-block;margin:2px;padding:7px 8px}
+ .studio-menu nav a[aria-current=page] {box-shadow:none}
+ .language-grid {grid-template-columns:1fr}
+ .language-card + .language-card {border-left:0;border-top:1px solid var(--border)}
+ .language-card p {margin:.45rem 0 .7rem}
+ .transform-groups {grid-template-columns:1fr}
+ .field, .live, .doc-link,.card-links a,.panelbar button {font-size:.9rem}
+}
+@media print {
+ header,.sidebar,.skip,.page-actions,.doc-actions {display:none}
+ body,.shell {background:white}
+ .shell {display:block;padding:0} main > h1{font-size:34pt}
+ article {max-width:none;font-size:11pt} article pre {break-inside:avoid}
+}
+
+
+.project-lead{max-width:70ch;font-size:1.04rem;line-height:1.62;margin:.7rem 0 1.1rem}.repo{color:#e2eee8;font-size:.92rem;text-underline-offset:.2em}.project-links{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;border-top:1px solid var(--border);padding:1.1rem 0;margin-top:1.6rem;font-size:.95rem}.project-links a{color:var(--green)}
+.ref-article { --ref-ink: var(--ink, #20352c); --ref-rule: var(--border, #cdd8cf); --ref-wash: var(--tint, #e8f1ea); max-width: 53rem; color: var(--ref-ink) }
+.ref-article .ref-contents { display:flex; flex-wrap:wrap; gap:.4rem 1.15rem; margin:.8rem 0 2rem; padding:.7rem 0; border:0; border-block:1px solid var(--ref-rule); font-size:.94rem }
+.ref-contents a { padding: .15rem 0; margin: 0; color: var(--green, #165d4b); text-decoration: underline; text-underline-offset:.2em }
+.ref-article section { margin: 0 0 2.2rem; scroll-margin-top:1rem }
+.ref-article section h2 { font:500 clamp(1.55rem,2.5vw,2rem)/1.22 Georgia,Cambria,serif; letter-spacing:-.022em; margin:0 0 .7rem }
+.ref-article section p { font-size:1rem; line-height:1.63; max-width:76ch; margin:.45rem 0 1rem }
+.ref-formula { border-left:3px solid var(--green,#24654c); background:var(--ref-wash); padding:.7rem 1rem; margin:.7rem 0 1rem; font:1.16rem/1.55 Georgia,Cambria,serif; overflow-wrap:anywhere }
+.ref-sample { background:#fff; border:1px solid var(--ref-rule); border-radius:.32rem; margin:.8rem 0 }
+.ref-sample figcaption { border-radius:.32rem .32rem 0 0; padding:.45rem .9rem; color:var(--ref-ink); background:var(--ref-wash); font:600 .875rem/1.4 system-ui,sans-serif }
+.ref-article .ref-sample pre { padding:.8rem .9rem; max-height:none; margin:0; border:0; background:transparent; color:var(--ref-ink); overflow:auto; font: .91rem/1.58 var(--mono,ui-monospace,monospace); white-space:pre }
+.ref-sample pre code { background:transparent; padding:0; font:inherit; white-space:inherit; color:inherit }
+.ref-table { margin: .65rem 0 1rem; overflow-x:auto }
+.ref-table table { width:100%; margin:0; border-collapse:collapse; text-align:left; font:.95rem/1.52 system-ui,sans-serif }
+.ref-table th, .ref-table td { padding:.58rem .7rem; border:0; border-bottom:1px solid var(--ref-rule); vertical-align:top }
+.ref-table th { background:var(--ref-wash); font-weight:630 }
+.ref-table td code { overflow-wrap:anywhere; white-space:normal }
+.ref-math { font: 1.08em Georgia,Cambria,serif }
+@media(max-width:36rem) {
+  .ref-table td,.ref-table th { padding:.53rem .4rem }
+  .ref-article .ref-contents { gap:.25rem .75rem }
+  .ref-article .ref-sample pre { white-space:pre-wrap; overflow-wrap:anywhere }
+}
+.ref-article .ref-action { margin: -.1rem 0 1rem; font-size:.94rem; font-weight:600 }
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="headerwrap"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">k</span>V-KLEI studio</a><a class="repo" href="../">V-KLEI playground</a></div></header>
+<div class="shell"><div class="sidebar"><details class="studio-menu" open><summary>Studio navigation</summary><nav aria-label="Studio pages"><a href="../../index.html">Studio overview</a><h2>Languages</h2><a href="../../klei/index.html">V-KLEI</a><a href="../../base/index.html">VBase</a><a href="../../fam/index.html">VFam</a><h2>Equivalence</h2><a href="../../fam/from-klei/index.html">V-KLEI → VFam</a><a href="../../klei/from-fam/index.html">VFam → V-KLEI</a><h2>Ambient maps</h2><a href="../../base/from-klei/index.html">V-KLEI → VBase</a><a href="../../fam/from-base/index.html">VBase → VFam</a><h2>Syntax and semantics</h2><a href="../../reference/klei/index.html">V-KLEI reference</a><a href="../../reference/base/index.html">VBase reference</a><a href="../../reference/fam/index.html">VFam reference</a><h2>Background</h2><a href="../../background/index.html">Idempotents as types</a><a href="../../klei/guide/index.html" aria-current="page">Haskell implementation</a></nav></details></div>
+<main id="main"><h1>Implementing V-KLEI</h1><span class="category">Kar(Copow(<i>Vect</i><sub>ℚ</sub><sup>op</sup>))</span><p class="intro">Types as idempotents, point-indexed linear maps, and the implementation of the checker.</p><div class="page-actions"><a class="doc-link" href="../../klei/index.html">Open playground</a><a class="doc-link" href="../../reference/klei/index.html">Syntax and semantics</a></div><article><ol class="contents"><li><a href="#chapter-0">Language reference</a></li><li><a href="#chapter-1">Working with retracts</a></li><li><a href="#chapter-2">The Haskell implementation</a></li></ol><section class="chapter" id="chapter-0" aria-label="Language reference"><h2 id="ch-0-v-klei.-a-language-for-the-karoubi-completion-of-copowers">V-KLEI. A language for the Karoubi completion of copowers</h2>
+<p>Fernando Lucatelli Nunes</p>
+<p>V-KLEI stands for <em>Vectorial Karoubi Language with Explicit Idempotents</em>. The Dutch word <em>klei</em> means clay. The grammar selects an executable rational fragment of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow><mi>ℚ</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Kar}(\mathrm{Copow}(\mathrm{Vect}_{\mathbb Q}^{\mathrm{op}}))</annotation></semantics></math>. Its carriers, spaces and maps are those generated by the constructors and primitives below.</p>
+<h3 id="ch-0-a-point-and-a-linear-map">A point and a linear map</h3>
+<p>Suppose I give a function on rational numbers. What else do I have to give in order to obtain a morphism? In V-KLEI I first choose an object at either end. Each object specifies a carrier of points, a linear space, and an idempotent. Then, at each input point, I specify a linear map <strong>from the output space to the input space</strong>. We can already see the distinction in a program of six lines.</p>
+<pre class="text"><code>type A = (Q, Q, id);
+type B = (Q, Q[2], id);
+arrow f(x : A) : B = x + 1 | w =&gt; fst(w) + 2*snd(w);
+
+typeof f;          -- A -&gt; B
+eval f(3);         -- 4
+f(3; (4,5));       -- value = 4; linear = 14</code></pre>
+<p>There is exactly one rational coordinate in the point <code>f(3)</code>. There are two in the argument <code>(4,5)</code> to its linear map, because I chose the space <code>Q[2]</code> for <code>B</code>. The answer <code>14</code> belongs to the space of <code>A</code>. I could equally well declare <code>type C = (Q, Zero, id);</code>. All three objects have the same point carrier.</p>
+<p>The interpreter and its examples form an independent Haskell project. From the directory containing <code>cabal.project</code>, run</p>
+<pre class="sh"><code>cabal build exe:klei
+cabal run exe:v-klei -- target/examples/explicit-triples.tgt
+cabal test kar-target:target-tests</code></pre>
+<p>To follow the construction of the interpreter, start with the implementation notes. The rest of this manual describes the language one can write and the mathematics of its type formers. <a href="../../klei/guide/index.html#chapter-2">Implementation notes</a> · <a href="../#edit=--+Three+objects+have+the+same+point+carrier.+Their+chosen+linear+spaces+differ.%0Atype+Line+++%3D+%28Q%2C+Q%2C+id%29%3B%0Atype+Plane++%3D+%28Q%2C+Q+%2A+Q%2C+id%29%3B%0Atype+Silent+%3D+%28Q%2C+Zero%2C+id%29%3B%0A%0Aarrow+lineId+++%3A+Line+-%3E+Line+++++%3D+identity%5BLine%5D%3B%0Aarrow+planeId++%3A+Plane+-%3E+Plane+++%3D+identity%5BPlane%5D%3B%0Aarrow+silentId+%3A+Silent+-%3E+Silent+%3D+identity%5BSilent%5D%3B%0A%0AlineId%283%3B+4%29%3B%0AplaneId%283%3B+%284%2C+5%29%29%3B%0AsilentId%283%3B+%28%29%29%3B%0A%0A--+The+output+point+is+4.+The+linear+map+sends+%284%2C+5%29+to+4+%2B+2%2A5.%0Aarrow+mix%28x+%3A+Line%29+%3A+Plane+%3D+x+%2B+1+%7C+w+%3D%3E+fst%28w%29+%2B+2%2Asnd%28w%29%3B%0Atypeof+mix%3B%0Amix%283%3B+%284%2C+5%29%29%3B%0A%0A--+At+false+the+idempotent+discards+the+second+coordinate.%0Atype+Flag+%3D+%28Bool%2C+Q+%2A+Q%2C+b+%3D%3E+b+%7C+w+%3D%3E+if+b+then+w+else+%28fst%28w%29%2C+zero%29%29%3B%0Aarrow+flagId+%3A+Flag+-%3E+Flag+%3D+identity%5BFlag%5D%3B%0AflagId%28false%3B+%284%2C+5%29%29%3B%0AflagId%28true%3B+%284%2C+5%29%29%3B%0A&amp;mode=klei">Runnable first example</a> · <a href="../../klei/guide/index.html#chapter-1">Working with retracts</a></p>
+<h3 id="ch-0-what-an-object-denotes">What an object denotes</h3>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow><mi>ℚ</mi></msub><annotation encoding="application/x-tex">\mathrm{Vect}_{\mathbb Q}</annotation></semantics></math> for vector spaces over the rationals. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow><mi>ℚ</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Copow}(\mathrm{Vect}_{\mathbb Q}^{\mathrm{op}})</annotation></semantics></math> we may describe an object by a pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,V)</annotation></semantics></math>, the constant family with value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> indexed by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>. An ambient map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(X,V)\to(Y,W)</annotation></semantics></math> consists of a function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">f:X\to Y</annotation></semantics></math> together with a linear map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>x</mi></msub><mo>:</mo><mi>W</mi><mo>→</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">L_x:W\to V</annotation></semantics></math> for each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">x\in X</annotation></semantics></math>. The interpreter represents the result at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> by the pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><msub><mi>L</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(f(x),L_x)</annotation></semantics></math>.</p>
+<p>A type in the Karoubi completion is a triple <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo>,</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(X,V,e)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e=(r,p)</annotation></semantics></math> is an idempotent endomorphism of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,V)</annotation></semantics></math>. Spell out the equation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>2</mn></msup><mo>=</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">e^2=e</annotation></semantics></math>. For every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">x\in X</annotation></semantics></math> we require</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mi>x</mi></msub><mo>∘</mo><msub><mi>p</mi><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>=</mo><msub><mi>p</mi><mi>x</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r(r(x))=r(x),\qquad p_x\circ p_{r(x)}=p_x .
+</annotation></semantics></math></p>
+<p>At a fixed point of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> the corresponding space is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>im</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{im}(p_x)</annotation></semantics></math>. Away from fixed points the equation involves <strong>two</strong> indices. This matters even for a Boolean carrier.</p>
+<pre class="text"><code>type Flag = (Bool, Q, b =&gt; true | w =&gt; if b then w else 2*w);
+arrow i : Flag -&gt; Flag = identity[Flag];
+
+i(false; 3);       -- value = true; linear = 6
+i(true; 3);        -- value = true; linear = 3
+(i . i)(false; 3); -- value = true; linear = 6</code></pre>
+<p>At <code>false</code> we double the vector and move the point to <code>true</code>. At <code>true</code> the map acts identically. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>∘</mo><msub><mi>p</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">p_{\mathrm{false}}\circ p_{\mathrm{true}}</annotation></semantics></math> doubles the vector, as required. Requiring <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow><mn>2</mn></msubsup><mo>=</mo><msub><mi>p</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">p_{\mathrm{false}}^2=p_{\mathrm{false}}</annotation></semantics></math> would reject this valid type.</p>
+<p>The identity of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>. Given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=(Y,W,d)</annotation></semantics></math>, a morphism <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>:</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">h:A\to B</annotation></semantics></math> satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>d</mi><mo>∘</mo><mi>h</mi><mo>∘</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">h=d\circ h\circ e</annotation></semantics></math>. A primitive <code>arrow</code> declaration may specify an arbitrary well-typed ambient map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. Its interpretation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∘</mo><mi>k</mi><mo>∘</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">d\circ k\circ e</annotation></semantics></math>. This convention gives a morphism even when a user supplies a raw representative of an input point. Ascribing a point explicitly, as in <code>(x : A)</code>, applies its point projector.</p>
+<h4 id="ch-0-carriers-spaces-and-object-expressions">Carriers, spaces and object expressions</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Place in a declaration</th>
+<th>Forms</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Point carrier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></td>
+<td><code>Q</code>, <code>Bool</code>, <code>Unit</code>, <code>Void</code>, <code>Q[n]</code>, products and sums</td>
+<td>Rationals, Booleans, singleton, empty carrier, tuples, pairs, tagged points</td>
+</tr>
+<tr class="even">
+<td>Linear space <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></td>
+<td><code>Zero</code>, <code>Q</code>, <code>Q[n]</code>, <code>V * W</code>, <code>Calls[X,V]</code></td>
+<td>Zero space, rational line, coordinate tuple, biproduct, formal finite sums indexed by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Object</td>
+<td>A declared name, <code>One</code>, <code>Empty</code>, <code>A * B</code>, <code>A + B</code>, <code>A -&gt; B</code></td>
+<td>A named object, terminal object, initial object, product, coproduct, exponential</td>
+</tr>
+<tr class="even">
+<td>Ambient object</td>
+<td><code>ambient[T]</code></td>
+<td>The parent of a split, or the declared host itself for an identity triple</td>
+</tr>
+</tbody>
+</table>
+<p>An object name in the carrier position supplies its points. We can also use <code>A -&gt; B</code> as a carrier when <code>A</code> and <code>B</code> are <strong>objects</strong>. A function point contains both its point computation and its linear map. Bare <code>Q</code> in <code>typeof 3;</code> is a point sort. To use rational points as the domain or codomain of a morphism, declare the whole triple. Two fresh triple declarations have distinct names, even if their fields have identical spellings. Use <code>type Other = A;</code> when a second name should denote the very same object.</p>
+<p><code>Q[n]</code> is available in both the carrier and space positions. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> is an integer literal between 0 and 4096. In carrier position <code>Q[0]</code> is <code>Unit</code>. In space position it is <code>Zero</code>. Each uses <code>()</code>. In either position <code>Q[1]</code> is <code>Q</code> and <code>Q[3]</code> is <code>Q * (Q * Q)</code>. Likewise <code>(1,2,3)</code> abbreviates <code>(1,(2,3))</code>. The two occurrences of <code>Q</code> in <code>(Q,Q,id)</code> make independent choices.</p>
+<h4 id="ch-0-checking-an-idempotent-and-giving-its-image-a-name">Checking an idempotent and giving its image a name</h4>
+<p>For a programmed projector the checker enumerates the ambient points when it can. It first compares the two point computations, then checks the linear equation on a rational basis by comparing each coordinate. Finite carriers built from <code>Bool</code>, <code>Unit</code>, <code>Void</code>, products and coproducts admit these checks. The linear basis may include finite indexed sums. An empty point domain makes both laws vacuous. The distinguished projector <code>id</code> works for every host.</p>
+<p>For instance, I can use rational points and prove by hand that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>↦</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(a,b)\mapsto(a+b,0)</annotation></semantics></math> is idempotent for every point. I record that proof obligation with <code>assume</code>. Applying the projector twice gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a+b+0,0)</annotation></semantics></math>.</p>
+<pre class="text"><code>type T = (Q, Q[2], assume x =&gt; x | w =&gt; (fst(w)+snd(w), zero));
+arrow i : T -&gt; T = identity[T];
+i(8; (3,4));       -- value = 8; linear = (7, 0)</code></pre>
+<p>Ordinary declarations require automatic verification. An assumed declaration still type-checks and fails if the checker discovers a counterexample. It accepts the outstanding obligation when full verification is beyond the implemented enumeration. In particular, points of <code>Q</code> and arbitrary function points cannot be enumerated in this way.</p>
+<p>Now suppose an endomorphism has already been defined and one wants its image as the domain of a later map. This is precisely what <code>split</code> does.</p>
+<pre class="text"><code>type Host = (Unit, Q[2], id);
+arrow e(x : Host) : Host = x | [[1,1],[0,0]];
+type Image = split e;
+
+arrow inc : Image -&gt; Host = embedMap[Image];
+arrow ret : Host -&gt; Image = projectMap[Image];
+(inc . ret)((); (4,5)); -- value = (); linear = (9, 0)
+(ret . inc)((); (4,5)); -- value = (); linear = (9, 0)
+typeof inc;             -- Image -&gt; Host</code></pre>
+<p>The first composite is the original <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> on <code>Host</code>. The second is the identity of <code>Image</code>. The printed vectors agree because both use the ambient pair of coordinates. On points one can write <code>project[Image](x)</code> and <code>embed(y)</code>. There is also <code>type T = assume split e;</code>, with the same proof obligation as the corresponding triple declaration. Writing an object with a projector already gives its image a type. A separate <code>split</code> is useful when the idempotent has been named earlier or obtained by composition.</p>
+<h4 id="ch-0-points-and-arrows-of-a-split">Points and arrows of a split</h4>
+<p>Here is a slightly different example. I want to see the effect of the projector on the points as well.</p>
+<pre class="text"><code>type H = (Bool, Q[2], id);
+arrow p(b : H) : H = true | w =&gt; (fst(w)+snd(w),zero);
+type I = split p;
+
+typeof project[I](false);        -- I
+eval project[I](false);          -- true
+typeof embed(project[I](false)); -- H
+eval embed(project[I](false));   -- true
+
+arrow inc : I -&gt; H = embedMap[I];
+arrow ret : H -&gt; I = projectMap[I];
+(inc . ret)(false; (4,5));                -- value = true; linear = (9, 0)
+(ret . inc)(project[I](false); (4,5));    -- value = true; linear = (9, 0)</code></pre>
+<p>I have just one point in the image. On projecting <code>false</code>, I get this unique point, and on including it back in <code>H</code>, I get <code>true</code>. The point operations suffice to ask those two questions. To compose the actual arrows I need the second pair of operations, which include their linear actions. The last line is the identity of <code>I</code>, represented in ambient coordinates. Every vector of the form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,0)</annotation></semantics></math> is already fixed.</p>
+<p><a href="../../reference/klei/#embed">Run these calculations in the studio</a></p>
+<h3 id="ch-0-writing-a-morphism-and-computing-with-it">Writing a morphism and computing with it</h3>
+<p>I use <code>arrow</code> for every morphism. A bound argument introduces the two clauses of a primitive, separated by <code>|</code>. With a type signature and an arrow expression on the right, the same keyword introduces a composite or a structural map. The linear action of such an expression comes from its constituents.</p>
+<pre class="text"><code>type Line = (Q, Q, id);
+arrow h(x : Line) : Line = x + 1 | w =&gt; w;
+arrow g(x : Line) : Line = 2*x   | w =&gt; 2*w;
+arrow f(x : Line) : Line = x*x   | w =&gt; 2*x*w;
+
+type End = typeof(f);
+arrow k : End = f . g . h;
+typeof k;           -- Line -&gt; Line
+eval k(2);          -- 36
+(f . g . h)(2; 1);  -- value = 36; linear = 24</code></pre>
+<p>The successive points are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">2,3,6,36</annotation></semantics></math>. At the point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>, the linear map of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> sends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math>. The map of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> sends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>24</mn><annotation encoding="application/x-tex">24</annotation></semantics></math>, and the map of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> fixes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>24</mn><annotation encoding="application/x-tex">24</annotation></semantics></math>. In general, if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><msub><mi>L</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(x)=(y,L_x)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>,</mo><msub><mi>M</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(y)=(z,M_y)</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo>∘</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>,</mo><msub><mi>L</mi><mi>x</mi></msub><mo>∘</mo><msub><mi>M</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(g\circ h)(x)=(z,L_x\circ M_y)</annotation></semantics></math>. This single formula explains both orders in the example. <a href="../#edit=type+Line+%3D+%28Q%2C+Q%2C+id%29%3B%0A%0A--+Forward+order+at+2%3A+h+takes+2+to+3%2C+g+takes+3+to+6%2C+f+takes+6+to+36.%0Aarrow+h%28x+%3A+Line%29+%3A+Line+%3D+x+%2B+1+%7C+w+%3D%3E+w%3B%0Aarrow+g%28x+%3A+Line%29+%3A+Line+%3D+2%2Ax+++%7C+w+%3D%3E+2%2Aw%3B%0Aarrow+f%28x+%3A+Line%29+%3A+Line+%3D+x%2Ax+++%7C+w+%3D%3E+2%2Ax%2Aw%3B%0A%0Atype+EndLine+%3D+typeof%28f%29%3B%0Aarrow+k+%3A+EndLine+%3D+f+.+g+.+h%3B%0A%0Atypeof+k%3B++++++++++++++--+Line+-%3E+Line%0Aeval+k%282%29%3B+++++++++++++--+36%0Ak%282%3B+1%29%3B+++++++++++++++--+value+%3D+36%3B+linear+%3D+24%0A%28f+.+g+.+h%29%282%3B+1%29%3B+++++--+the+same+observation+directly+on+the+composite%0A&amp;mode=klei">Composition example</a></p>
+<p>Three observations are available. <code>typeof k</code> gives the function type. <code>eval k(x)</code> computes its point. The top-level query <code>k(x; w);</code> prints the point and the result of applying its linear map to <code>w</code>. In a linear clause the same notation denotes just the linear result. Inside a point expression, for example <code>let v = k(x; w) in ...</code>, the result is available as point data when both endpoint spaces have rational coordinate representations. Weighted call spaces have their own observation syntax below.</p>
+<h4 id="ch-0-what-an-evaluation-demands">What an evaluation demands</h4>
+<p>The interpreter checks declarations in their order of appearance. Both clauses of an arrow, and both branches of a conditional, must type-check. Elaborating a programmed projector may actually compute its values at points and basis vectors. Once the program has checked, ordinary point terms are evaluated on demand. A local point binding shares its value. A conditional needs its Boolean test and then the chosen branch. Projecting the first component of a pair can leave the second unevaluated.</p>
+<p>For example, an arrow may have the point rule <code>x*x</code> and the linear rule <code>w =&gt; 7*w</code>. At the input 3, <code>eval f(3);</code> displays 9. The query <code>f(3; 2);</code> displays <code>value = 9; linear = 14</code>. The first query requests the point component of the arrow. A programmer can also explicitly use a linear observation <em>inside</em> a point calculation. The implementation strategy determines when the Haskell evaluator forces the corresponding values. The categorical interpretation fixes the point and the linear map that each observation denotes.</p>
+<h4 id="ch-0-point-expressions-and-linear-expressions">Point expressions and linear expressions</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>42</code>, <code>0.125</code>, <code>1/8</code>, <code>true</code>, <code>false</code>, <code>()</code></td>
+<td>Rational, Boolean and unit literals</td>
+</tr>
+<tr class="even">
+<td><code>(x,y)</code>, <code>fst(p)</code>, <code>snd(p)</code></td>
+<td>Pairing and projections</td>
+</tr>
+<tr class="odd">
+<td><code>left(x)</code>, <code>right(y)</code></td>
+<td>Injections of points. A type annotation, e.g. <code>(left(3) : Q + Unit)</code>, specifies a summand which cannot be inferred.</td>
+</tr>
+<tr class="even">
+<td><code>case s of left(x) =&gt; a \| right(y) =&gt; b</code></td>
+<td>Branch on a tagged point and bind its contents</td>
+</tr>
+<tr class="odd">
+<td><code>if q then a else b</code>, <code>let x = a in b</code></td>
+<td>Branch on a Boolean or bind a value with lexical scope</td>
+</tr>
+<tr class="even">
+<td><code>(x : T)</code>, <code>(absurd(x) : T)</code></td>
+<td>Type ascription and elimination of an empty carrier</td>
+</tr>
+<tr class="odd">
+<td><code>f(x)</code>, <code>f(x,y)</code>, <code>f(x)(y)</code></td>
+<td>Apply a function to a point, to a pair, or twice in succession</td>
+</tr>
+<tr class="even">
+<td><code>project[T](x)</code>, <code>embed(y)</code></td>
+<td>Point operations for a split</td>
+</tr>
+<tr class="odd">
+<td><code>f . g</code>, <code>(f . g)(x; w)</code></td>
+<td>Compose named function points and observe the composite</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>arrow f(x : A) : B = t | w =&gt; s</code>, the bound names <code>x</code> and <code>w</code> must be distinct. The body <code>s</code> has access to the point <code>x</code>. At each fixed <code>x</code> it must describe a linear map in <code>w</code>. The available constructors are <code>w</code>, <code>zero</code>, zero literal <code>0</code>, pairing, projections, addition, subtraction, negation, scalar multiplication and applications of already defined linear actions. <code>()</code> is the vector in <code>Zero</code>. <code>if</code> and <code>case</code> may branch on point data. <code>let</code> can share a point computation or a linear subexpression. An ascription <code>(w : Q[2])</code> selects a coordinate space, and <code>(w : T)</code> selects the space of a declared object <code>T</code>. Finite sums additionally admit <code>calls</code> and <code>fold</code>.</p>
+<p>The distinction can be tested on the smallest example. In the scalar object <code>Line</code> the expression <code>2*x*w</code> uses the point to choose a coefficient. Replacing it by <code>w*w</code> fails the linearity check. Likewise <code>dot(v,w)</code> is linear when the coordinate vector <code>v</code> depends only on the point. A conditional which examines <code>w</code> cannot serve as a point-dependent choice of a linear map. The checker recognizes a grammar of linear constructions. An algebraic identity simplifying an arbitrary expression to zero is outside this check.</p>
+<p>For coordinate spaces one may write a matrix in place of the linear clause. In <code>arrow f(x : A) : B = t | [[a,b],[c,d]];</code> the rows index the linear coordinates of <code>A</code> and the columns those of <code>B</code>. Entries are rational point expressions and may depend on <code>x</code>. In particular <code>| [[x]]</code> represents multiplication by the point <code>x</code>. An indexed direct sum uses a linear clause.</p>
+<h3 id="ch-0-forming-objects">Forming objects</h3>
+<p>Fix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo>,</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(X,V,e)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=(Y,W,d)</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e=(r,p)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d=(s,q)</annotation></semantics></math>. Products, coproducts and function objects each specify all three fields of a triple. The product and coproduct are particularly easy to confuse here, since both use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>⊕</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">V\oplus W</annotation></semantics></math> as a common ambient vector space.</p>
+<h4 id="ch-0-product-and-terminal-object">Product and terminal object</h4>
+<p>For <code>A * B</code> take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>×</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X\times Y</annotation></semantics></math> as the carrier. The point projector sends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(r(x),s(y))</annotation></semantics></math>, and the linear projector at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math> sends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(v,w)</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><msub><mi>q</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p_x(v),q_y(w))</annotation></semantics></math>. Given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>C</mi><mo>→</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">f:C\to A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">g:C\to B</annotation></semantics></math>, <code>pair(f,g)</code> has point component <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>↦</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c\mapsto(f(c),g(c))</annotation></semantics></math>, writing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(c),g(c)</annotation></semantics></math> for the point outputs. Its linear action is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>↦</mo><msubsup><mi>L</mi><mi>c</mi><mi>f</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msubsup><mi>L</mi><mi>c</mi><mi>g</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(v,w)\longmapsto L^f_c(v)+L^g_c(w).
+</annotation></semantics></math></p>
+<p>Composing with either projection recovers the corresponding map. Conversely a linear map out of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>⊕</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">V\oplus W</annotation></semantics></math> is determined by its two restrictions, which gives uniqueness. <code>One</code> has carrier a singleton and space zero. Its unique incoming map <code>terminal[C]</code> returns <code>()</code> and the zero linear map.</p>
+<h4 id="ch-0-coproduct-and-initial-object">Coproduct and initial object</h4>
+<p>For <code>A + B</code> take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>+</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X+Y</annotation></semantics></math> as carrier. The tag determines which summand survives projection.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ambient point</th>
+<th>Point after projection</th>
+<th>Linear projector on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(v,w)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">l</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{inl}(x)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">l</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{inl}(r(x))</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p_x(v),0)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{inr}(y)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{inr}(s(y))</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>q</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,q_y(w))</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<pre class="text"><code>type A = (Bool, Q, b =&gt; true | w =&gt; if b then w else 2*w);
+type B = (Unit, Q[2], x =&gt; x | w =&gt; (fst(w)+snd(w), zero));
+arrow i : A + B -&gt; A + B = identity[A + B];
+
+i(left(false); (3,(4,5))); -- value = left(true); linear = (6, (0, 0))
+i(right(()); (3,(4,5)));   -- value = right(()); linear = (0, (9, 0))</code></pre>
+<p>Why does this construct the coproduct <strong>in the completion</strong>? Given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>A</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">f:A\to C</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">g:B\to C</annotation></semantics></math>, <code>cases(f,g)</code> acts by the chosen branch on points. On a left point its linear action sends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>L</mi><mi>x</mi><mi>f</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(L_x^f(t),0)</annotation></semantics></math>. On a right point it sends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msubsup><mi>L</mi><mi>y</mi><mi>g</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,L_y^g(t))</annotation></semantics></math>. Composing this copair with <code>leftMap[A,B]</code> or <code>rightMap[A,B]</code> gives back <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>. Conversely, every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>:</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">k:A+B\to C</annotation></semantics></math> satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>k</mi><mo>∘</mo><msub><mi>e</mi><mrow><mi>A</mi><mo>+</mo><mi>B</mi></mrow></msub></mrow><annotation encoding="application/x-tex">k=k\circ e_{A+B}</annotation></semantics></math>. At a left point this equation makes the right coordinate of its linear result zero. The restriction along the left injection determines the other coordinate. The right branch gives the symmetric argument, so the two restrictions determine <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. The accompanying program runs both equations on the displayed types. <a href="../#edit=--+Both+idempotents+can+be+checked+on+all+points+and+basis+vectors.%0Atype+A+%3D+%28Bool%2C+Q%2C+b+%3D%3E+true+%7C+w+%3D%3E+if+b+then+w+else+2%2Aw%29%3B%0Atype+B+%3D+%28Unit%2C+Q+%2A+Q%2C+x+%3D%3E+x+%7C+w+%3D%3E+%28fst%28w%29+%2B+snd%28w%29%2C+zero%29%29%3B%0Atype+Line+%3D+%28Q%2C+Q%2C+id%29%3B%0A%0Aarrow+l+%3A+A+-%3E+A+%2B+B+%3D+leftMap%5BA%2CB%5D%3B%0Aarrow+r+%3A+B+-%3E+A+%2B+B+%3D+rightMap%5BA%2CB%5D%3B%0Aarrow+i+%3A+A+%2B+B+-%3E+A+%2B+B+%3D+identity%5BA+%2B+B%5D%3B%0A%0A--+The+same+ambient+vector+is+projected+differently+at+the+two+tags.%0Ai%28left%28false%29%3B+%283%2C%284%2C5%29%29%29%3B+++--+value+%3D+left%28true%29%3B+linear+%3D+%286%2C+%280%2C+0%29%29%0Ai%28right%28%28%29%29%3B+++%283%2C%284%2C5%29%29%29%3B+++--+value+%3D+right%28%28%29%29%3B+linear+%3D+%280%2C+%289%2C+0%29%29%0A%0Aarrow+f%28b+%3A+A%29+%3A+Line+%3D+if+b+then+1+else+0+%7C+w+%3D%3E+w%3B%0Aarrow+g%28x+%3A+B%29+%3A+Line+%3D+2+%7C+w+%3D%3E+%28w%2Cw%29%3B%0Aarrow+h+%3A+A+%2B+B+-%3E+Line+%3D+cases%28f%2Cg%29%3B%0A%0A--+The+restrictions+of+the+copair+recover+f+and+g.%0A%28h+.+l%29%28false%3B+3%29%3B+++++++++++--+value+%3D+1%3B+linear+%3D+6%0Af%28false%3B+3%29%3B+++++++++++++++++--+value+%3D+1%3B+linear+%3D+6%0A%28h+.+r%29%28%28%29%3B+3%29%3B++++++++++++++--+value+%3D+2%3B+linear+%3D+%286%2C+0%29%0Ag%28%28%29%3B+3%29%3B++++++++++++++++++++--+value+%3D+2%3B+linear+%3D+%286%2C+0%29%0A%0A--+Copairing+the+restrictions+recovers+h+on+both+summands.%0Aarrow+k+%3A+A+%2B+B+-%3E+Line+%3D+cases%28h+.+l%2C+h+.+r%29%3B%0Ak%28left%28false%29%3B+3%29%3B+++++++++++--+value+%3D+1%3B+linear+%3D+%286%2C+%280%2C+0%29%29%0Ah%28left%28false%29%3B+3%29%3B+++++++++++--+value+%3D+1%3B+linear+%3D+%286%2C+%280%2C+0%29%29%0Ak%28right%28%28%29%29%3B+3%29%3B+++++++++++++--+value+%3D+2%3B+linear+%3D+%280%2C+%286%2C+0%29%29%0Ah%28right%28%28%29%29%3B+3%29%3B+++++++++++++--+value+%3D+2%3B+linear+%3D+%280%2C+%286%2C+0%29%29%0A&amp;mode=klei">Coproduct equations</a></p>
+<p><code>Empty</code> has empty point carrier and zero space. <code>initial[C]</code> is its unique map into <code>C</code>. These nullary and binary constructors give all finite coproducts by nesting. The surface language has no general constructor taking an arbitrary family of object types. <code>Calls[X,V]</code> forms an indexed sum of <em>linear spaces</em>, with a common weight space <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>.</p>
+<h4 id="ch-0-function-object">Function object</h4>
+<p>An ambient point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> of <code>A -&gt; B</code> is itself an ambient map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(X,V)\to(Y,W)</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><msub><mi>L</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(x)=(f(x),L_x)</annotation></semantics></math>. For its ambient linear space we take</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msub><mo>⨁</mo><mrow><mi>x</mi><mo>∈</mo><mi>X</mi></mrow></msub><mi>W</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Z=\bigoplus_{x\in X} W.
+</annotation></semantics></math></p>
+<p>In the language we write <code>Calls[X,W]</code>. An element is represented by a finite list of weighted calls. One may therefore supply an argument to the linear map of a function-valued result even when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> is infinite.</p>
+<p>On function points the exponential projector sends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∘</mo><mi>h</mi><mo>∘</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">d\circ h\circ e</annotation></semantics></math>. On a generator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ι</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">\iota_x(w)\in Z</annotation></semantics></math> its linear component at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ι</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>↦</mo><msub><mi>ι</mi><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\iota_x(w)\longmapsto\iota_{r(x)}\!\left(q_{f(r(x))}(w)\right).
+</annotation></semantics></math></p>
+<p>These expressions come from currying <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∘</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow><mo>∘</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>×</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d\circ\mathrm{ev}\circ(1\times e)</annotation></semantics></math>. At the ambient level evaluation at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(h,x)</annotation></semantics></math> returns <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> and sends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ι</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><msub><mi>L</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\iota_x(w),L_x(w))</annotation></semantics></math>. Currying a map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>×</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">C\times A\to B</annotation></semantics></math> separates the linear contribution to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> from the contribution to the captured <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>. The latter extends linearly over weighted calls. Let us see that extension at work.</p>
+<pre class="text"><code>type Line = (Q, Q, id);
+arrow mul(p : Line * Line) : Line =
+  fst(p)*snd(p) | w =&gt; (snd(p)*w, fst(p)*w);
+arrow scale : Line -&gt; (Line -&gt; Line) = curry(mul);
+
+typeof scale(7);                   -- Line -&gt; Line
+eval scale(7)(3);                  -- 21
+scale(7; calls [2 =&gt; 3, 5 =&gt; -1]); -- value = &lt;function&gt;; linear = 1</code></pre>
+<p>Fixing the first argument at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math> gives the function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mn>7</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">x\mapsto 7x</annotation></semantics></math>. A query about the captured argument asks for the contribution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">xw</annotation></semantics></math> at each weighted call. Hence the answer on the last line is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2\cdot 3+5\cdot(-1)=1</annotation></semantics></math>. The number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math> is the coefficient for changes in the <em>other</em> argument.</p>
+<p>In a linear clause <code>calls [x =&gt; w]</code> contributes a generator. <code>calls []</code> is the empty sum. <code>fold c as (x,w) =&gt; body</code> acts on each summand and adds the results. The index <code>x</code> is point data and the body must be linear in its local weight <code>w</code>. A summand may use surrounding point variables. Giving it access to the outer linear input as well would invalidate this linear extension. For example, we can extract the difference of the two Boolean weights in three lines.</p>
+<pre class="text"><code>type Line = (Q, Q, id);
+type Votes = (Unit, Calls[Bool,Q], id);
+arrow count(x : Line) : Votes = () | c =&gt; fold c as (b,w) =&gt; if b then w else -w;
+count(0; calls [true =&gt; 7, false =&gt; 2, true =&gt; 1]); -- value = (); linear = 6</code></pre>
+<p>For printable data indices the interpreter combines equal indices and suppresses zero weights. Function indices have no implemented extensional equality. Their nonzero contributions can thus remain separate in the printed representative. The finite-sum elimination rule still adds all contributions.</p>
+<p>Here is the exponential property at the level of the ambient category. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C=(Z,U)</annotation></semantics></math> a map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>×</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">C\times A\to B</annotation></semantics></math> has a point function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k(z,x)</annotation></semantics></math> and a linear map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>→</mo><mi>U</mi><mo>⊕</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">W\to U\oplus V</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(z,x)</annotation></semantics></math>. Its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>-component supplies the linear action of the function point at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>. The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>-components, one per <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, give a unique linear map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>⨁</mo><mrow><mi>x</mi><mo>∈</mo><mi>X</mi></mrow></msub><mi>W</mi><mo>→</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">\bigoplus_{x\in X}W\to U</annotation></semantics></math> by the universal property of the direct sum. Conversely, evaluation followed by restriction to the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>-summand recovers each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>-component. This gives mutually inverse, natural currying and evaluation operations. In the completion, impose the source and target projector equations on this bijection. Transposing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∘</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow><mo>∘</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>×</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d\circ\mathrm{ev}\circ(1\times e)</annotation></semantics></math> gives exactly the displayed exponential projector. Its fixed points are the morphisms <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\to B</annotation></semantics></math>, and the restricted bijection gives the exponential of the retracts. This is where the vector-space coproduct and the finite biproduct enter the proof of cartesian closedness.</p>
+<h4 id="ch-0-structural-morphisms">Structural morphisms</h4>
+<p>In the following table <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">f:A\to B</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">g:B\to C</annotation></semantics></math> where the order of composition is at issue. Other rows give their own domains.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Map expression</th>
+<th>Type or construction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>identity[A]</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">A\to A</annotation></semantics></math>, the chosen idempotent</td>
+</tr>
+<tr class="even">
+<td><code>g . f</code>, <code>compose(f,g)</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">A\to C</annotation></semantics></math>. The named combinator takes its arguments in diagrammatic order.</td>
+</tr>
+<tr class="odd">
+<td><code>first[A,B]</code>, <code>second[A,B]</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>×</mo><mi>B</mi><mo>→</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">A\times B\to A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>×</mo><mi>B</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\times B\to B</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><code>pair(f,g)</code></td>
+<td>Pair two maps with common domain</td>
+</tr>
+<tr class="odd">
+<td><code>terminal[A]</code>, <code>initial[B]</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A\to 1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">0\to B</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><code>leftMap[A,B]</code>, <code>rightMap[A,B]</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>A</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\to A+B</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>→</mo><mi>A</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">B\to A+B</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><code>cases(f,g)</code></td>
+<td>Copair two maps with common codomain</td>
+</tr>
+<tr class="even">
+<td><code>dist[G,A,B]</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo>×</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo>×</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G\times(A+B)\to(G\times A)+(G\times B)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><code>decide[G,B]</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>×</mo><mi>B</mi><mo>→</mo><mi>G</mi><mo>+</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">G\times B\to G+G</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> with Boolean carrier. True selects left and false selects right, after input projection.</td>
+</tr>
+<tr class="even">
+<td><code>curry(f)</code></td>
+<td>From <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>C</mi><mo>×</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">f:C\times A\to B</annotation></semantics></math> obtain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>→</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C\to(A\to B)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><code>evalMap[A,B]</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>→</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">(A\to B)\times A\to B</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><code>const[A](p)</code></td>
+<td>Closed map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi></mrow><mo>→</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\mathrm{One}\to A</annotation></semantics></math> at the point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><code>global[v]</code></td>
+<td>Regard an existing object-valued term <code>v</code> as a closed map</td>
+</tr>
+<tr class="even">
+<td><code>projectMap[T]</code>, <code>embedMap[T]</code></td>
+<td>Retraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\mathrm{ambient}[T]\to T</annotation></semantics></math> and section <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>→</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">T\to\mathrm{ambient}[T]</annotation></semantics></math> for a split</td>
+</tr>
+</tbody>
+</table>
+<p>Thus <code>left(x)</code> constructs a point, and <code>leftMap[A,B]</code> is an entire morphism. The same distinction applies to the point operation <code>case</code> and the morphism <code>cases</code>.</p>
+<h3 id="ch-0-numerical-operations">Numerical operations</h3>
+<p>I use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℚ</mi><annotation encoding="application/x-tex">\mathbb Q</annotation></semantics></math> so that rational coefficients, matrix multiplication and the equality checks on linear maps are exact. The primitive point operations are listed below. In the table <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math> denote rational numbers and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">v,u</annotation></semantics></math> are coordinate tuples of the same shape. Addition, subtraction, multiplication, comparison, ReLU and the polynomial losses have their ordinary exact rational meaning.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Point expression</th>
+<th>Domain</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>a+b</code>, <code>a-b</code>, <code>a*b</code>, <code>-a</code></td>
+<td>Rational scalars</td>
+<td>Rational arithmetic</td>
+</tr>
+<tr class="even">
+<td><code>abs(a)</code>, <code>square(a)</code></td>
+<td><code>Q</code></td>
+<td>Absolute value and square</td>
+</tr>
+<tr class="odd">
+<td><code>lt(a,b)</code></td>
+<td><code>Q * Q</code></td>
+<td>Boolean strict comparison</td>
+</tr>
+<tr class="even">
+<td><code>sin(a)</code>, <code>cos(a)</code>, <code>tanh(a)</code></td>
+<td><code>Q</code></td>
+<td>Rational approximations of sine and cosine in radians, and hyperbolic tangent</td>
+</tr>
+<tr class="odd">
+<td><code>relu(a)</code>, <code>sigmoid(a)</code>, <code>softplus(a)</code></td>
+<td><code>Q</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max(0,a)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(1+e^{-a})</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mi>a</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log(1+e^a)</annotation></semantics></math>, with rational approximation for the last two</td>
+</tr>
+<tr class="even">
+<td><code>vadd(v,u)</code>, <code>vsub(v,u)</code></td>
+<td><code>Q[n] * Q[n]</code></td>
+<td>Coordinatewise sum and difference</td>
+</tr>
+<tr class="odd">
+<td><code>vscale(a,v)</code></td>
+<td><code>Q * Q[n]</code></td>
+<td>Scalar multiple <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">av</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><code>sum(v)</code>, <code>mean(v)</code></td>
+<td><code>Q[n]</code></td>
+<td>Sum and arithmetic mean of coordinates</td>
+</tr>
+<tr class="odd">
+<td><code>dot(v,u)</code>, <code>mse(v,u)</code></td>
+<td><code>Q[n] * Q[n]</code></td>
+<td>Dot product and mean squared error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mi>i</mi></msub><mo>−</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\sum_i(v_i-u_i)^2/n</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><code>softmax(v)</code></td>
+<td><code>Q[n]</code></td>
+<td>Normalized vector of exponential weights</td>
+</tr>
+</tbody>
+</table>
+<p><code>sum(())</code> and the empty dot product are zero. <code>mean</code>, <code>mse</code> and <code>softmax</code> require positive dimension. The slash in <code>1/3</code> belongs to a rational literal. To divide by a known nonzero scalar, multiply by its reciprocal. Linear clauses admit <code>vadd</code>, <code>vsub</code>, <code>sum</code> and <code>mean</code> on linear arguments, plus <code>dot</code> and <code>vscale</code> where one operand supplies point coefficients. A scalar literal, a pair and a sum of coordinates can all be computed without first declaring an object.</p>
+<p>The five scalar transcendental functions return rationals on a grid of spacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math>, with absolute error below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math>. Softmax subtracts the maximum input, computes its exponential weights at higher working precision, and divides by their rational sum. The entries therefore sum exactly to one. Very small entries may round to zero. To make sine into a morphism I choose its two endpoints and its linear action explicitly. Here I choose the usual real derivative as the coefficient, evaluated to the same working precision. ReLU also calls for a choice at zero.</p>
+<pre class="text"><code>type Line = (Q, Q, id);
+arrow sine(x : Line) : Line = sin(x) | w =&gt; cos(x)*w;
+arrow rect(x : Line) : Line = relu(x) | w =&gt; if lt(0,x) then w else zero;
+
+sine(0; 3);                 -- value = 0; linear = 3
+rect(0; 3);                 -- value = 0; linear = 0
+eval sigmoid(0);            -- 1/2
+eval dot((1,2,3),(4,5,6));  -- 32</code></pre>
+<p>The checker verifies that these clauses are linear in <code>w</code>. Identifying a clause with the derivative of a specified mathematical function is a separate argument. In particular, a real derivative used as a numerical model and the rounding used to print a rational approximation have different mathematical roles.</p>
+<h4 id="ch-0-one-parameter-update">One parameter update</h4>
+<p>Suppose our two observations are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4)</annotation></semantics></math>. The mean squared error at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(a,b)</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">((a-2)^2+(b-4)^2)/2</annotation></semantics></math>. Differentiating the expression gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>2</mn><mo>,</mo><mi>b</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a-2,b-4)</annotation></semantics></math>. This justifies the following choice of linear map.</p>
+<pre class="text"><code>type Weights = (Q[2], Q[2], id);
+type Score = (Q, Q, id);
+arrow loss(x : Weights) : Score =
+  mse(x,(2,4)) | w =&gt; vscale(w, vsub(x,(2,4)));
+
+loss((0,0); 1);                            -- value = 10; linear = (-2, -4)
+value start : Weights = const[Weights]((0,0));
+value next : Weights = const[Weights](vsub(start, vscale(1/2, loss(start; 1))));
+eval next;                                 -- (1, 2)
+eval loss(next);                           -- 5/2</code></pre>
+<p>The query at the starting point gives the two coefficients of the gradient. The declaration of <code>next</code> uses the same linear action inside a computation, takes a step of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>, and produces a point that can be fed straight back into the loss. <a href="../#edit=--+Fit+two+parameters+to+observations+%282%2C+4%29+by+mean+squared+error.%0Atype+Weights+%3D+%28Q%5B2%5D%2C+Q%5B2%5D%2C+id%29%3B%0Atype+Score+++%3D+%28Q%2C+Q%2C+id%29%3B%0Avalue+observed+%3A+Weights+%3D+const%5BWeights%5D%28%282%2C4%29%29%3B%0Avalue+start++++%3A+Weights+%3D+const%5BWeights%5D%28%280%2C0%29%29%3B%0A%0A--+For+two+coordinates+the+gradient+of+the+mean+squared+error+is+x+-+observed.%0Aarrow+loss%28x+%3A+Weights%29+%3A+Score+%3D%0A++mse%28x%2C+observed%29+%7C+w+%3D%3E+vscale%28w%2C+vsub%28x%2C+observed%29%29%3B%0A%0Aloss%28start%3B+1%29%3B+++++++++++++++--+value+%3D+10%3B+linear+%3D+%28-2%2C+-4%29%0Avalue+next+%3A+Weights+%3D+const%5BWeights%5D%28vsub%28start%2C+vscale%281%2F2%2C+loss%28start%3B+1%29%29%29%29%3B%0Aeval+next%3B++++++++++++++++++++--+%281%2C+2%29%0Aeval+loss%28next%29%3B++++++++++++++--+5%2F2%0A%0A--+Equal+scores+give+equal+probabilities.%0Aeval+sigmoid%280%29%3B++++++++++++++--+1%2F2%0Aeval+softmax%28%281000%2C1000%29%29%3B++++--+%281%2F2%2C+1%2F2%29%0A&amp;mode=klei">Learning example</a></p>
+<h3 id="ch-0-declarations-and-notation">Declarations and notation</h3>
+<p>Each file is a sequence of declarations and observations in scope order. An identifier starts with a letter or underscore and may continue with letters, digits, underscores and apostrophes. Keywords have their syntactic meaning. Bound or declared names can shadow numerical primitive names. A repeated top-level term name or repeated type name in the same namespace is an error.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Declaration or query</th>
+<th>What it introduces or computes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>type T = (X,V,id);</code></td>
+<td>Named object on the specified host</td>
+</tr>
+<tr class="even">
+<td><code>type T = (X,V,x =&gt; t \| w =&gt; s);</code></td>
+<td>Named object with checked point and linear projector</td>
+</tr>
+<tr class="odd">
+<td><code>type T = (X,V,assume x =&gt; t \| w =&gt; s);</code></td>
+<td>Projector with an externally established idempotence obligation</td>
+</tr>
+<tr class="even">
+<td><code>type T = split e;</code>, <code>type T = assume split e;</code></td>
+<td>Image object of an existing endomorphism</td>
+</tr>
+<tr class="odd">
+<td><code>type T = A;</code>, <code>type T = typeof(e);</code></td>
+<td>Object alias, or reuse of the inferred object type of a closed expression</td>
+</tr>
+<tr class="even">
+<td><code>arrow f(x : A) : B = t \| w =&gt; s;</code></td>
+<td>Primitive morphism specified on points and linear inputs</td>
+</tr>
+<tr class="odd">
+<td><code>arrow f(x : A) : B = t \| [[a,b]];</code></td>
+<td>Matrix form, here with one input-space coordinate and two output-space coordinates</td>
+</tr>
+<tr class="even">
+<td><code>arrow k : A -&gt; B = m;</code></td>
+<td>Morphism defined by a map expression. A named function type can replace <code>A -&gt; B</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>value v : A = m;</code></td>
+<td>Value defined by a map <code>m : One -&gt; A</code></td>
+</tr>
+<tr class="even">
+<td><code>eval t;</code>, <code>typeof t;</code>, <code>f(x; w);</code></td>
+<td>Print a point, a type, or both components of a map observation</td>
+</tr>
+</tbody>
+</table>
+<p>Separate statements with semicolons. The last semicolon is optional. A line comment begins with <code>--</code>. Types associate to the right with precedence <code>*</code>, then <code>+</code>, then <code>-&gt;</code>. In expressions, application binds most tightly, then unary minus, composition, multiplication, and finally addition and subtraction. Composition associates to the right, and binary arithmetic at the same precedence associates to the left. Parentheses override these conventions. The lexer also admits <code>×</code>, <code>→</code>, <code>⇒</code> and <code>∘</code> for <code>*</code>, <code>-&gt;</code>, <code>=&gt;</code> and <code>.</code>. Two older spellings are accepted for existing programs. <code>pull f at x seed w</code> denotes <code>f(x; w)</code>, and <code>back</code> may replace the bar in an <code>arrow</code> declaration.</p>
+<h3 id="ch-0-using-the-interpreter">Using the interpreter</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>klei program.tgt queries.tgt</code></td>
+<td>Run both files in order in one environment</td>
+</tr>
+<tr class="even">
+<td><code>klei check program.tgt queries.tgt</code></td>
+<td>Type-check declarations and queries, including the obligations on projectors</td>
+</tr>
+<tr class="odd">
+<td><code>klei -</code></td>
+<td>Read an entire program from standard input</td>
+</tr>
+<tr class="even">
+<td><code>klei -e 'dot((1,2),(3,4))'</code></td>
+<td>Evaluate a point expression, here giving <code>11</code></td>
+</tr>
+<tr class="odd">
+<td><code>klei</code></td>
+<td>Start a session. Use <code>:type EXPR</code>, <code>:load FILE</code>, <code>:help</code> and <code>:quit</code>. Use <code>:{</code> and <code>:}</code> on lines of their own for a multiline submission.</td>
+</tr>
+</tbody>
+</table>
+<p>With Cabal, run <code>cabal run exe:v-klei --</code> followed by the arguments in the table. An installed <code>klei</code> accepts the same arguments directly. In the desktop bundle, give the launcher the command <code>klei</code>, for instance <code>./studio-macos-arm64 klei examples/vector.tgt</code> on an Apple silicon Mac. A file uses <code>eval</code> for an ordinary point observation. The prompt and <code>-e</code> also accept a bare expression. Errors identify the input and normally the line and column of the offending expression or declaration. A failed file does not change the calling session.</p>
+<h4 id="ch-0-using-v-klei-from-haskell">Using V-KLEI from Haskell</h4>
+<p>The pure entry point is the module <code>Target.Engine</code>. A <code>Session</code> holds the object declarations and the term environment. The result of <code>execute</code> contains both the new session and the printed results, which makes it possible to embed the interpreter in another application.</p>
+<pre class="haskell"><code>empty        :: Session
+execute      :: Session -&gt; String -&gt; Either String (Session, [String])
+checkProgram :: Session -&gt; String -&gt; Either String Session
+typeOf       :: Session -&gt; String -&gt; Either String Type</code></pre>
+<p>Here <code>Type</code> is <code>Target.Syntax.Type</code>. Each error is returned as <code>Left</code>. The additional accessor <code>sessionEnv</code> exposes the checked environments to a translation working with typed object and term witnesses. The syntax library also exposes <code>Target.Parser</code> and <code>Target.Pretty</code>. This is a deep embedding. We first construct a syntax tree, then check object and linear types, and finally interpret a well-typed map at a point. The implementation notes follows one program through those stages and explains the Haskell extensions used to express them. <a href="../../klei/guide/index.html#chapter-2">Implementation notes</a></p>
+<p>To locate the constructions in the code, start from <code>Target.Kar</code>. Its definitions <code>prod</code>, <code>sumT</code> and <code>fun</code> construct the three projectors above. The surface type constructors reach them through <code>Target.Types.obj</code>. In <code>Target.Engine</code>, <code>makeArrow</code> checks the point and linear clauses, and <code>verify</code> checks idempotence. The interpretation of a weighted call and its elimination are <code>singleL</code> and <code>foldL</code> in <code>Target.Linear</code>.</p>
+<p>For the categorical constructions over real vector spaces, see Appendix G, in particular the treatment of products, coproducts and exponentials. <a href="https://arxiv.org/abs/2607.14453">Fernando Lucatelli Nunes, Diogo Simm and Matthijs Vákár, <em>Simply Typed Reverse-Mode Automatic Differentiation with Variants: Denotational Correctness via Idempotent Completion</em></a></p>
+</section><section class="chapter" id="chapter-1" aria-label="Working with retracts"><h2 id="ch-1-working-with-retracts">Working with retracts</h2>
+<p>In this chapter I want to answer a question about the types themselves. If the programmer can write any ambient point function and any ambient linear clause of the right shape, where do the idempotents enter? We shall answer the question twice, first by computing with two coordinates, and then by looking at the hom-set. The program for the chapter runs as a single file. <a href="../#edit=--+The+enclosing+object+already+carries+a+nonidentity+idempotent.%0Atype+A+%3D+%28Bool%2C+Q%5B2%5D%2C+b+%3D%3E+b+%7C%0A++++++++++++++++++++++++w+%3D%3E+if+b+then+w+else+%28fst%28w%29%2Czero%29%29%3B%0Aarrow+idA+%3A+A+-%3E+A+%3D+identity%5BA%5D%3B%0AidA%28false%3B+%282%2C5%29%29%3B%0AidA%28true%3B++%282%2C5%29%29%3B%0A%0A--+Projection+onto+the+second+coordinate%2C+interpreted+between+these+endpoints.%0Aarrow+p%28b+%3A+A%29+%3A+A+%3D+b+%7C+w+%3D%3E+%28zero%2Csnd%28w%29%29%3B%0Atype+B+%3D+split+p%3B%0Aarrow+r+%3A+A+-%3E+B+%3D+projectMap%5BB%5D%3B%0Aarrow+i+%3A+B+-%3E+A+%3D+embedMap%5BB%5D%3B%0A%0Atypeof+i%3B%0Atypeof+r%3B%0A%28i+.+r%29%28false%3B+%282%2C5%29%29%3B%0Ap%28false%3B+%282%2C5%29%29%3B%0A%28i+.+r%29%28true%3B+%282%2C5%29%29%3B%0Ap%28true%3B+%282%2C5%29%29%3B%0A%28r+.+i%29%28true%3B+%282%2C5%29%29%3B%0A%0A--+A+single+ambient+rule+can+present+a+different+morphism+on+a+retract.%0Atype+Image+%3D+%28Unit%2C+Q%5B2%5D%2C+x+%3D%3E+x+%7C+w+%3D%3E+%28fst%28w%29%2Bsnd%28w%29%2Czero%29%29%3B%0Aarrow+swap%28x+%3A+Image%29+%3A+Image+%3D+x+%7C+w+%3D%3E+%28snd%28w%29%2Cfst%28w%29%29%3B%0Aarrow+idImage+%3A+Image+-%3E+Image+%3D+identity%5BImage%5D%3B%0Aswap%28%28%29%3B+%284%2C5%29%29%3B%0AidImage%28%28%29%3B+%284%2C5%29%29%3B%0A&amp;mode=klei">Run the program</a></p>
+<h3 id="ch-1-what-an-arrow-declaration-asserts">What an arrow declaration asserts</h3>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo>,</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(X,V,e)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=(Y,W,d)</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e=(r,P)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d=(s,Q)</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>x</mi></msub><mo>:</mo><mi>V</mi><mo>→</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">P_x:V\to V</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>y</mi></msub><mo>:</mo><mi>W</mi><mo>→</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">Q_y:W\to W</annotation></semantics></math>. Suppose the two clauses in an arrow declaration give a raw map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h=(g,H)</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>x</mi></msub><mo>:</mo><mi>W</mi><mo>→</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">H_x:W\to V</annotation></semantics></math>. The declaration denotes <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>d</mi><mo>∘</mo><mi>h</mi><mo>∘</mo><mi>e</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f=d\circ h\circ e.
+</annotation></semantics></math> At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> this formula gives the point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(g(r(x)))</annotation></semantics></math> and the linear map <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>x</mi></msub><mo>∘</mo><msub><mi>H</mi><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>∘</mo><msub><mi>Q</mi><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>:</mo><mi>W</mi><mo>→</mo><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_x\circ H_{r(x)}\circ Q_{g(r(x))}: W\longrightarrow V.
+</annotation></semantics></math> The order of the three linear factors is forced by the opposite category. The idempotence equations imply <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∘</mo><mi>f</mi><mo>=</mo><mi>f</mi><mo>=</mo><mi>f</mi><mo>∘</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">d\circ f=f=f\circ e</annotation></semantics></math>. Conversely every morphism <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">f:A\to B</annotation></semantics></math> in the Karoubi envelope is its own representative in this construction.</p>
+<p>An accepted declaration therefore certifies the types of the two clauses and the linearity judgment on the second clause. It gives the displayed composite as its meaning. In particular, acceptance alone gives no proof of the further equation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>d</mi><mo>∘</mo><mi>h</mi><mo>∘</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">h=d\circ h\circ e</annotation></semantics></math> for the submitted text. A strict declaration requiring this extra equation would have a different checking rule. Two raw representatives of the same type present the same morphism precisely when their projected composites agree.</p>
+<pre class="text"><code>type Image = (Unit, Q[2], x =&gt; x | w =&gt; (fst(w)+snd(w),zero));
+arrow swap(x : Image) : Image = x | w =&gt; (snd(w),fst(w));
+arrow idImage : Image -&gt; Image = identity[Image];
+swap((); (4,5));    -- value = (); linear = (9, 0)
+idImage((); (4,5)); -- value = (); linear = (9, 0)</code></pre>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(a,b)=(a+b,0)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(a,b)=(b,a)</annotation></semantics></math>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>S</mi><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">PSP(a,b)=(a+b,0)=P(a,b)</annotation></semantics></math> for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math>. Thus the declared swap <em>is</em> the identity of this object. The computation at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,5)</annotation></semantics></math> illustrates the equation. The calculation with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math> proves it.</p>
+<p>One further point is worth making. If raw representatives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>:</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">h:A\to B</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">k:B\to C</annotation></semantics></math> are supplied separately, composition of the declared arrows inserts the projector of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> between them. Simply composing the two raw rules before declaring one new arrow can have a different result. For instance, take both outside objects with identity projectors on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℚ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\mathbb Q^2</annotation></semantics></math>, let the middle projector be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(a,b)=(a,0)</annotation></semantics></math>, and take both raw rules to be identities. The composite of the declared arrows has linear part <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>. The raw composite declared directly between the outside objects has linear part <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>1</mn><msup><mi>ℚ</mi><mn>2</mn></msup></msub><annotation encoding="application/x-tex">1_{\mathbb Q^2}</annotation></semantics></math>.</p>
+<h3 id="ch-1-a-split-inside-a-split">A split inside a split</h3>
+<p>Consider a type with two Boolean points and one ambient plane. The point projector fixes both Booleans. The linear projector at false selects the first coordinate, and the projector at true fixes the whole plane.</p>
+<pre class="text"><code>type A = (Bool, Q[2], b =&gt; b |
+                       w =&gt; if b then w else (fst(w),zero));
+arrow idA : A -&gt; A = identity[A];
+idA(false; (2,5));  -- value = false; linear = (2, 0)
+idA(true; (2,5));   -- value = true; linear = (2, 5)</code></pre>
+<p>A direct reading in terms of families gives fibres <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℚ</mi><annotation encoding="application/x-tex">\mathbb Q</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℚ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\mathbb Q^2</annotation></semantics></math>. Both fit into one ambient plane, while their images have different dimensions. Now declare an endomorphism <em>of this type</em>.</p>
+<pre class="text"><code>arrow p(b : A) : A = b | w =&gt; (zero,snd(w));
+type B = split p;
+arrow r : A -&gt; B = projectMap[B];
+arrow i : B -&gt; A = embedMap[B];
+(i . r)(false; (2,5)); -- value = false; linear = (0, 0)
+(i . r)(true;  (2,5)); -- value = true; linear = (0, 5)
+(r . i)(true;  (2,5)); -- value = true; linear = (0, 5)</code></pre>
+<p>At false the two coordinate projectors select different axes, giving zero. At true the enclosing projector is the identity, giving the second axis. Both maps are idempotent. The effective fibres of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> have dimensions zero and one. In general, if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>,</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(H,e)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>:</mo><mi>A</mi><mo>→</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">p:A\to A</annotation></semantics></math>, the first fact about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>p</mi><mo>=</mo><mi>p</mi><mo>=</mo><mi>p</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">ep=p=pe</annotation></semantics></math>. The declaration <code>split p</code> asks for the additional equation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">p^2=p</annotation></semantics></math> and returns the object represented by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(H,p)</annotation></semantics></math>. Each of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> has underlying arrow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> and its own pair of endpoints. Consequently <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>r</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">ir=p</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>i</mi><mo>=</mo><msub><mn>1</mn><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">ri=1_B</annotation></semantics></math>. These maps give a retraction. They are inverse isomorphisms precisely when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msub><mn>1</mn><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">p=1_A</annotation></semantics></math>.</p>
+<h3 id="ch-1-what-the-checker-can-decide">What the checker can decide</h3>
+<p>For a programmed projector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e=(r,P)</annotation></semantics></math> the obligations apply on <strong>all ambient points</strong>. For each such point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> the checker compares <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(r(x))</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(x)</annotation></semantics></math>. It also compares <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>x</mi></msub><msub><mi>P</mi><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">P_xP_{r(x)}</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>x</mi></msub><annotation encoding="application/x-tex">P_x</annotation></semantics></math> by applying them to each basis vector and comparing the output coordinates. Thus it can check the preceding examples exactly. The linear carrier there has infinitely many rational vectors and only two basis vectors. A rational <em>point</em> carrier has no such reduction, since the point term can depend arbitrarily on the input within the language.</p>
+<p>Consider each of the next three declarations in a fresh session.</p>
+<pre class="text"><code>type Builtin = (Q, Q, id);
+type Written = (Q, Q, x =&gt; x | w =&gt; w);
+type Constant = (Q, Q, assume x =&gt; 0 | w =&gt; w);</code></pre>
+<p>The first is accepted directly. The second has the same mathematical projector, but the general verification procedure cannot enumerate its rational point carrier. The third is accepted under an external obligation, discharged here by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0=0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>∘</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\circ1=1</annotation></semantics></math>. If we replace the point map in the third line by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x\mapsto x+1</annotation></semantics></math>, the assumed declaration still passes on this carrier and the equation is false. Results proved for the Karoubi envelope require that every such assumption be true. At enumerable points the checker rejects a counterexample that it can exhibit even when the declaration says <code>assume</code>.</p>
+<h3 id="ch-1-reading-the-linear-space-at-a-point">Reading the linear space at a point</h3>
+<p>What linear space belongs to a point of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>? Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e=(r,P)</annotation></semantics></math>. A point of the family represented by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> is a fixed point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a=r(a)</annotation></semantics></math>. Its space is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>im</mo><msub><mi>P</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">D_A(a)=\operatorname{im} P_a</annotation></semantics></math>. If the interpreter is given a raw representative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, its semantic base point is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(x)</annotation></semantics></math>. The operator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>x</mi></msub><annotation encoding="application/x-tex">P_x</annotation></semantics></math> away from a fixed point need not itself be idempotent. This is why taking a matrix rank at an arbitrary representative, without first projecting its point, can give an incorrect answer.</p>
+<p>For a morphism <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo>,</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">f=(g,L):A\to B</annotation></semantics></math> and a fixed point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(a)</annotation></semantics></math> is fixed in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>. The equations on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>a</mi></msub><msub><mi>L</mi><mi>a</mi></msub><mo>=</mo><msub><mi>L</mi><mi>a</mi></msub><mo>=</mo><msub><mi>L</mi><mi>a</mi></msub><msub><mi>Q</mi><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">P_a L_a=L_a=L_a Q_{g(a)}</annotation></semantics></math>. Restricting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>a</mi></msub><annotation encoding="application/x-tex">L_a</annotation></semantics></math> therefore gives a linear map <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><msub><mi>D</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D_B(g(a))\longrightarrow D_A(a).
+</annotation></semantics></math> With these fibres an identity is the ordinary identity on each image. Composition is ordinary composition in the displayed direction. This is the interpretation in families. Erasing the projectors while retaining the whole ambient space would instead send an identity represented by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>a</mi></msub><annotation encoding="application/x-tex">P_a</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>a</mi></msub><annotation encoding="application/x-tex">P_a</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>, where it can differ from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>1</mn><mi>V</mi></msub><annotation encoding="application/x-tex">1_V</annotation></semantics></math>.</p>
+<p>The word <em>tangent</em> calls for one further choice. The triple already specifies a contravariant space at each fixed point independently of any geometry on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>. Taking the algebraic dual gives a covariant fibre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>A</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">D_A(a)^*</annotation></semantics></math> and a map from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>A</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">D_A(a)^*</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>B</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">D_B(g(a))^*</annotation></semantics></math> by precomposition with the displayed linear map. This formal construction uses only the arrow data. Identifying it with the derivative of a point function requires additional information about the point functions and the primitive rules supplied for them. For example, on the object <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>ℚ</mi><mo>,</mo><mi>ℚ</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\mathbb Q,\mathbb Q,1)</annotation></semantics></math> the syntax permits both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>∣</mo><mi>w</mi><mo>↦</mo><mn>7</mn><mi>w</mi></mrow><annotation encoding="application/x-tex">x^2\mid w\mapsto 7w</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>∣</mo><mi>w</mi><mo>↦</mo><mn>2</mn><mi>x</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">x^2\mid w\mapsto 2xw</annotation></semantics></math>. Their point functions agree and their dual actions differ. On an infinite direct sum the algebraic dual is a product of duals. A finite list of weighted calls represents an element of the sum, and generally cannot represent every element of that dual product.</p>
+</section><section class="chapter" id="chapter-2" aria-label="The Haskell implementation"><h2 id="ch-2-implementing-the-target-language-in-haskell">Implementing the target language in Haskell</h2>
+<p>Let us start with one question. If I declare two objects with the same points and different vector spaces, what does the interpreter have to remember to compose a map between them with a third map? It has to know which points can be passed forward, which vectors can be passed in the opposite direction, and what the idempotent does to each. The construction of the interpreter follows these three pieces of data.</p>
+<p>The type-system extensions used in the implementation are explained below, with the declarations for which they were chosen. For the language accepted by the interpreter, see the <a href="../../klei/guide/index.html#chapter-0">target language reference</a>.</p>
+<h3 id="ch-2-composition-at-a-particular-point">Composition at a particular point</h3>
+<p>From the directory containing <code>cabal.project</code>, build the interpreter and run the accompanying example.</p>
+<pre class="sh"><code>cabal build exe:klei
+cabal run exe:v-klei -- target/examples/implementation.tgt
+cabal test kar-target:target-tests</code></pre>
+<p>Both the <code>klei</code> executable and the original <code>kar-target</code> executable call <code>Target.CLI.main</code>. This module reads files and interactive input. Its calls to <code>Target.Engine</code> use the same syntax, type checker and evaluator as a Haskell client.</p>
+<p>The first declarations in the example are as follows.</p>
+<pre class="text"><code>type A = (Q, Q[2], id);
+type B = (Q, Q, id);
+type C = (Q, Q[2], id);
+
+arrow readAt(x : A) : B = x+1 | w =&gt; (w,x*w);
+arrow report(y : B) : C = 2*y | w =&gt; fst(w)+y*snd(w);
+arrow measure : A -&gt; C = report . readAt;
+measure(2; (4,5));       -- value = 6; linear = (19, 38)</code></pre>
+<p>At the point 2, the composite visits 3 and then 6. Its linear action starts with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,5)</annotation></semantics></math> at the output. At the intermediate point 3, <code>report</code> sends this pair to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>3</mn><mo>⋅</mo><mn>5</mn><mo>=</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">4+3\cdot 5=19</annotation></semantics></math>. At the original point 2, <code>readAt</code> sends 19 to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>19</mn><mo>,</mo><mn>38</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(19,38)</annotation></semantics></math>. These are perfectly good morphisms. In particular, the definition of a morphism asks for no relation of differentiation between its point function and its chosen linear maps.</p>
+<h3 id="ch-2-syntax-and-elaboration">Syntax and elaboration</h3>
+<p>The expression <code>readAt(x)</code> must still be available as syntax when its type is checked. I therefore begin with a deep embedding. <code>Target.Syntax</code> represents a parsed term by an algebraic data type. For instance, <code>App</code> has two expression children. <code>At</code> records the line and column of a node. Typing a syntax tree is a separate operation. <code>Target.Syntax</code> · <code>Target.Parser</code> · <code>Target.Pretty</code></p>
+<p>Here are two signatures from the syntax library.</p>
+<pre class="haskell"><code>parseProgram  :: String -&gt; Either String [Statement]
+renderProgram :: [Decl] -&gt; String</code></pre>
+<p>A <code>Statement</code> is a pair of a position and a declaration. To print a parsed program, take <code>map snd</code> of the statements and pass the result to <code>renderProgram</code>. The new text has new line breaks and hence new positions. A useful regression test parses the new text, prints it again, and checks that the printing is stable. The test named <code>notationTests</code> also runs the printed program and compares its observations. <code>Spec.hs</code></p>
+<p>The parser represents the declaration of <code>readAt</code> as <code>RawBack</code> with two binders, the two endpoint types, and the two body expressions. The final call to <code>measure</code> is a statement <code>Pull</code>. Inside a larger expression, the corresponding node is <code>PullSeed</code>. This is how the interpreter distinguishes a request to print both components from the use of a computed linear result in subsequent arithmetic.</p>
+<p>There are two type grammars in an explicit triple. Its first field parses as a <code>Type</code>, its second as a <code>LinearType</code>. For instance, <code>Q[2]</code> in the second position yields <code>LQPower 2</code>. This syntax carries the dimension until elaboration. A two-coordinate space can therefore be selected even when the point carrier is <code>Bool</code>.</p>
+<p>The parser uses <code>combP</code> and <code>dotted</code> for composition. The expression <code>report . readAt</code> produces <code>Compose (Ref "readAt") (Ref "report")</code>. The first operand of the internal constructor is performed first. The printer reverses this order when it uses the dot notation.</p>
+<h3 id="ch-2-typed-semantic-objects">Typed semantic objects</h3>
+<p>Fix two hosts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,V)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(Y,W)</annotation></semantics></math>. A raw arrow consists of a function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">f:X\to Y</annotation></semantics></math> and a family <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>x</mi></msub><mo>:</mo><mi>W</mi><mo>→</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">L_x:W\to V</annotation></semantics></math>. I store them together as follows. <code>Target.Kar</code> · <code>Target.Linear</code></p>
+<pre class="haskell"><code>type Raw a v b w = a -&gt; (b, Lin w v)</code></pre>
+<p>The point argument can now determine the linear map returned by the same application. Internally <code>Lin v w</code> wraps a Haskell function <code>v -&gt; w</code>. Only <code>Target.Linear</code> has access to its constructor. The rest of the interpreter can obtain maps by identity, composition, addition, scaling, pairing, projection, and the injection and fold for an indexed direct sum. When implementing one of these operations inside this module, linearity is a mathematical obligation on its definition. Keeping the constructor inside this module makes that obligation local.</p>
+<p>We require type indices for the various constructions. For example, <code>Base a v</code> names a host with point type <code>a</code> and vector type <code>v</code>. It has no data constructor. Two closed type families compute the Haskell types associated with an index. Two of their equations are <code>P (Base a v) = a</code> and <code>D (Base a v) = v</code>. Thus a single index <code>t</code> determines both <code>P t</code> and <code>D t</code>, but the programmer was free to choose the two arguments to <code>Base</code> independently. The equations for products give <code>(P a,P b)</code> and <code>(D a,D b)</code>. A Haskell type family is a function on types whose equations GHC uses during type checking.</p>
+<p>An actual object stores its projector. The constructor of <code>Obj t</code> takes the information <code>Parts t</code> needed by the type former and a raw endomorphism on <code>P t</code> and <code>D t</code>. It also carries evidence for <code>Vector (D t)</code>, giving zero, addition and scalar multiplication. <code>identity</code> selects the stored endomorphism. To install a raw arrow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> with source projector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> and target projector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, <code>primitive</code> computes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∘</mo><mi>h</mi><mo>∘</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">d\circ h\circ e</annotation></semantics></math>. This gives the defining equation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∘</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>∘</mo><mi>h</mi><mo>∘</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∘</mo><mi>e</mi><mo>=</mo><mi>d</mi><mo>∘</mo><mi>h</mi><mo>∘</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">d\circ(d\circ h\circ e)\circ e=d\circ h\circ e</annotation></semantics></math> as soon as the two endomorphisms are idempotent.</p>
+<p>Now the entire implementation of raw composition can be read directly.</p>
+<pre class="haskell"><code>thenR f g a =
+  let (b, linearF) = f a
+      (c, linearG) = g b
+  in (c, composeL linearF linearG)</code></pre>
+<p>With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f:(X,V)\to(Y,W)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g:(Y,W)\to(Z,U)</annotation></semantics></math>, the argument to <code>composeL</code> on the left has type <code>Lin w v</code>, and the argument on the right has type <code>Lin u w</code>. The result has type <code>Lin u v</code>. Changing the order would make this definition ill-typed for general <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>V</mi><mo>,</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">U,V,W</annotation></semantics></math>. The example at the start of this note checks the remaining subtlety, the point at which each map is obtained.</p>
+<h3 id="ch-2-from-parsed-syntax-to-typed-terms">From parsed syntax to typed terms</h3>
+<p>How can a string determine a Haskell type? The interpreter constructs a <em>witness</em>. A value of <code>Space v</code> records which space <code>v</code> denotes. For example, <code>CQ</code> has result type <code>Space Rational</code>, and <code>TimesC</code> constructs a witness for a pair. When the result depends on the input text, <code>SomeSpace</code> packages a witness together with its hidden index. Pattern matching on <code>SomeSpace v</code> introduces that index locally. The analogous witness for an object is <code>Ty t</code>. <code>Target.Types</code></p>
+<p>Consider two spaces read independently. The implementation of <code>sameSpace</code> compares their witnesses and returns <code>Maybe (u :~: v)</code>. Matching a successful result against <code>Refl</code> gives GHC evidence that the indices coincide. This lets the elaborator compose the corresponding Haskell maps using ordinary static typing. For named objects, the comparison in <code>same</code> also checks the declared name. In particular, <code>A</code> and <code>C</code> in the opening example remain distinct declarations even though one can represent their points and vectors with the same Haskell types.</p>
+<p>In the implementation, <code>makeArrow</code> in <code>Target.Engine</code> first asks <code>Target.Primal.under</code> to check the point function under the bound variable <code>x</code>. It then checks the second clause with <code>compileBack</code>. A linear local in this checker consists of an output-space witness and, for each point, a linear map from one common input space into that output. The parameter <code>w</code> begins as the identity on the vector space of the result object. A pair of expressions is elaborated with <code>pairL</code>. Addition is elaborated with <code>plusL</code>. A scalar coefficient is checked in the point context. At the end the program has constructed a map with exactly the type <code>Lin (D b) (D a)</code> required for an arrow from <code>a</code> to <code>b</code>. <code>Target.Primal</code> · <code>Target.Back</code> · <code>Target.Engine</code></p>
+<p>For a concrete error, consider a scalar line and the following declaration.</p>
+<pre class="kar-reject"><code>type Line = (Q, Q, id);
+arrow bad(x : Line) : Line = x | w =&gt; w*w;</code></pre>
+<p>Both factors depend on the linear input. The checker cannot select either as a scalar coefficient. Replacing the first factor by <code>x</code> yields the linear map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>↦</mo><mi>x</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">w\mapsto xw</annotation></semantics></math>. Replacing it by <code>2*w</code> still fails. The distinction is enforced while building <code>Lin</code> terms, so a successful program can apply them at any vector of the declared space.</p>
+<p>For ordinary clients I use <code>empty</code>, <code>checkProgram</code>, <code>typeOf</code> and <code>execute</code> in <code>Target.Engine</code>. The operations that can fail return diagnostics in <code>Either String</code>. A compiler can also read the elaborated type and global-term environments with <code>sessionEnv</code>. Its <code>Ty</code> witnesses allow a translation to recover the point carrier and the linear space of either endpoint. A successful <code>execute</code> returns a new session and its printed observations. The caller threads this session through subsequent files. A failure returns a diagnostic and the caller can still use the session supplied to the failed operation. The file and prompt handling are confined to the executable and its command adapter.</p>
+<p>The accompanying Haskell client checks a declaration, asks for the type of a composite, and runs that composite through the same session. To compile it from the project root, use the following two commands. Then run <code>./inspect</code> on macOS or Linux, or <code>.\inspect.exe</code> in PowerShell. Its two lines of output are <code>Line -&gt; Line</code> and <code>value = 12; linear = 20</code>.</p>
+<pre class="sh"><code>cabal build kar-target:lib:kar-target
+cabal exec -- ghc -package kar-target target/examples/Inspect.hs -o inspect</code></pre>
+<h3 id="ch-2-a-moving-point-in-a-split-type">A moving point in a split type</h3>
+<p>For an endomorphism <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e=(u,p)</annotation></semantics></math> on a host <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,V)</annotation></semantics></math>, the two idempotence equations are <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mi>x</mi></msub><mo>∘</mo><msub><mi>p</mi><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>=</mo><msub><mi>p</mi><mi>x</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+u(u(x))=u(x),\qquad p_x\circ p_{u(x)}=p_x.
+</annotation></semantics></math> The second equation has different factors whenever the point moves and the family of linear maps varies there. The following example was chosen to make their order observable.</p>
+<pre class="text"><code>type Sample = (Bool, Q[2], id);
+arrow projectSample(b : Sample) : Sample =
+  true | w =&gt; if b then (fst(w),zero) else (2*fst(w),fst(w));
+type Fixed = split projectSample;
+arrow include : Fixed -&gt; Sample = embedMap[Fixed];
+arrow restrict : Sample -&gt; Fixed = projectMap[Fixed];
+(include . restrict)(false; (3,9)); -- value = true; linear = (6, 3)
+(restrict . include)(true; (3,9));  -- value = true; linear = (3, 0)</code></pre>
+<p>At <code>true</code> the map is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_1(a,b)=(a,0)</annotation></semantics></math>. At <code>false</code> it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_0(a,b)=(2a,a)</annotation></semantics></math>, and the next point is <code>true</code>. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p_0p_1=p_0</annotation></semantics></math>. On the vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,9)</annotation></semantics></math> the reversed composite gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6,0)</annotation></semantics></math>, while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>0</mn></msub><annotation encoding="application/x-tex">p_0</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6,3)</annotation></semantics></math>. Requiring <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p_0^2=p_0</annotation></semantics></math> would also reject this valid idempotent.</p>
+<p>To implement the check, <code>verify</code> in <code>Target.Engine</code> obtains all ambient points from <code>finitePoints</code> whenever this enumeration is available. It tests the point equation. It then applies the two linear maps to each vector of a finite basis and compares all coordinates. <code>finiteBasis</code> supplies both the vectors and their coordinate functionals, so equality here is exact rational equality. This includes indexed direct sums for which the index enumeration and required bases are available. A discovered counterexample gives an error even for an <code>assume</code> declaration. An <code>assume</code> declaration can discharge the remaining obligation by an external proof when the interpreter cannot perform the required enumeration.</p>
+<p>On success <code>withAssumedIdempotent</code> binds a fresh abstract index <code>k</code> in the result object <code>Split k a</code>. Its argument has type <code>forall k. Obj (Split k a) -&gt; r</code>. Since <code>r</code> is chosen outside the quantifier, a client can use the witness locally or store it inside an existential package. The object retains the parent witness and the endomorphism. The section and retraction are obtained by typing the ambient identity between the appropriate endpoints and inserting the projectors. Consequently <code>include . restrict</code> has type <code>Sample -&gt; Sample</code> and acts as the original endomorphism. The other composite has type <code>Fixed -&gt; Fixed</code> and acts as the identity of <code>Fixed</code>. Both observations in the example use ambient representatives.</p>
+<h3 id="ch-2-products-variants-and-functions">Products, variants and functions</h3>
+<p>There is a reason the product and the coproduct use the same Haskell type for their linear carriers. For any two vector spaces occurring here, the binary biproduct <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>⊕</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">V\oplus W</annotation></semantics></math> is represented by a pair. Either factor can itself be infinite-dimensional. The point carriers of the two object constructions differ, and so do their projectors. The product projector acts componentwise. The coproduct projector reads the point tag. On the left it applies the left projector and fills the right coordinate with zero. On the right it fills the left coordinate with zero and applies the right projector. This realizes finite binary coproducts for the spaces in this interpreter, including the available indexed direct sums. <code>Target.Kar</code></p>
+<p>The implementation of <code>cases</code> follows from this description. Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>A</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">f:A\to C</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">g:B\to C</annotation></semantics></math>. Given a left point and a vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> from the output space, the linear action of the copair must return <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>f</mi><mi>x</mi><mo>*</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(f_x^*(z),0)</annotation></semantics></math>. This accounts for the occurrence of <code>leftL</code> in the left branch of <code>cases</code>. The corresponding inclusion in the right branch is <code>rightL</code>. Composing with the two injections recovers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>, respectively. The file below includes both equations and their converse on objects with programmed projectors. <a href="../#edit=--+Both+idempotents+can+be+checked+on+all+points+and+basis+vectors.%0Atype+A+%3D+%28Bool%2C+Q%2C+b+%3D%3E+true+%7C+w+%3D%3E+if+b+then+w+else+2%2Aw%29%3B%0Atype+B+%3D+%28Unit%2C+Q+%2A+Q%2C+x+%3D%3E+x+%7C+w+%3D%3E+%28fst%28w%29+%2B+snd%28w%29%2C+zero%29%29%3B%0Atype+Line+%3D+%28Q%2C+Q%2C+id%29%3B%0A%0Aarrow+l+%3A+A+-%3E+A+%2B+B+%3D+leftMap%5BA%2CB%5D%3B%0Aarrow+r+%3A+B+-%3E+A+%2B+B+%3D+rightMap%5BA%2CB%5D%3B%0Aarrow+i+%3A+A+%2B+B+-%3E+A+%2B+B+%3D+identity%5BA+%2B+B%5D%3B%0A%0A--+The+same+ambient+vector+is+projected+differently+at+the+two+tags.%0Ai%28left%28false%29%3B+%283%2C%284%2C5%29%29%29%3B+++--+value+%3D+left%28true%29%3B+linear+%3D+%286%2C+%280%2C+0%29%29%0Ai%28right%28%28%29%29%3B+++%283%2C%284%2C5%29%29%29%3B+++--+value+%3D+right%28%28%29%29%3B+linear+%3D+%280%2C+%289%2C+0%29%29%0A%0Aarrow+f%28b+%3A+A%29+%3A+Line+%3D+if+b+then+1+else+0+%7C+w+%3D%3E+w%3B%0Aarrow+g%28x+%3A+B%29+%3A+Line+%3D+2+%7C+w+%3D%3E+%28w%2Cw%29%3B%0Aarrow+h+%3A+A+%2B+B+-%3E+Line+%3D+cases%28f%2Cg%29%3B%0A%0A--+The+restrictions+of+the+copair+recover+f+and+g.%0A%28h+.+l%29%28false%3B+3%29%3B+++++++++++--+value+%3D+1%3B+linear+%3D+6%0Af%28false%3B+3%29%3B+++++++++++++++++--+value+%3D+1%3B+linear+%3D+6%0A%28h+.+r%29%28%28%29%3B+3%29%3B++++++++++++++--+value+%3D+2%3B+linear+%3D+%286%2C+0%29%0Ag%28%28%29%3B+3%29%3B++++++++++++++++++++--+value+%3D+2%3B+linear+%3D+%286%2C+0%29%0A%0A--+Copairing+the+restrictions+recovers+h+on+both+summands.%0Aarrow+k+%3A+A+%2B+B+-%3E+Line+%3D+cases%28h+.+l%2C+h+.+r%29%3B%0Ak%28left%28false%29%3B+3%29%3B+++++++++++--+value+%3D+1%3B+linear+%3D+%286%2C+%280%2C+0%29%29%0Ah%28left%28false%29%3B+3%29%3B+++++++++++--+value+%3D+1%3B+linear+%3D+%286%2C+%280%2C+0%29%29%0Ak%28right%28%28%29%29%3B+3%29%3B+++++++++++++--+value+%3D+2%3B+linear+%3D+%280%2C+%286%2C+0%29%29%0Ah%28right%28%28%29%29%3B+3%29%3B+++++++++++++--+value+%3D+2%3B+linear+%3D+%280%2C+%286%2C+0%29%29%0A&amp;mode=klei">Coproduct identities</a></p>
+<p>An exponential requires one further linear space. A function point carries a program <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><msub><mi>L</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x\mapsto(y,L_x)</annotation></semantics></math>. Its ambient linear space is an indexed direct sum, one copy of the result space for each input point. I represent an element by a finite list of weighted calls. The same index may occur more than once. <code>singleL</code> inserts a single call. Given one linear map per index, <code>foldL</code> applies each map to the corresponding weight and adds the contributions. This gives the correct observation of repeated indices without a decision procedure for equality of arbitrary function values. The display code can combine equal indices when they are comparable. <code>Target.Linear.Representation</code> · <code>Target.Observe</code></p>
+<pre class="text"><code>type Line = (Q, Q, id);
+arrow times(p : Line * Line) : Line =
+  fst(p)*snd(p) | w =&gt; (snd(p)*w,fst(p)*w);
+arrow scale : Line -&gt; Line -&gt; Line = curry(times);
+
+scale(7)(3; 2);                      -- value = 21; linear = 14
+scale(7; calls [2 =&gt; 3, 5 =&gt; -1]);   -- value = &lt;function&gt;; linear = 1</code></pre>
+<p>In this example the first argument of multiplication is fixed at 7. The first observation asks for the action of the resulting function at argument 3, with weight 2. The second asks how two calls contribute to the captured parameter. Their contributions are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2\cdot 3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">5\cdot(-1)</annotation></semantics></math>, whose sum is 1. In <code>curryR</code> the two projections of the original linear action supply precisely these two kinds of contribution. The function named <code>closure</code> retains the contribution to the argument. The function named <code>capture</code> takes the contribution to the parameter and is extended to the direct sum by <code>foldL</code>. In the other direction <code>evalR</code> records the actual argument with <code>singleL</code> and returns its linear contribution alongside that call. The object projector for the exponential is obtained by currying evaluation with the input and output projectors inserted.</p>
+<h3 id="ch-2-extending-the-numerical-primitives">Extending the numerical primitives</h3>
+<p>Suppose that we wish to use the cube frequently. An ordinary morphism already suffices.</p>
+<pre class="text"><code>type Line = (Q, Q, id);
+arrow cubic(x : Line) : Line = x*x*x | w =&gt; 3*x*x*w;
+cubic(2; 3);                         -- value = 8; linear = 36</code></pre>
+<p>One can also add a built-in operation <code>cube(x)</code> on rational <strong>points</strong>. There is one place to add its interpretation. The list of scalar operations in <code>Target.Primal.pointPrimitive</code> admits the following entry. <code>Target.Primal</code></p>
+<pre class="haskell"><code>(&quot;cube&quot;, \x -&gt; x*x*x)</code></pre>
+<p>The surrounding <code>scalarOp</code> already checks that the argument is a rational and constructs the result witness. The parser treats an ordinary identifier applied to an argument as an application, so the new name goes through the existing grammar. Its point interpretation can now be used in the body of an arrow or in a query. Independently, an arrow with that point body can choose the linear action <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>↦</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mi>w</mi></mrow><annotation encoding="application/x-tex">w\mapsto 3x^2w</annotation></semantics></math>, or any other action linear in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> with the required endpoints.</p>
+<p>The existing <code>accept</code> helper in <code>test/Spec.hs</code> introduces <code>Line</code>. The test for this extension then has the following form.</p>
+<pre class="haskell"><code>  accept &quot;cubic point and linear action&quot;
+    [&quot;arrow cubic(x : Line) : Line = cube(x) | w =&gt; 3*x*x*w;&quot;,
+     &quot;eval cube(-2); cubic(2; 3);&quot;]
+    [&quot;-8&quot;, &quot;value = 8; linear = 36&quot;]</code></pre>
+<p>The target test suite can be run with <code>cabal test kar-target:target-tests</code>. The first checks the newly installed point operation at a negative argument. The second checks the direction of the arrow and the chosen linear action at an argument and weight for which both influence the answer. For a new primitive involving tuples, start with <code>binaryVectors</code> in the same module. For a new operation admissible <em>inside a linear clause</em>, give its linear construction in <code>Target.Back</code>. For example, the implementation of <code>dot</code> there requires one point vector of coefficients and one linear operand. The general quadratic form obtained from <code>dot(w,w)</code> would violate the linear judgment.</p>
+<h3 id="ch-2-haskell-language-extensions">Haskell language extensions</h3>
+<p>The Cabal file specifies <code>default-language: Haskell2010</code>. Each <code>LANGUAGE</code> header below is local to one module. The syntax tree, parser, printer, command-line main, Haskell example and test driver are written within that language setting with no additional module flags. Ordinary Haskell features used here include <code>newtype</code>, type classes, pattern guards, <code>Either</code>, <code>do</code> notation and a deriving clause for <code>Eq</code> or <code>Show</code>. Cabal’s <code>-Wall</code> selects compiler warnings. The following table explains the explicit language pragmas of the interpreter and its command adapter. <a href="https://downloads.haskell.org/ghc/9.6.6/docs/users_guide/exts/control.html">GHC 9.6.6 language settings</a> · <a href="https://downloads.haskell.org/ghc/9.6.6/docs/users_guide/exts/table.html">Index of extensions</a></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pragma</th>
+<th>Meaning and use here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GADTs</code></td>
+<td>A generalised algebraic data type can specify the result index of each constructor. Matching <code>CQ :: Space Rational</code> refines the space to rational scalars. This is what allows a branch of the interpreter to return a Haskell value of the appropriate type.</td>
+</tr>
+<tr class="even">
+<td><code>TypeFamilies</code></td>
+<td>Gives equations computing one type from others. The families <code>P</code>, <code>D</code> and <code>Parts</code> compute the point carrier, the linear space and the auxiliary object witnesses.</td>
+</tr>
+<tr class="odd">
+<td><code>TypeOperators</code></td>
+<td>Allows symbolic names for constructors of types. The kernel writes <code>a :-&gt; b</code> for typed target morphisms and the checker uses <code>u :~: v</code> for propositional type equality.</td>
+</tr>
+<tr class="even">
+<td><code>RankNTypes</code></td>
+<td>Permits universal quantification in the type of a function argument. <code>withAssumedIdempotent</code> receives a continuation that must work for every fresh <code>k</code>. The helpers <code>withVector</code> and <code>withSpace</code> also receive arguments requiring a locally supplied class constraint.</td>
+</tr>
+<tr class="odd">
+<td><code>ScopedTypeVariables</code></td>
+<td>An explicitly quantified variable can be used with the same meaning in a local signature. In <code>fromMatrix :: forall v w. ...</code>, the <code>w</code> in the local result <code>Lin w u</code> refers to the outer input space.</td>
+</tr>
+<tr class="even">
+<td><code>FlexibleContexts</code></td>
+<td>Allows a class constraint on a type expression. For instance, the kernel remembers <code>Vector (D t)</code>, where the argument of <code>Vector</code> is a family application.</td>
+</tr>
+<tr class="odd">
+<td><code>EmptyDataDecls</code></td>
+<td>Allows constructorless declarations such as <code>data Split k a</code>. Such a declaration supplies a type index. GHC’s Haskell 2010 setting already permits this form. The kernel states it explicitly.</td>
+</tr>
+<tr class="even">
+<td><code>NoPolyKinds</code></td>
+<td>Disables automatic generalisation over kinds. The kernel uses ordinary Haskell types as parameters for its phantom indices. Here the prefix <code>No</code> records the explicitly chosen setting.</td>
+</tr>
+<tr class="odd">
+<td><code>RoleAnnotations</code></td>
+<td>Gives explicit roles to the arguments of a type. In <code>type role Obj nominal</code> the index must agree nominally for a coercion at that position. The morphism type similarly gives both object indices nominal roles.</td>
+</tr>
+<tr class="even">
+<td><code>TypeSynonymInstances</code></td>
+<td>Allows an instance head to mention a type synonym. <code>instance Vector Coefficient</code> names the rational field using the kernel’s <code>Coefficient</code> synonym.</td>
+</tr>
+<tr class="odd">
+<td><code>FlexibleInstances</code></td>
+<td>Relaxes the shape allowed for an instance head. After expansion of <code>Coefficient</code> and <code>Rational</code>, this instance fixes the concrete argument <code>Integer</code> of <code>Ratio</code>.</td>
+</tr>
+<tr class="even">
+<td><code>BangPatterns</code></td>
+<td>A leading <code>!</code> in a pattern forces its argument to weak head normal form. In <code>sumSeries</code>, the counter and accumulated rational are forced on each recursive entry. The numerical approximation uses exact rational arithmetic with explicitly chosen rounding.</td>
+</tr>
+<tr class="odd">
+<td><code>CPP</code></td>
+<td>Runs the preprocessor before compilation. In the included <code>CommandIO</code> adapter, <code>#ifdef wasm32_HOST_ARCH</code> selects file-path handling for the WebAssembly build. The interpreter’s semantic modules are independent of this branch.</td>
+</tr>
+</tbody>
+</table>
+<p>The following inventory records the pragmas as they occur in the files. Some selections imply others in GHC.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Explicit settings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Target.Kar</code></td>
+<td><code>EmptyDataDecls</code>, <code>FlexibleContexts</code>, <code>GADTs</code>, <code>NoPolyKinds</code>, <code>RankNTypes</code>, <code>RoleAnnotations</code>, <code>TypeFamilies</code>, <code>TypeOperators</code></td>
+</tr>
+<tr class="even">
+<td><code>Target.Types</code></td>
+<td><code>FlexibleContexts</code>, <code>GADTs</code>, <code>RankNTypes</code>, <code>ScopedTypeVariables</code>, <code>TypeFamilies</code>, <code>TypeOperators</code></td>
+</tr>
+<tr class="odd">
+<td><code>Target.Back</code></td>
+<td><code>GADTs</code>, <code>RankNTypes</code>, <code>ScopedTypeVariables</code>, <code>TypeFamilies</code>, <code>TypeOperators</code></td>
+</tr>
+<tr class="even">
+<td><code>Target.Primal</code></td>
+<td><code>GADTs</code>, <code>RankNTypes</code>, <code>TypeFamilies</code>, <code>TypeOperators</code></td>
+</tr>
+<tr class="odd">
+<td><code>Target.Coordinates</code>, <code>Target.Engine</code>, <code>Target.Observe</code></td>
+<td><code>GADTs</code>, <code>TypeFamilies</code>, <code>TypeOperators</code></td>
+</tr>
+<tr class="even">
+<td><code>Target.Combinators</code></td>
+<td><code>GADTs</code>, <code>TypeOperators</code></td>
+</tr>
+<tr class="odd">
+<td><code>Target.Linear</code></td>
+<td><code>FlexibleInstances</code>, <code>TypeSynonymInstances</code></td>
+</tr>
+<tr class="even">
+<td><code>Target.Numeric</code></td>
+<td><code>BangPatterns</code></td>
+</tr>
+<tr class="odd">
+<td><code>CommandIO</code> in the <code>kar-command-io</code> package</td>
+<td><code>CPP</code></td>
+</tr>
+</tbody>
+</table>
+<p>The same construction applies when the input of <code>split</code> is already an endomorphism of a nonidentity retract. The next chapter computes both canonical arrows, describes what the declaration of a primitive certifies, and interprets the resulting type as a family of image spaces. <a href="../../klei/guide/index.html#chapter-1">Working with retracts</a></p>
+</section></article>
+<footer class="project-links"><a href="../../../../klei-ad/studio/">KarCHAD</a><a href="../../runtime/NOTICE.txt">Runtime licences and relinking</a></footer></main></div>
+<script>(()=>{const menu=document.querySelector('.studio-menu');const narrow=window.matchMedia('(max-width: 760px)');const size=()=>{menu.open=!narrow.matches};size();narrow.addEventListener('change',size)})()</script>
+</body></html>

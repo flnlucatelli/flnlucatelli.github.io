@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#183c3c">
+  <title>Syntax and examples · KarCHAD</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-page="syntax" data-target-url="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><div class="wrap">
+    <a class="brand" href="../index.html">KarCHAD</a>
+    <a class="repository" href="../source/">Sprig playground</a>
+  </div></header>
+  <div class="layout wrap">
+    <aside class="side"><nav aria-label="Studio"><div class="menu"><p>Studio</p><a href="../index.html">KarCHAD</a><a href="../source/index.html">Sprig</a><a href="../to-v/index.html">Sprig to V-KLEI</a><a href="../to-p/index.html">Sprig to P-KLEI</a><p>Reference</p><a aria-current="page" href="../syntax/index.html">Syntax and examples</a><a href="../implementation/index.html">Semantics and implementation</a><a href="../primitives/index.html">Adding a primitive</a></div></nav></aside>
+    <main id="main" class="content">
+      <details class="mobile-menu"><summary>Studio navigation</summary>
+        <nav aria-label="Mobile studio"><div class="menu"><p>Studio</p><a href="../index.html">KarCHAD</a><a href="../source/index.html">Sprig</a><a href="../to-v/index.html">Sprig to V-KLEI</a><a href="../to-p/index.html">Sprig to P-KLEI</a><p>Reference</p><a aria-current="page" href="../syntax/index.html">Syntax and examples</a><a href="../implementation/index.html">Semantics and implementation</a><a href="../primitives/index.html">Adding a primitive</a></div></nav>
+      </details>
+      <h1>Syntax and examples</h1>
+      <p class="hero">Suppose I write <code>x*x</code>. Where have I said what to do with the two occurrences of <code>x</code> on the way back? In Sprig I have said nothing of the kind. The interesting bit is to see where the addition appears in the translation.</p>
+
+<nav class="actions contents" aria-label="On this page">
+  <a href="#sprig">Sprig</a>
+  <a href="#vectorial">Reading an arrow</a>
+  <a href="#variant">Variants</a>
+  <a href="#split">Splitting an idempotent</a>
+  <a href="#assume">What I assume</a>
+  <a href="#pointed">Pointed maps</a>
+</nav>
+
+<section class="section" id="sprig">
+  <h2>What I write in Sprig</h2>
+  <pre class="code"><code>def power(x : Q) : Q = x*x;
+typeof power;
+eval power(3);</code></pre>
+  <p>The first observation gives <code>Q -&gt; Q</code>. The second gives <code>9</code>. A declaration ends in a semicolon. I can use a previous definition in a new one. There is no recursion. A comment beginning with <code>--</code> runs to the end of the line.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Expression</th><th scope="col">How I read it</th></tr></thead>
+      <tbody>
+        <tr><td><code>Q</code>, <code>Bool</code>, <code>Unit</code>, <code>Void</code></td><td>Rational numbers, booleans, a singleton and the empty type. Examples of values of the first three are <code>2/3</code>, <code>true</code> and <code>()</code>.</td></tr>
+        <tr><td><code>type Reading = Q + Q[2];</code></td><td>Give a type a name. The abbreviation <code>Q[2]</code> expands to <code>Q * Q</code>. In general I associate tuples to the right, with <code>Q[0] = Unit</code> and <code>Q[1] = Q</code>.</td></tr>
+        <tr><td><code>A * B</code>, <code>(a,b)</code></td><td>A product and a pair. The two projections are <code>fst</code> and <code>snd</code>.</td></tr>
+        <tr><td><code>A + B</code>, <code>left(a)</code>, <code>right(b)</code></td><td>A coproduct and its two injections. Where the other summand cannot be inferred, write, for instance, <code>(left(3) : Q + Bool)</code>.</td></tr>
+        <tr><td><code>A -&gt; B</code>, <code>fun x : A =&gt; e</code></td><td>A function type and an abstraction. In <code>f(a,b)</code> I supply one pair. In <code>f(a)(b)</code> I apply the result of the first application to <code>b</code>.</td></tr>
+        <tr><td><code>let x = t in e</code></td><td>Compute <code>t</code> once and bind its value to <code>x</code> in <code>e</code>.</td></tr>
+        <tr><td><code>if b then t else u</code>, <code>case</code></td><td>Both branches must have the same type. Only the selected branch is evaluated.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Evaluation is by value. Applying a function evaluates the argument before entering the body, in the environment in which the function was defined. A pair evaluates both entries. <a href="../source/index.html">Open Sprig</a> · <a href="../primitives/index.html">Primitive operations</a></p>
+</section>
+
+<section class="section" id="vectorial">
+  <h2>What KarCHAD writes in V-KLEI</h2>
+  <p>Here are the declarations for the square, leaving out the ones we shall not use.</p>
+  <pre class="code"><code>type ADScalar = (Q, Q, id);
+arrow power(x : ADScalar) : ADScalar =
+  x * x
+  | w =&gt; x * w + x * w;
+
+power(3; 1);</code></pre>
+  <p>Why write <code>Q</code> twice? The first occurrence specifies the points I can supply. The second specifies the vector space in which I can send something back. Taking the rational line for both is a choice made by this translation. For booleans the choice is <code>(Bool, Zero, id)</code>. The third entry in either triple is the identity idempotent.</p>
+  <p><code>arrow</code> binds a morphism. The expression before <code>|</code> gives its point computation. After the bar, <code>w</code> is a vector at the output, called the seed. The expression following <code>=&gt;</code> is linear in <code>w</code> and returns a vector at the input. In the last line <code>3</code> is the input and <code>1</code> is the seed. I get <code>value = 9; linear = 6</code>.</p>
+  <p>Multiplication sends <code>w</code> at the product of <code>a</code> and <code>b</code> to <code>(b*w,a*w)</code>. For the square, both contributions belong to the same variable. Hence the addition in the last clause. Change it to <code>w =&gt; w</code> and run the target again. The point is still 9 and the answer going back is 1. This is a perfectly good arrow. The claim that it differentiates the square would be false.</p>
+  <p>I can also write <code>arrow fourth : ADScalar -&gt; ADScalar = power . power;</code>. In <code>g . f</code> the point goes through <code>f</code> and then <code>g</code>. The seed travels through <code>g</code> and then <code>f</code>. Both clauses are already available. <code>fourth(2; 1);</code> gives 16 and 32.</p>
+  <p><a href="../to-v/index.html#source=def+power%28x+%3A+Q%29+%3A+Q+%3D+x%2Ax%3B%0Aeval+power%283%29%3B&amp;query=power%283%3B+1%29%3B">Change the rule for the square</a></p>
+</section>
+
+<section class="section" id="variant">
+  <h2>Where is the idempotent of a sum?</h2>
+  <pre class="code"><code>type Reading = Q + Q[2];
+def cost(v : Reading) : Q =
+  case v of
+    left(x)  =&gt; x*x
+  | right(p) =&gt; fst(p)*snd(p);
+eval cost(right((4,5)));</code></pre>
+  <p>In the translation, <code>Reading</code> becomes <code>ADScalar + ADScalar * ADScalar</code>. The coproduct constructor supplies the idempotent. On a left point it sends <code>(u,(v,w))</code> to <code>(u,(0,0))</code>. On a right point it sends the same vector to <code>(0,(v,w))</code>. Applying either operation twice has the same effect as applying it once.</p>
+  <p>Now <code>cost(right((4,5)); 1);</code> gives 20 and <code>(0,(5,4))</code>. At <code>left(3)</code> I get 9 and <code>(6,(0,0))</code>. There is only one type of readings. The space selected by its idempotent depends on the reading.</p>
+  <p>The generated <code>value</code> declarations name closed computations. For example, <code>rightMap[A,B]</code> injects into a coproduct, <code>pair(f,g)</code> pairs two arrows with the same domain and <code>const[A](3)</code> gives the constant point 3 of <code>A</code>. The final <code>eval</code> lines reproduce the source observations. The separate target observation supplies the seed.</p>
+  <p><a href="../to-v/index.html">Run both cases in V-KLEI</a> · <a href="../to-p/index.html">Run both cases in P-KLEI</a></p>
+</section>
+
+<section class="section" id="split">
+  <h2>What do I gain by writing split?</h2>
+  <p>Suppose I already have an endomorphism <i>e</i> of a type <code>Host</code> and want to use its image as a type in its own right. In V-KLEI I can do precisely this.</p>
+  <pre class="code"><code>type Host = (Unit, Q[2], id);
+arrow e(x : Host) : Host = x | w =&gt; (fst(w) + snd(w), zero);
+type Image = split e;
+
+arrow i : Image -&gt; Host = embedMap[Image];
+arrow r : Host -&gt; Image = projectMap[Image];
+(i . r)((); (4,5));
+(r . i)((); (4,5));</code></pre>
+  <p>The two composites have different types. On <code>Host</code>, <code>i . r</code> is <code>e</code>. On <code>Image</code>, <code>r . i</code> is <code>identity[Image]</code>. Both print <code>(9,0)</code>. This is as it should be. The identity of the image is represented on the ambient coordinates by the idempotent itself.</p>
+  <p>On points alone the operations are <code>project[Image](x)</code> and <code>embed(y)</code>. The two arrows above also specify what happens going backwards. A coproduct injection such as <code>rightMap</code> has a different job. It chooses a summand.</p>
+  <p>More generally, for an arrow from <i>A</i> to <i>B</i>, the two clauses give an ambient representative <i>h</i>. V-KLEI interprets the declaration as <i>e<sub>B</sub> ∘ h ∘ e<sub>A</sub></i>. Provided the endpoint projectors are idempotent, composing this arrow with either endpoint projector leaves it unchanged. The representative itself need not satisfy that equation.</p>
+  <p><a href="../../../v-klei/studio/reference/klei/#embed">Embedding and projecting in V-KLEI</a></p>
+</section>
+
+<section class="section" id="assume">
+  <h2>What am I assuming?</h2>
+  <p>Above, there is only one point and the checker can compare the two linear maps on a basis. Replace <code>Unit</code> by <code>Q</code> and the points can no longer be exhausted. Here is how I record the argument I am supplying myself.</p>
+  <pre class="code"><code>type T = (Q, Q[2], assume x =&gt; x | w =&gt; (fst(w)+snd(w), zero));
+arrow t : T -&gt; T = identity[T];
+t(8; (4,5));</code></pre>
+  <p>Every point is fixed and a second application gives <code>(a+b+0,0)</code>. This proves idempotence for all rational points. For a named endomorphism the corresponding spelling is <code>type T = assume split e;</code>. Type checking, linearity and any available counterexample checks still apply. I take responsibility for the remaining idempotence equation.</p>
+  <p>Neither <code>assume</code> nor <code>split</code> is a Sprig declaration. KarCHAD obtains its idempotents from the target type constructors. The examples here show how to introduce another one by hand. <a href="../../../v-klei/studio/reference/klei/#split">V-KLEI syntax</a></p>
+</section>
+
+<section class="section" id="pointed">
+  <h2>What changes in P-KLEI?</h2>
+  <p>I first form the complete reverse arrow. I can then view any of its linear maps as a map of pointed sets, since it sends zero to zero. This order matters. In the example of the square, I still need the addition of the two contributions.</p>
+  <pre class="code"><code>numeric {
+  type ADScalar = (Q, Q, id);
+  arrow power(x : ADScalar) : ADScalar =
+    x * x | w =&gt; x * w + x * w;
+}
+type ADScalar = pointed(ADScalar);
+arrow power = forget(power);
+run power(3; 1);
+run power(3; *);</code></pre>
+  <p>The names in the arguments of <code>pointed</code> and <code>forget</code> refer to the declarations inside <code>numeric</code>. The two declarations outside the block name the resulting pointed object and arrow. The first call gives <code>point = 9, direction = 6</code>. The second supplies the distinguished point <code>*</code> and gives direction zero.</p>
+  <p><code>forget</code> keeps the idempotent. In particular it differs from projecting a Karoubi object to its ambient presentation. In generated code <code>eval point(ad_result);</code> observes the value of a calculation inside the numerical block. To supply a direction, use <code>run</code> as above.</p>
+  <p>The finite version of P-KLEI allows one to write out a table of requests. The numerical version lets me work with the rationals. A further pointed rule need only preserve the distinguished element. For example, <code>positive[ADScalar]</code> replaces a direction <i>w</i> by max(0, <i>w</i>). That operation is decidedly nonlinear.</p>
+  <p><a href="../to-p/index.html">Open the pointed translation</a> · <a href="../../../p-klei/studio/reference/point/#numeric">Numerical P-KLEI syntax</a></p>
+</section>
+
+    </main>
+  </div>
+  <footer class="wrap"><a href="../runtime/NOTICE.txt">Runtime licences and relinking</a></footer>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#172a40"><title>PFam · P-KLEI studio</title><style>:root{
+  color-scheme:light;--ink:#172a40;--muted:#4f6073;--blue:#193853;--copper:#88431d;
+  --copper-light:#f4e8da;--paper:#f9f8f4;--panel:#fff;--line:#cfcec8;--wash:#edf2f3;
+  --serif:Georgia,Cambria,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--copper);text-underline-offset:3px} button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #a95726;outline-offset:3px} [hidden]{display:none!important}
+.skip{position:absolute;background:white;left:1rem;top:-5rem;z-index:9;padding:.6rem}.skip:focus{top:.4rem}
+header{color:#fff;background:var(--ink);border-bottom:3px solid #c69462}
+.head{max-width:1610px;margin:auto;min-height:67px;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem clamp(1rem,3.5vw,3.4rem)}
+.brand{display:inline-flex;gap:.78rem;align-items:center;color:white;text-decoration:none;letter-spacing:.025em;font-weight:600}
+.mark{width:32px;height:33px;display:grid;place-items:center;color:#f3d3ac;border:1px solid #bdab96;font:italic 26px/1 var(--serif)}
+.author{font-size:.86rem;color:#dce3e9}.shell{display:grid;grid-template-columns:185px minmax(0,1fr);max-width:1610px;margin:auto;gap:clamp(1.2rem,3vw,3rem);padding:2rem clamp(1rem,3.5vw,3.4rem) 3rem}
+nav{border-right:1px solid var(--line);padding-right:1rem}nav h2{font:.68rem/1.4 var(--sans);font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:1.5rem 0 .4rem .6rem}nav h2:first-of-type{margin-top:.28rem}
+nav a{color:var(--ink);display:block;padding:.32rem .58rem;text-decoration:none;font-size:.88rem;border-left:2px solid transparent}nav a:hover{background:#f0eee7}nav a[aria-current=page]{background:var(--copper-light);border-color:var(--copper);color:#6b3114;font-weight:650}
+.nav-mobile{display:none}main{min-width:0}h1{font:normal clamp(2.5rem,4vw,3.65rem)/1.05 var(--serif);letter-spacing:-.048em;margin:0 0 .68rem}h2{font:normal 1.6rem/1.22 var(--serif);margin:1.4rem 0 .65rem;letter-spacing:-.02em}.intro{color:var(--muted);margin:0 0 1.65rem;max-width:76ch}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,198px),1fr));gap:.7rem;margin-bottom:1.45rem}.card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-top:2px solid #b17042;border-radius:.25rem;padding:1rem 1.1rem}.card:hover,.card:focus-visible{border-color:var(--copper)}.card strong{display:block;color:var(--ink);font:normal 1.5rem var(--serif);margin-bottom:.3rem}.card span{color:var(--muted);font-size:.91rem}.toolbar{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.75rem 1rem;margin:0 0 .95rem}.field{display:flex;flex-direction:column;font-weight:640;font-size:.8rem;gap:.2rem;color:var(--muted)}.field select{font-size:.925rem;font-weight:450;max-width:100%;background:white;border:1px solid var(--line);padding:.44rem .65rem;border-radius:.25rem;min-height:37px}
+.run{border:none;border-radius:.3rem;min-height:38px;background:var(--blue);color:white;font-weight:620;cursor:pointer;font-size:.92rem;padding:.5rem 1.25rem}.run:disabled{opacity:.55;cursor:wait}.live{font-size:.86rem;color:var(--muted);display:inline-flex;gap:.3rem;align-items:center;min-height:38px}.live input{width:16px;height:16px;accent-color:var(--blue)}
+.panels{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);display:grid;border:1px solid var(--line);border-radius:.35rem;background:#fff;overflow:hidden}.panel{display:flex;flex-direction:column;min-width:0}.panel+.panel{border-left:1px solid var(--line);background:var(--wash)}.panelbar{display:flex;align-items:center;justify-content:space-between;min-height:44px;border-bottom:1px solid var(--line);padding:.42rem .85rem}.panelbar h2{font:650 .85rem/1.45 var(--sans);margin:0}.panelbar button,.carry{color:var(--copper);font-size:.85rem;font-weight:630}.panelbar button{background:none;border:0;text-decoration:underline;cursor:pointer;padding:.2rem .1rem}.panelbar button:disabled{color:var(--muted);text-decoration:none;opacity:.65;cursor:default}
+textarea{padding:.9rem;width:100%;border:0;background:transparent;resize:vertical;min-height:355px;flex:1;tab-size:2;font:.91rem/1.6 var(--mono);color:var(--ink)}textarea:focus-visible{outline-offset:-3px}pre{overflow-wrap:anywhere;white-space:pre-wrap;font:.88rem/1.6 var(--mono);margin:0;max-height:65vh;overflow:auto}#result{padding:.9rem;min-height:95px}.probe{padding:.5rem .85rem .7rem;border-top:1px solid var(--line);background:#fff}.probe label{font-weight:650;color:var(--muted);font-size:.75rem;display:block;margin-bottom:.25rem}.probe input{font:.84rem/1.5 var(--mono);min-height:32px;width:100%;border:1px solid var(--line);border-radius:.2rem;padding:.3rem .45rem}
+.response{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:.65rem}#status{font-size:.84rem;color:var(--muted);margin:0}#status[data-state=error]{color:#8a301c}.passing{display:flex;gap:1rem;align-items:baseline}
+.help{padding-top:.8rem;margin:.9rem 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}.help a{font-size:.88rem}
+article{max-width:80ch;font:1.06rem/1.65 var(--serif)}article h2{font-size:1.7rem}article h3{font:600 1.09rem var(--sans);margin:1.65rem 0 .45rem}article p{margin:.65rem 0 1rem}article li{padding:.1rem 0}article pre{padding:.7rem .9rem;background:#f1f1ed;border:1px solid var(--line);border-radius:.3rem}article code{font-family:var(--mono);font-size:.86em}article table{font-family:var(--sans);font-size:.9rem;border-collapse:collapse}article td,article th{padding:.4rem .6rem;text-align:left;border-bottom:1px solid var(--line)}article math[display=block]{max-width:100%;overflow:auto;padding:.25rem 0}details.runtime{margin:1.25rem 0 0;font:.78rem var(--sans);color:var(--muted)}.runtime pre{font-size:.75rem;padding:1rem;max-height:13rem}
+@media(max-width:950px){.shell{grid-template-columns:147px minmax(0,1fr);gap:1.1rem}nav{padding-right:.5rem}.panels{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:775px){.shell{display:block;padding-top:.65rem}nav{display:none}.nav-mobile{display:block;margin:0 0 1rem;border-bottom:1px solid var(--line);font-size:.9rem}.nav-mobile summary{cursor:pointer;min-height:38px;color:var(--blue);font-weight:620}.nav-mobile nav{display:block;border:0;padding-bottom:.7rem}.panels{grid-template-columns:1fr}.panel+.panel{border-left:0;border-top:1px solid var(--line)}textarea{min-height:245px}.head{min-height:54px}.author{font-size:.74rem}.intro{margin-bottom:1rem}}
+@media(max-width:430px){.field{max-width:100%}.toolbar{gap:.55rem}.head{gap:.5rem}.author{font-size:.67rem}.brand{font-size:.94rem;gap:.45rem}}
+
+/* Each studio has the same editorial layout. P-KLEI uses a copper rule and an ink-green masthead. */
+:root{--ink:#162c32;--blue:#183e40;--copper:#87451d;--paper:#fafaf7;--line:#d5dcd8;--wash:#f0f4f1;--muted:#496064}
+header{background:#193639;border-bottom:2px solid #b98458}
+.head{max-width:1560px}
+.brand{font-size:1.1rem;letter-spacing:.015em}
+.mark{border-color:#b99c79;color:#efdbb5;border-radius:.1rem}
+.author{font-size:.91rem}
+.shell{max-width:1560px;grid-template-columns:181px minmax(0,1fr);gap:clamp(1.4rem,3.8vw,3.6rem);padding-top:clamp(1.4rem,3.4vw,3.1rem)}
+.rail h2,.nav-mobile nav h2{font-size:.76rem}
+.rail a,.nav-mobile nav a{font-size:.91rem;line-height:1.45;padding:.38rem .55rem}
+.category,.math-label{font-family:var(--mono);color:var(--copper);letter-spacing:.015em}
+.category{font-size:.91rem;line-height:1.45;margin:0 0 .65rem;font-weight:600}
+.category sub,.math-label sub{font-size:.8em}
+.category sup,.math-label sup{font-size:.72em}
+h1{font-size:clamp(2.55rem,4.8vw,4.25rem);margin:0 0 .7rem;line-height:1.07}
+h2{margin-top:1.75rem}
+.landing-intro{max-width:65ch;font-size:clamp(1.03rem,1.45vw,1.21rem);line-height:1.55}
+.language-grid{display:grid;gap:.8rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.language-card{display:flex;flex-direction:column;padding:clamp(1rem,1.8vw,1.55rem);background:#fff;border:1px solid var(--line);border-top:3px solid #a46a43;border-radius:.25rem}
+.language-card:nth-child(2){border-top-color:#567372}
+.language-card:nth-child(3){border-top-color:#62754c}
+.language-card h3{font:normal clamp(1.65rem,2.4vw,2.15rem)/1.16 var(--serif);letter-spacing:-.032em;margin:.55rem 0}
+.language-card h3 a{color:var(--ink);text-decoration:none}
+.language-card h3 a:hover{text-decoration:underline}
+.language-card p{font-size:1rem;line-height:1.55;color:var(--muted);margin:.1rem 0 1.1rem}
+.math-label{font-size:.82rem}
+.card-actions{margin-top:auto;display:flex;gap:.4rem 1rem;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.75rem}
+.card-actions a,.reading-links a,.editor-links a,.reference-actions a,.carry{font-size:.91rem;font-weight:580}
+.translation-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5rem}
+.translation-item{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem .6rem;padding:.75rem .1rem;border-top:1px solid var(--line);text-decoration:none}
+.translation-item:hover strong{text-decoration:underline}
+.translation-item strong{font-weight:630;color:var(--ink)}
+.translation-item>span{color:var(--muted);font-size:.88rem}
+.reading-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.3rem}
+.editor-intro{max-width:73ch;font-size:1.035rem;margin:0 0 .4rem}
+.editor-links,.reference-actions{margin:0 0 1.25rem;color:var(--muted)}
+.help{font-size:.875rem;margin-top:.65rem}
+.toolbar{padding:.85rem 0 .15rem}
+.field,.probe label,.live,#status,.panelbar h2,.help a{font-size:.875rem}
+.field select{min-height:40px;padding-right:1.9rem}
+.run{min-height:40px}
+section.orientation{max-width:76ch;padding-top:.3rem}
+.orientation h2{font-size:1.55rem}
+.orientation p{line-height:1.6;margin:.65rem 0}
+.orientation pre{width:max-content;max-width:100%;padding:.72rem .85rem;background:#eff2ed;border:1px solid var(--line);border-left:3px solid #9b744d;border-radius:.16rem}
+.orientation .reading-links{margin-top:.8rem}
+article>p:first-of-type{font-size:1.12rem}
+summary{cursor:pointer}
+@media(max-width:1080px){
+  .shell{gap:1.4rem;grid-template-columns:163px minmax(0,1fr)}
+  .language-grid{gap:.5rem}
+  .translation-item{display:grid;justify-content:start}
+}
+@media(max-width:775px){
+  .shell{display:block}
+  .language-card{padding:.8rem}
+  .nav-mobile{padding-bottom:.18rem}
+}
+@media(max-width:650px){
+  .language-grid{grid-template-columns:1fr}
+  .language-card{padding:1rem}
+  .language-card h3{margin:.4rem 0}
+  .language-card p{margin:.1rem 0 .65rem}
+  .translation-list{grid-template-columns:1fr}
+  .translation-item{display:flex;justify-content:space-between}
+  .author{font-size:.8rem}
+  .landing-intro{margin-bottom:1rem}
+}
+@media(max-width:415px){
+  .author{max-width:9rem;text-align:right;font-size:.78rem}
+  .field{width:100%}.field select{width:100%}
+}
+
+.source-link{color:#f3f5ef;font-size:.92rem;text-underline-offset:.25em}.opening-links{display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;margin:1.15rem 0 1.9rem}.opening-links a{font-weight:600}.paper-note{max-width:71ch;margin:1.25rem 0;line-height:1.6}.paper-note a{white-space:nowrap}
+.project-links{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;margin-top:1.75rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
+
+.syntax-shortcuts{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;align-items:baseline;padding:.65rem 0;border-block:1px solid var(--line);margin:-.45rem 0 .45rem}
+.syntax-shortcuts a{font:500 .9rem/1.5 var(--mono,monospace);text-decoration-thickness:1px;text-underline-offset:.2em;color:var(--blue)}
+.syntax-shortcuts a:hover,.syntax-shortcuts a:focus-visible{color:var(--copper)}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="head"><a class="brand" href="../index.html"><span class="mark" aria-hidden="true">p</span> P-KLEI studio</a><a class="source-link" href="../point/">P-KLEI playground</a></div></header>
+<div class="shell"><nav class="rail" aria-label="Studio navigation"><h2>Playgrounds</h2><a href="../point/index.html">P-KLEI</a><a href="../base/index.html">PBase</a><a href="../fam/index.html" aria-current="page">PFam</a><h2>Transformations</h2><a href="../fam/from-point/index.html">Split an idempotent</a><a href="../point/from-fam/index.html">Realise a family</a><a href="../base/projection/index.html">Project to the base</a><a href="../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../reference/point/index.html">P-KLEI</a><a href="../reference/base/index.html">PBase</a><a href="../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../guide/background/index.html">Mathematical background</a><a href="../guide/implementation/index.html">Haskell implementation</a><a href="../guide/maps/index.html">Translations</a></nav><main id="main"><details class="nav-mobile"><summary>Studio pages</summary><nav aria-label="Browse studio"><h2>Playgrounds</h2><a href="../point/index.html">P-KLEI</a><a href="../base/index.html">PBase</a><a href="../fam/index.html" aria-current="page">PFam</a><h2>Transformations</h2><a href="../fam/from-point/index.html">Split an idempotent</a><a href="../point/from-fam/index.html">Realise a family</a><a href="../base/projection/index.html">Project to the base</a><a href="../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../reference/point/index.html">P-KLEI</a><a href="../reference/base/index.html">PBase</a><a href="../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../guide/background/index.html">Mathematical background</a><a href="../guide/implementation/index.html">Haskell implementation</a><a href="../guide/maps/index.html">Translations</a></nav></details><p class="category">Fam(Set<sub>∗</sub><sup>op</sup>)</p><h1>PFam</h1><p class="intro editor-intro">Give each position its own pointed direction set. A map sends positions forwards and reads directions backwards between the corresponding fibres.</p><p class="editor-links"><a href="../reference/fam/index.html">Syntax and semantics</a> · <a href="../guide/fam/index.html">Worked examples</a></p><div class="toolbar">
+<label class="field">Example<select id="examples"><option value="0">Two positions of a function type</option><option value="1">Currying and evaluation</option><option value="" hidden>Transferred program</option></select></label>
+<label class="field" hidden>Operation<select id="operation"><option value="pfam">Interpret PFam</option></select></label>
+<button type="button" class="run" id="run" disabled>Run</button>
+<label class="live"><input type="checkbox" id="live" checked>Run as I type</label></div>
+<div class="panels">
+<section class="panel"><div class="panelbar"><h2><label for="source">PFam program</label></h2></div>
+<textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="probe"><label for="query">Additional observation</label><input id="query" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="show TypeName;"></div></section>
+<section class="panel"><div class="panelbar"><h2>Result</h2><button id="copy" disabled>Copy</button></div><pre id="result" aria-label="Interpreter output" tabindex="0"></pre></section></div>
+<div class="response"><p id="status" role="status" aria-live="polite">Loading interpreter…</p><a id="carry" class="carry" hidden></a></div>
+<p class="help">Ctrl + Enter or ⌘ + Enter to run. &nbsp; <a href="../guide/fam/index.html">Language reference</a></p><section class="orientation" id="syntax-and-semantics"><h2>Reading a declaration</h2><pre><code>type Door = { shut : []; open : [turn,push]; };</code></pre>
+<p>The fibre at shut contains only the basepoint. The fibre at open has two other directions as well. An arrow gives one backward pointed map between the appropriate fibres for each position.</p><p>In run f(x; d), x selects a source position. The program returns f’s target position and the image of the supplied target direction d in the source fibre.</p><div class="reading-links"><a href="../reference/fam/index.html">Syntax and semantics</a><a href="../guide/fam/index.html">Language notes</a></div></section>
+<footer class="project-links"><a href="../../../klei-ad/studio/">KarCHAD</a><a href="../runtime/NOTICE.txt">Runtime licences and relinking</a></footer></main></div>
+<script type="application/json" id="config">{"route": "fam", "name": "PFam", "source": "PFam", "sourceRoute": "fam", "description": "Give each position its own pointed direction set. A map sends positions forwards and reads directions backwards between the corresponding fibres.", "operations": [{"id": "pfam", "label": "Interpret PFam", "target": null, "targetName": null}], "examples": [{"title": "Two positions of a function type", "program": "type L = {x : [a];};\ntype H = exp(L,L);\ntype P = product(H,L);\narrow apply : P -> L = eval(L,L);\nshow H;\nshow apply;\nrun apply(m0@x; a);\nrun apply(m1@x; a);\n"}, {"title": "Currying and evaluation", "program": "type X = {quiet : []; open : [move];};\ntype L = {x : [a];};\ntype P = product(X,L);\ntype H = exp(L,L);\narrow second : P -> L = snd(X,L);\narrow constantId : X -> H = curry(X,L,L,second);\narrow again : P -> L = uncurry(X,L,L,constantId);\nshow constantId;\nequal again, second;\n"}], "guide": "guide/fam", "isLanguage": true, "prefix": "../"}</script>
+<script type="text/plain" id="worker-code">// A WASI Preview 1 process with arguments and three byte streams. Every run
+// receives a new process, a new WebAssembly store and its own Haskell session.
+(function (root) {
+  'use strict';
+
+  const encoder = new TextEncoder();
+  const BADF = 8, INVAL = 28, SPIPE = 70;
+  const MAX_OUTPUT_BYTES = 512 * 1024;
+
+  class Exit {
+    constructor(code) { this.code = code; }
+  }
+
+  function runStudio(module, program, args) {
+    const argv = ['studio', ...args]
+      .map(arg => encoder.encode(arg + '\0'));
+    const input = encoder.encode(program);
+    const streams = [null, [], []];
+    let readOffset = 0, outputBytes = 0, instance;
+    const memory = () => new Uint8Array(instance.exports.memory.buffer);
+    const words = () => new DataView(instance.exports.memory.buffer);
+    const u32 = (ptr, n) => words().setUint32(ptr, n, true);
+    const u64 = (ptr, n) => words().setBigUint64(ptr, n, true);
+    const standard = fd => fd === 0 || fd === 1 || fd === 2;
+    const clear = (ptr, n) => memory().fill(0, ptr, ptr + n);
+
+    function nanoseconds(clock) {
+      if (clock === 0) return BigInt(Date.now()) * 1000000n;
+      return BigInt(Math.floor(performance.now() * 1000000));
+    }
+
+    const wasi = {
+      args_sizes_get(count, size) {
+        u32(count, argv.length);
+        u32(size, argv.reduce((sum, arg) => sum + arg.length, 0));
+        return 0;
+      },
+      args_get(addresses, data) {
+        for (const arg of argv) {
+          u32(addresses, data);
+          memory().set(arg, data);
+          addresses += 4;
+          data += arg.length;
+        }
+        return 0;
+      },
+      environ_sizes_get(count, size) { u32(count, 0); u32(size, 0); return 0; },
+      environ_get() { return 0; },
+      clock_time_get(clock, precision, result) {
+        if (clock < 0 || clock > 3) return INVAL;
+        u64(result, nanoseconds(clock));
+        return 0;
+      },
+      fd_fdstat_get(fd, stat) {
+        if (!standard(fd)) return BADF;
+        clear(stat, 24);
+        memory()[stat] = 2; // __WASI_FILETYPE_CHARACTER_DEVICE
+        // FD_READ or FD_WRITE, POLL_FD_READWRITE and FD_FILESTAT_GET.
+        u64(stat + 8, (fd === 0 ? 2n : 64n) | (1n << 27n) | (1n << 21n));
+        return 0;
+      },
+      fd_filestat_get(fd, stat) {
+        if (!standard(fd)) return BADF;
+        clear(stat, 64);
+        memory()[stat + 16] = 2;
+        u64(stat + 24, 1n);
+        return 0;
+      },
+      fd_read(fd, iov, count, result) {
+        if (fd !== 0) return BADF;
+        const start = readOffset;
+        for (let i = 0; i < count; ++i) {
+          const ptr = words().getUint32(iov + 8 * i, true);
+          const size = words().getUint32(iov + 8 * i + 4, true);
+          const len = Math.min(size, input.length - readOffset);
+          memory().set(input.subarray(readOffset, readOffset + len), ptr);
+          readOffset += len;
+          if (len < size) break;
+        }
+        u32(result, readOffset - start);
+        return 0;
+      },
+      fd_write(fd, iov, count, result) {
+        if (fd !== 1 && fd !== 2) return BADF;
+        const start = outputBytes;
+        for (let i = 0; i < count; ++i) {
+          const ptr = words().getUint32(iov + 8 * i, true);
+          const size = words().getUint32(iov + 8 * i + 4, true);
+          if (size > MAX_OUTPUT_BYTES - outputBytes) {
+            throw new Error('Output exceeds 512 KiB. Run fewer observations at a time.');
+          }
+          if (size) streams[fd].push(memory().slice(ptr, ptr + size));
+          outputBytes += size;
+        }
+        u32(result, outputBytes - start);
+        return 0;
+      },
+      fd_close(fd) { return standard(fd) ? 0 : BADF; },
+      fd_fdstat_set_flags(fd, flags) { return standard(fd) && !flags ? 0 : BADF; },
+      fd_filestat_set_size(fd) { return standard(fd) ? INVAL : BADF; },
+      fd_seek(fd) { return standard(fd) ? SPIPE : BADF; },
+      // There is no preopened filesystem. The editor is the only input.
+      fd_prestat_get() { return BADF; },
+      fd_prestat_dir_name() { return BADF; },
+      path_create_directory() { return BADF; },
+      path_open() { return BADF; },
+      path_filestat_get() { return BADF; },
+      poll_oneoff(subscriptions, events, count, result) {
+        // Standard input, output and their end-of-file conditions are immediate.
+        // The pure target evaluator never requests a sleep timer.
+        let ready = 0;
+        for (let i = 0; i < count; ++i) {
+          const sub = subscriptions + 48 * i;
+          const tag = memory()[sub + 8];
+          const evt = events + 32 * ready;
+          const fd = words().getUint32(sub + 16, true);
+          clear(evt, 32);
+          u64(evt, words().getBigUint64(sub, true));
+          memory()[evt + 10] = tag;
+          if (tag === 1 && fd === 0) u64(evt + 16, BigInt(input.length - readOffset));
+          else if (tag === 2 && (fd === 1 || fd === 2)) u64(evt + 16, 65536n);
+          else words().setUint16(evt + 8, tag === 1 || tag === 2 ? BADF : INVAL, true);
+          ready++;
+        }
+        u32(result, ready);
+        return ready ? 0 : INVAL;
+      },
+      proc_exit(code) { throw new Exit(code); }
+    };
+
+    function output(fd) {
+      const decoder = new TextDecoder();
+      return streams[fd].map(bytes => decoder.decode(bytes, {stream: true})).join('') + decoder.decode();
+    }
+
+    let code = 0, failure = '';
+    try {
+      instance = new WebAssembly.Instance(module, {wasi_snapshot_preview1: wasi});
+      instance.exports._start();
+    } catch (error) {
+      if (error instanceof Exit) code = error.code;
+      else {
+        code = 1;
+        failure = error.message || String(error);
+      }
+    }
+    const stderr = output(2);
+    return {ok: code === 0, stdout: output(1), stderr: stderr + (failure ? (stderr && !stderr.endsWith('\n') ? '\n' : '') + failure : '')};
+  }
+
+  root.runStudio = runStudio;
+})(globalThis);
+
+'use strict';
+let interpreter;
+self.onmessage = async ({data}) => {
+  try {
+    if (data.type === 'init') {
+      interpreter = await WebAssembly.compile(data.bytes);
+      self.postMessage({type: 'ready'});
+    } else if (data.type === 'run' && interpreter) {
+      self.postMessage({type: 'result', id: data.id,
+        ...self.runStudio(interpreter, data.source, data.args)});
+    }
+  } catch (error) {
+    self.postMessage({type: 'failure', message: error.message || String(error)});
+  }
+};
+</script>
+
+<script>'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const config = JSON.parse($('config').textContent);
+  const source = $('source'), query = $('query'), operation = $('operation');
+  const samples = $('examples'), run = $('run'), live = $('live');
+  const result = $('result'), status = $('status'), carry = $('carry');
+  const operations = new Map(config.operations.map(op => [op.id, op]));
+  let worker, workerURL, ready = false, busy = false, pending = false;
+  let revision = 0, scheduled, timeout, exported = '';
+
+  function feedback(message, state = '') {
+    status.dataset.state = state;
+    status.textContent = message;
+  }
+  function clearResult() {
+    revision += 1;
+    pending = false;
+    clearTimeout(scheduled);
+    result.textContent = '';
+    exported = '';
+    carry.hidden = true;
+    carry.removeAttribute('href');
+    $('copy').disabled = true;
+  }
+  function changed() {
+    clearResult();
+    feedback(ready ? 'Edited.' : 'Loading interpreter…');
+    if (live.checked) scheduled = setTimeout(evaluate, 370);
+  }
+  function load({program, observation = '', op}) {
+    source.value = program;
+    query.value = observation;
+    if (operations.has(op)) operation.value = op;
+    changed();
+    if (live.checked) evaluate();
+  }
+  function terminate() {
+    clearTimeout(timeout);
+    if (worker) worker.terminate();
+    if (workerURL) URL.revokeObjectURL(workerURL);
+    workerURL = null;
+    worker = null;
+    ready = busy = false;
+    run.textContent = 'Run';
+  }
+  function start() {
+    try {
+      workerURL = URL.createObjectURL(new Blob([$('worker-code').textContent],
+        {type: 'text/javascript'}));
+      const instance = new Worker(workerURL);
+      worker = instance;
+      instance.onerror = event => { if (worker === instance) fail(event.message); };
+      instance.onmessage = ({data}) => {
+        if (worker !== instance) return;
+        if (data.type === 'ready') {
+          ready = true;
+          URL.revokeObjectURL(workerURL);
+          workerURL = null;
+          run.disabled = false;
+          if (pending) evaluate();
+        } else if (data.type === 'failure') {
+          fail(data.message);
+        } else if (data.type === 'result') {
+          clearTimeout(timeout);
+          busy = false;
+          run.textContent = 'Run';
+          if (revision === data.id) {
+            exported = [data.stdout, data.stderr].filter(Boolean).join('\n').trimEnd();
+            result.textContent = exported || (data.ok ? 'Definitions checked.' : 'Interpreter error.');
+            $('copy').disabled = !exported;
+            feedback(data.ok ? 'Finished.' : 'Check the diagnostic.', data.ok ? 'ok' : 'error');
+            const op = operations.get(operation.value);
+            if (data.ok && op.target && exported) {
+              const args = new URLSearchParams({program: exported + '\n'});
+              const chosen = config.examples[Number(samples.value)];
+              if (samples.value !== '' && chosen?.program === source.value && chosen.queryByOp?.[op.id]) {
+                args.set('observe', chosen.queryByOp[op.id]);
+              }
+              carry.textContent = 'Open in ' + op.targetName;
+              carry.href = config.prefix + op.target + '/index.html#' + args;
+              carry.hidden = false;
+            }
+          }
+          if (pending) evaluate();
+        }
+      };
+      fetch('../runtime/interpreter-cb3ba4406a1d.wasm').then(response => {
+        if (!response.ok) throw new Error('Cannot load the interpreter (HTTP ' + response.status + ').');
+        return response.arrayBuffer();
+      }).then(bytes => {
+        if (worker !== instance) return;
+        instance.postMessage({type:'init', bytes}, [bytes]);
+      }).catch(error => {
+        if (worker !== instance) return;
+        fail(error.message);
+      });
+    } catch (error) { fail(error.message); }
+  }
+  function fail(reason) {
+    terminate();
+    run.disabled = true;
+    feedback('Interpreter unavailable. ' + reason, 'error');
+  }
+  function stop(message) {
+    terminate();
+    clearResult();
+    run.disabled = true;
+    feedback(message);
+    start();
+  }
+  function evaluate() {
+    clearTimeout(scheduled);
+    if (!ready || busy) {pending = true; return;}
+    busy = true;
+    pending = false;
+    const input = config.isLanguage && query.value.trim()
+      ? source.value.trimEnd() + '\n' + query.value.trim() + '\n' : source.value;
+    run.textContent = 'Stop';
+    feedback('Running…');
+    worker.postMessage({type:'run', id:revision, source:input, args:[operation.value]});
+    timeout = setTimeout(() => stop('Evaluation stopped after 15 seconds.'), 15000);
+  }
+  samples.addEventListener('change', () => {
+    if (samples.value !== '') load(config.examples[Number(samples.value)]);
+  });
+  for (const field of [source,query]) {
+    field.addEventListener('input',changed);
+    field.addEventListener('keydown',e => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); evaluate(); }
+    });
+  }
+  operation.addEventListener('change',changed);
+  live.addEventListener('change',() => {if(live.checked) evaluate(); else {clearTimeout(scheduled);pending=false;}});
+  run.addEventListener('click',() => busy ? stop('Stopped.') : evaluate());
+  $('copy').addEventListener('click',async () => {
+    try { await navigator.clipboard.writeText(exported); feedback('Result copied.'); }
+    catch (_) { const r=document.createRange(); r.selectNodeContents(result);
+      const selection=window.getSelection(); selection.removeAllRanges(); selection.addRange(r); feedback('Result selected for copying.'); }
+  });
+  function receiveProgram() {
+    const transfer = new URLSearchParams(location.hash.slice(1));
+    if (!transfer.has('program')) return false;
+    samples.value = '';
+    load({program:transfer.get('program'), observation:transfer.get('observe') || ''});
+    try {history.replaceState(null, '', location.href.split('#')[0]);} catch (_) {}
+    return true;
+  }
+  window.addEventListener('hashchange', receiveProgram);
+  if (!receiveProgram()) load(config.examples[0]);
+  start();
+})();
+</script></body></html>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Implementing VFam · V-KLEI studio</title><style>:root { color-scheme: light; --paper:#f8f8f4; --panel:#fff; --ink:#202c28; --green:#165d4b; --muted:#52625a; --border:#ced7ce; --tint:#e3eee7; --serif:Georgia,Cambria,serif; --sans:system-ui,-apple-system,"Segoe UI",sans-serif; --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.5 var(--sans); }
+a { color:var(--green); text-underline-offset:3px }
+button,select,input,textarea { font:inherit; color:inherit }
+button,a,select,input { touch-action:manipulation }
+:focus-visible { outline:3px solid #3c8f75; outline-offset:3px }
+.skip { position:absolute; top:-100px; left:15px; padding:10px; background:white; z-index:10 }
+.skip:focus { top:10px }
+header { background:#163e33; color:white; border-bottom:4px solid #739f84 }
+.headerwrap { max-width:1600px; margin:auto; height:66px; padding:0 clamp(16px,3.5vw,55px); display:flex; align-items:center; justify-content:space-between }
+header a { color:inherit; text-decoration:none }
+.brand { display:inline-flex; align-items:center; gap:12px; font-weight:650; font-size:17px; letter-spacing:-.02em }
+.mark { border:1px solid #b5cfbc; height:31px; width:31px; display:grid; place-items:center; font:italic 23px/1 var(--serif) }
+.author { color:#dcE9DF; font-size:13px; letter-spacing:.015em }
+.shell { display:grid; grid-template-columns:190px minmax(0,1fr); gap:clamp(22px,3vw,52px); max-width:1600px; margin:auto; padding:32px clamp(16px,3.5vw,55px) 48px }
+.studio-menu nav { padding:8px 16px 0 0; border-right:1px solid var(--border) }
+.studio-menu nav h2 { margin:0 0 7px 9px; font:600 11px/1.5 var(--sans); letter-spacing:.09em; text-transform:uppercase; color:var(--muted) }
+.studio-menu nav h2:not(:first-child) { margin-top:30px }
+.studio-menu nav a { display:block; text-decoration:none; padding:7px 10px; margin:2px 0; border-radius:4px; font-size:14px; color:var(--ink) }
+.studio-menu nav a[aria-current=page] { background:var(--tint); font-weight:650; color:var(--green) }
+.studio-menu nav a:hover, .studio-menu nav a:focus-visible { background:var(--tint) }
+main { min-width:0 }
+h1 { margin:0; font:normal clamp(36px,4vw,59px)/1.06 var(--serif); letter-spacing:-.045em }
+.intro { max-width:76ch; margin:11px 0 23px; color:var(--muted); font-size:15px }
+.toolbar { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:flex-end; margin:0 0 15px }
+.field { display:flex; flex-direction:column; gap:4px; font-weight:550; font-size:12px; color:var(--muted); min-width:0 }
+.field select { max-width:100% }
+select,.field input { min-height:37px; padding:5px 8px; border-radius:4px; border:1px solid var(--border); background:var(--panel); color:var(--ink); font-size:14px; font-weight:400 }
+.action { border:1px solid var(--green); background:var(--green); padding:8px 18px; border-radius:4px; color:white; font-weight:620; cursor:pointer; min-height:38px }
+.action:hover { background:#104737 }
+.action:disabled { opacity:.65; cursor:wait }
+.live { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:13px; min-height:38px }
+input[type=checkbox] { accent-color:var(--green); width:16px; height:16px }
+.panels { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.88fr); min-height:370px; border:1px solid var(--border); background:var(--panel); border-radius:7px; overflow:hidden }
+.panel { display:flex; flex-direction:column; min-width:0 }
+.panel + .panel { border-left:1px solid var(--border); background:#f1f5ef }
+.panelbar { display:flex; justify-content:space-between; align-items:center; padding:9px 15px; border-bottom:1px solid var(--border); min-height:43px; gap:10px }
+.panelbar h2 { margin:0; font:600 13px var(--sans) }
+.panelbar button,.text-action { border:0; background:none; color:var(--green); font-size:12px; font-weight:600; padding:2px; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+.panelbar button:disabled { color:var(--muted); cursor:default; text-decoration:none }
+textarea { display:block; width:100%; flex:1; min-height:345px; padding:15px; font:14px/1.65 var(--mono); border:0; background:transparent; resize:vertical; tab-size:2; border-radius:0; color:var(--ink) }
+textarea:focus-visible { outline-offset:-3px }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:15px; font:14px/1.65 var(--mono); max-height:62vh; overflow:auto }
+.controls { display:flex; align-items:flex-end; flex-wrap:wrap; gap:9px; margin-bottom:14px }
+.controls .field input { width:155px; font-family:var(--mono); font-size:13px }
+.controls [hidden], [hidden] { display:none !important }
+.statusline { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; margin-top:8px }
+.status { color:var(--muted); font-size:13px; margin:0 }
+.status[data-state=error] { color:#8c3428 }
+.footer { margin-top:23px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted) }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:13px 0 28px }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:18px; display:block; color:var(--ink); text-decoration:none }
+.card:hover { border-color:var(--green) }
+.card strong { display:block; font:normal 24px var(--serif); color:var(--green); margin-bottom:6px }
+.card span { font-size:14px; color:var(--muted) }
+.section-title { font:normal 23px var(--serif); margin:25px 0 0 }
+@media(max-width:1000px) { .shell { grid-template-columns:150px minmax(0,1fr); gap:16px } .panels { grid-template-columns:1.1fr 1fr } .panelbar {padding:9px 10px} }
+@media(max-width:760px) { .shell {display:block; padding-top:12px} .studio-menu nav {display:flex; gap:4px; flex-wrap:wrap; margin:0 0 18px; padding:0 0 8px; border-right:0; border-bottom:1px solid var(--border)} .studio-menu nav h2 {display:none} .studio-menu nav a {padding:5px 7px; font-size:12px} .panels{grid-template-columns:1fr; min-height:0} .panel + .panel{border-left:0;border-top:1px solid var(--border)} textarea{min-height:260px} pre{min-height:95px} .intro{margin-bottom:15px} .author{font-size:11px} .headerwrap {height:54px} }
+@media(max-width:400px){.author{display:none}.field select{max-width:calc(100vw - 40px)}.toolbar{gap:8px}.controls .field input{width:110px}}
+article { max-width:78ch; font:17px/1.65 var(--serif); }
+article h2 {font:normal 28px/1.2 var(--serif); margin:1.2em 0 .4em}
+article math {font-size:.98em}
+article math[display=block] {overflow:auto; max-width:100%; padding:12px 0}
+details {margin-top:12px; color:var(--muted);max-width:80ch;font-size:13px}
+details summary {cursor:pointer; color:var(--green);font-weight:550}
+.doc-link { color:var(--green); font:600 13px var(--sans); white-space:nowrap; }
+article {margin:1.2rem 0 2rem;overflow-wrap:anywhere}
+article p,article ul,article ol {margin:.65rem 0 1rem}
+article h3,article h4 {line-height:1.25;margin:1.4rem 0 .45rem}
+article pre {background:var(--panel);border:1px solid var(--border);border-radius:5px;white-space:pre-wrap;max-height:none;margin:1rem 0;line-height:1.55}
+article code {font: .84em var(--mono);background:var(--tint);border-radius:2px;padding:.09em .14em}
+article pre code {background:transparent;padding:0;font:inherit}
+article table {border-collapse:collapse;max-width:100%;font: .9em var(--sans);margin:1rem 0;display:block;overflow:auto}
+article td,article th {border-bottom:1px solid var(--border);text-align:left;padding:.6em .7em;vertical-align:top}
+.chapter {padding:.3rem 0 1rem}
+.chapter + .chapter {border-top:1px solid var(--border)}
+.contents {padding:.9rem 2rem;background:var(--tint);border-radius:5px;font:1rem/1.8 var(--sans)}
+.doc-actions {font:600 .9rem var(--sans)}
+body {font-size:16px}
+.outbound {display:flex;gap:7px 18px;flex-wrap:wrap;margin-top:14px}
+.outbound a {font-weight:550;font-size:.85rem}
+
+/* Studio frame */
+:root {--paper:#fafbf9;--border:#ccd8d0;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--green:#195943}
+.shell {max-width:1536px;grid-template-columns:clamp(164px,14.2vw,216px) minmax(0,1fr);padding-top:clamp(26px,3vw,48px)}
+.shell main {max-width:1280px}
+main > h1 {font-size:clamp(2.4rem,4.3vw,4.3rem);text-wrap:balance}
+.studio-menu {margin:0;max-width:none;font-size:1rem}
+.studio-menu > summary {display:none}
+.studio-menu nav {border:0;padding:0 10px 0 0}
+.sidebar {border-right:1px solid var(--border)}
+.studio-menu nav h2 {margin-top:1.6rem;color:#53665b;font-size:.75rem}
+.studio-menu nav a,.live,.doc-link,.panelbar h2 {font-size:.875rem}
+.studio-menu nav a {line-height:1.4}
+.studio-menu nav a[aria-current=page] {box-shadow:inset 3px 0 var(--green)}
+.category {display:block;color:var(--green);font:normal 1.32rem/1.35 var(--serif);margin:.6rem 0 .2rem;letter-spacing:.005em}
+.category sub,.category sup {font-size:.67em;line-height:0}
+main > .direction {margin-top:.6rem}
+.intro {font-size:1rem;line-height:1.6;margin-bottom:1rem}
+.lead {max-width:61ch;margin:1.1rem 0 1.7rem;font-size:clamp(1.08rem,1.4vw,1.24rem)}
+.page-actions {display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin: .6rem 0 1.3rem}
+.field {font-size:.875rem}
+.field select {min-height:40px; padding-right:2.25rem;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23385449' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .7rem center}
+.action {min-height:40px}
+.status,.footer {font-size:.84rem}
+.orientation {padding:1rem 0 1.25rem;border-bottom:1px solid var(--border);margin-bottom:1rem}
+.orientation h2,.project-section h2,.background h2 {font:normal clamp(1.55rem,2.2vw,2rem)/1.2 var(--serif);margin:0 0 .65rem;letter-spacing:-.025em}
+.example-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 1.5rem;align-items:start}
+.example-layout pre {background:#edf3ee;color:#153f32;border-left:3px solid #74a28a;max-height:none;min-height:0}
+.example-layout p {margin:0 0 .65rem}
+.example-layout p code {font-size:.89em}
+.example-layout pre code {font:inherit}
+
+/* Each card identifies a language by its category before giving the links. */
+.language-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-top:3px solid var(--green);border-radius:4px;background:white}
+.language-card {display:flex;flex-direction:column;min-width:0;padding:clamp(16px,2vw,28px)}
+.language-card + .language-card {border-left:1px solid var(--border)}
+.language-card h3 {font:normal clamp(1.66rem,2.5vw,2.45rem)/1.1 var(--serif);margin:0 0 .3rem;letter-spacing:-.035em}
+.language-card .category {font-size:1.075rem;margin:.3rem 0 .32rem}
+.language-card p {color:var(--muted);font-size:1rem;line-height:1.55;margin:.5rem 0 1.3rem}
+.card-links {display:flex;gap:.45rem 1rem;flex-wrap:wrap;margin-top:auto}
+.card-links a {font-size:.88rem;font-weight:600}
+.card-links a:first-child,.doc-link {text-decoration-thickness:1.5px}
+.project-section,.background {margin:clamp(1.9rem,4vw,3.2rem) 0}
+.project-section > p,.background p {color:var(--muted);max-width:74ch}
+.transform-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.8vw,3rem)}
+.transform-groups h3 {font-size:1rem;margin:.55rem 0;color:var(--green)}
+.transform-list {list-style:none;padding:0;margin:0}
+.transform-list li {border-top:1px solid var(--border)}
+.transform-list a {padding:.8rem 0 1rem;display:grid;gap:.2rem;text-decoration:none}
+.transform-list a:hover strong,.transform-list a:focus-visible strong {text-decoration:underline}
+.direction {display:block;color:var(--green);font:550 .875rem/1.4 var(--sans)}
+.transform-list strong {font:normal 1.38rem/1.35 var(--serif);color:var(--ink)}
+.explain {color:var(--muted);font-size:.95rem}
+.background {border-top:1px solid var(--border);padding-top:1.4rem}
+@media(min-width:761px) {.studio-menu:not([open]) > nav {display:block}}
+@media(max-width:1060px) {
+ .language-card {padding:16px}
+ .example-layout {grid-template-columns:1fr}
+}
+@media(max-width:760px) {
+ .shell {display:block;padding-top:0}
+ .sidebar {border-right:0;border-bottom:1px solid var(--border);margin-bottom:1.25rem}
+ .studio-menu > summary {display:list-item;padding:.75rem .2rem;font-size:.9rem}
+ .studio-menu nav {display:block;padding:0 0 12px;margin:0;border-bottom:0}
+ .studio-menu nav h2 {display:block;margin:1rem 0 .3rem .6rem}
+ .studio-menu nav a {display:inline-block;margin:2px;padding:7px 8px}
+ .studio-menu nav a[aria-current=page] {box-shadow:none}
+ .language-grid {grid-template-columns:1fr}
+ .language-card + .language-card {border-left:0;border-top:1px solid var(--border)}
+ .language-card p {margin:.45rem 0 .7rem}
+ .transform-groups {grid-template-columns:1fr}
+ .field, .live, .doc-link,.card-links a,.panelbar button {font-size:.9rem}
+}
+@media print {
+ header,.sidebar,.skip,.page-actions,.doc-actions {display:none}
+ body,.shell {background:white}
+ .shell {display:block;padding:0} main > h1{font-size:34pt}
+ article {max-width:none;font-size:11pt} article pre {break-inside:avoid}
+}
+
+
+.project-lead{max-width:70ch;font-size:1.04rem;line-height:1.62;margin:.7rem 0 1.1rem}.repo{color:#e2eee8;font-size:.92rem;text-underline-offset:.2em}.project-links{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;border-top:1px solid var(--border);padding:1.1rem 0;margin-top:1.6rem;font-size:.95rem}.project-links a{color:var(--green)}
+.ref-article { --ref-ink: var(--ink, #20352c); --ref-rule: var(--border, #cdd8cf); --ref-wash: var(--tint, #e8f1ea); max-width: 53rem; color: var(--ref-ink) }
+.ref-article .ref-contents { display:flex; flex-wrap:wrap; gap:.4rem 1.15rem; margin:.8rem 0 2rem; padding:.7rem 0; border:0; border-block:1px solid var(--ref-rule); font-size:.94rem }
+.ref-contents a { padding: .15rem 0; margin: 0; color: var(--green, #165d4b); text-decoration: underline; text-underline-offset:.2em }
+.ref-article section { margin: 0 0 2.2rem; scroll-margin-top:1rem }
+.ref-article section h2 { font:500 clamp(1.55rem,2.5vw,2rem)/1.22 Georgia,Cambria,serif; letter-spacing:-.022em; margin:0 0 .7rem }
+.ref-article section p { font-size:1rem; line-height:1.63; max-width:76ch; margin:.45rem 0 1rem }
+.ref-formula { border-left:3px solid var(--green,#24654c); background:var(--ref-wash); padding:.7rem 1rem; margin:.7rem 0 1rem; font:1.16rem/1.55 Georgia,Cambria,serif; overflow-wrap:anywhere }
+.ref-sample { background:#fff; border:1px solid var(--ref-rule); border-radius:.32rem; margin:.8rem 0 }
+.ref-sample figcaption { border-radius:.32rem .32rem 0 0; padding:.45rem .9rem; color:var(--ref-ink); background:var(--ref-wash); font:600 .875rem/1.4 system-ui,sans-serif }
+.ref-article .ref-sample pre { padding:.8rem .9rem; max-height:none; margin:0; border:0; background:transparent; color:var(--ref-ink); overflow:auto; font: .91rem/1.58 var(--mono,ui-monospace,monospace); white-space:pre }
+.ref-sample pre code { background:transparent; padding:0; font:inherit; white-space:inherit; color:inherit }
+.ref-table { margin: .65rem 0 1rem; overflow-x:auto }
+.ref-table table { width:100%; margin:0; border-collapse:collapse; text-align:left; font:.95rem/1.52 system-ui,sans-serif }
+.ref-table th, .ref-table td { padding:.58rem .7rem; border:0; border-bottom:1px solid var(--ref-rule); vertical-align:top }
+.ref-table th { background:var(--ref-wash); font-weight:630 }
+.ref-table td code { overflow-wrap:anywhere; white-space:normal }
+.ref-math { font: 1.08em Georgia,Cambria,serif }
+@media(max-width:36rem) {
+  .ref-table td,.ref-table th { padding:.53rem .4rem }
+  .ref-article .ref-contents { gap:.25rem .75rem }
+  .ref-article .ref-sample pre { white-space:pre-wrap; overflow-wrap:anywhere }
+}
+.ref-article .ref-action { margin: -.1rem 0 1rem; font-size:.94rem; font-weight:600 }
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="headerwrap"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">k</span>V-KLEI studio</a><a class="repo" href="../../klei/">V-KLEI playground</a></div></header>
+<div class="shell"><div class="sidebar"><details class="studio-menu" open><summary>Studio navigation</summary><nav aria-label="Studio pages"><a href="../../index.html">Studio overview</a><h2>Languages</h2><a href="../../klei/index.html">V-KLEI</a><a href="../../base/index.html">VBase</a><a href="../../fam/index.html">VFam</a><h2>Equivalence</h2><a href="../../fam/from-klei/index.html">V-KLEI → VFam</a><a href="../../klei/from-fam/index.html">VFam → V-KLEI</a><h2>Ambient maps</h2><a href="../../base/from-klei/index.html">V-KLEI → VBase</a><a href="../../fam/from-base/index.html">VBase → VFam</a><h2>Syntax and semantics</h2><a href="../../reference/klei/index.html">V-KLEI reference</a><a href="../../reference/base/index.html">VBase reference</a><a href="../../reference/fam/index.html">VFam reference</a><h2>Background</h2><a href="../../background/index.html">Idempotents as types</a><a href="../../klei/guide/index.html">Haskell implementation</a></nav></details></div>
+<main id="main"><h1>Implementing VFam</h1><span class="category">Fam(<i>Vect</i><sub>ℚ</sub><sup>op</sup>)</span><p class="intro">Declare an indexed family, interpret a fibrewise map, and follow its implementation in Haskell.</p><div class="page-actions"><a class="doc-link" href="../../fam/index.html">Open playground</a><a class="doc-link" href="../../reference/fam/index.html">Syntax and semantics</a></div><article><ol class="contents"><li><a href="#chapter-0">Finite families</a></li><li><a href="#chapter-1">Rational indices</a></li><li><a href="#chapter-2">Implementing the language</a></li></ol><section class="chapter" id="chapter-0" aria-label="Finite families"><h2 id="ch-0-vfam.-a-language-for-families-of-vector-spaces">VFam. A language for families of vector spaces</h2>
+<p>An object of <code>Fam(Vect_Q^op)</code> consists of a set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> and a vector space <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>i</mi></msub><annotation encoding="application/x-tex">V_i</annotation></semantics></math> for each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">i\in I</annotation></semantics></math>. For an arrow from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(I,V)</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(J,W)</annotation></semantics></math>, I give a function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>J</mi></mrow><annotation encoding="application/x-tex">u:I\to J</annotation></semantics></math> and a linear map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>i</mi></msub><mo>:</mo><msub><mi>W</mi><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>→</mo><msub><mi>V</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">L_i:W_{u(i)}\to V_i</annotation></semantics></math> at each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Notice that the type of a linear argument is only determined once we know the output point.</p>
+<h3 id="ch-0-a-first-program">A first program</h3>
+<pre class="text"><code>family Reading = { absent : Q[0], present : Q[2] };
+family Score = { result : Q[1] };
+
+arrow score : Reading -&gt; Score = {
+  absent  =&gt; result : [],
+  present =&gt; result : [[2], [-1/2]]
+};
+
+fibre Reading(absent);
+eval score(present);
+score(present; [4]);
+score(absent; [4]);</code></pre>
+<pre class="text"><code>Q[0]
+result
+value = result; linear = [8, -2]
+value = result; linear = []</code></pre>
+<p>The output point is the same on the two branches. At <code>present</code> the linear map sends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>w</mi><mo>,</mo><mi>−</mi><mi>w</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2w,-w/2)</annotation></semantics></math>. At <code>absent</code> it is the unique linear map into the zero space. The declaration contains the actual fibres. Their dimensions require no common choice.</p>
+<h3 id="ch-0-running-the-interpreter">Running the interpreter</h3>
+<p><code>cabal run exe:vfam -- examples/observation.fam</code> runs the finite table. For rational indices use <code>cabal run exe:vfam -- examples/rational.famq</code>; when reading a symbolic program from standard input use <code>vfam --rational</code>. The executable is also available as <code>fam</code> for finite tables and <code>famq</code> for rational indices.</p>
+<p>From this directory, with GHC and Cabal installed, run</p>
+<pre class="console"><code>cabal run exe:vfam -- examples/observation.fam
+cabal test family-laws</code></pre>
+<p>One can also run <code>runghc -isrc app/Main.hs examples/observation.fam</code> or pipe a program to <code>fam</code> on standard input. These programs use the GHC base library. The same Cabal commands work in PowerShell and in a Unix shell. The separate <code>famq</code> executable interprets rational-indexed symbolic presentations. Its arithmetic parser is shared with the rational copower notation. An independent source distribution of the whole family package needs the small <code>rational-expressions</code> package alongside it, in the location specified by <code>cabal.project</code>. The family library has no dependency on either V-KLEI or the copower interpreter. Its syntax and worked example appear in <a href="../../fam/guide/index.html#chapter-1">Rational indices</a>.</p>
+<h3 id="ch-0-finite-coordinate-syntax">Finite-coordinate syntax</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Form</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>family A = { a : Q[2], b : Q[0] };</code></td>
+<td>Declare two indexed fibres. The empty table <code>{}</code> declares the empty family.</td>
+</tr>
+<tr class="even">
+<td><code>arrow f : A -&gt; B = { a =&gt; u : M, b =&gt; v : N };</code></td>
+<td>Declare a point function by cases and its linear map on each case.</td>
+</tr>
+<tr class="odd">
+<td><code>arrow h = g . f;</code></td>
+<td>Name a composite. The program sends a point through <code>f</code> followed by <code>g</code>.</td>
+</tr>
+<tr class="even">
+<td><code>id[A]</code></td>
+<td>The identity of family <code>A</code>. At each point its linear component is the identity on that fibre.</td>
+</tr>
+<tr class="odd">
+<td><code>fibre A(a);</code></td>
+<td>Display the dimension of the fibre at <code>a</code>.</td>
+</tr>
+<tr class="even">
+<td><code>typeof h;</code></td>
+<td>Display the named source and target families.</td>
+</tr>
+<tr class="odd">
+<td><code>eval h(a);</code></td>
+<td>Compute the output point.</td>
+</tr>
+<tr class="even">
+<td><code>h(a; [1/3, 2]);</code></td>
+<td>Compute the output point and apply the linear map there to the supplied vector.</td>
+</tr>
+</tbody>
+</table>
+<p>Every statement ends with a semicolon. <code>--</code> begins a line comment. A name starts with a letter or underscore and may continue with letters, digits, underscores and apostrophes. Names are case-sensitive. Use parentheses for grouping map expressions, for instance <code>(g . f)(a; [2]);</code>. Matrix coefficients and vector coordinates are integers or fractions of integers with positive denominator. Write <code>-3/5</code> for a negative fraction. Dimensions are natural numbers. The executable represents them with its machine <code>Int</code>.</p>
+<p>In a branch <code>a =&gt; b : M</code>, let the dimensions of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>a</mi></msub><annotation encoding="application/x-tex">V_a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>b</mi></msub><annotation encoding="application/x-tex">W_b</annotation></semantics></math> be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. The matrix must have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> rows and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> columns. An input vector at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> has length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, and multiplying the matrix by its column of coordinates gives a vector of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m=0</annotation></semantics></math>, write <code>[]</code>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m=2,n=0</annotation></semantics></math>, write <code>[[],[]]</code>. The zero vector of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℚ</mi><mn>0</mn></msup><annotation encoding="application/x-tex">\mathbb Q^0</annotation></semantics></math> is written <code>[]</code> in a call.</p>
+<p>The checker requires exactly one branch per source point, a declared target point on every branch, and the correct matrix shape. A query must supply its seed in the fibre over its computed output. Composition checks the <strong>names</strong> of its middle objects, even if their tables have the same dimensions. A program can use only earlier declarations. A failed program returns a diagnostic with its statement line and emits no observations.</p>
+<h3 id="ch-0-what-is-represented">What is represented?</h3>
+<p>The finite text syntax presents every finite-indexed family of finite-dimensional rational vector spaces up to a choice of basis, and all morphisms between such presentations. The interpreter multiplies exact rational coordinates. It can compute with examples having different dimensions over different points; the empty family and zero-dimensional fibres are ordinary cases of the grammar.</p>
+<p>The indexed core includes products, a terminal family, an initial family, binary coproducts, and coproducts of tagged families of any representable size. Their term constructors are in <code>Fam.Constructions</code>.</p>
+<p>The full category includes infinite index sets and spaces without a finite coordinate presentation. The Haskell core <code>Fam.Indexed</code> allows a point to determine its own Haskell fibre type. A primitive can be defined over an infinite, effectively represented set of points. Function-valued primitives in this API require a mathematical justification of linearity. The finite text checker obtains linearity directly from matrix syntax. The accepted text and Haskell programs describe the computable presentations chosen by the author.</p>
+<p><a href="../../fam/guide/index.html#chapter-2">Implementation notes</a> · <a href="../../fam/guide/index.html#chapter-1">Rational indices</a> · <a href="../#edit=--+One+measurement+has+no+parameters%3B+another+has+two.%0Afamily+Reading+%3D+%7B+absent+%3A+Q%5B0%5D%2C+present+%3A+Q%5B2%5D+%7D%3B%0Afamily+Score+%3D+%7B+result+%3A+Q%5B1%5D+%7D%3B%0Afamily+Report+%3D+%7B+seen+%3A+Q%5B1%5D+%7D%3B%0A%0Aarrow+score+%3A+Reading+-%3E+Score+%3D+%7B%0A++absent++%3D%3E+result+%3A+%5B%5D%2C%0A++present+%3D%3E+result+%3A+%5B%5B2%5D%2C+%5B-1%2F2%5D%5D%0A%7D%3B%0A%0Aarrow+convert+%3A+Score+-%3E+Report+%3D+%7B+result+%3D%3E+seen+%3A+%5B%5B3%5D%5D+%7D%3B%0Aarrow+report+%3D+convert+.+score%3B%0A%0Atypeof+report%3B%0Afibre+Reading%28absent%29%3B%0Aeval+report%28present%29%3B%0Areport%28present%3B+%5B4%5D%29%3B%0Areport%28absent%3B+%5B4%5D%29%3B%0A&amp;mode=family">Complete finite example</a></p>
+<h3 id="ch-0-programs-translated-from-other-languages">Programs translated from other languages</h3>
+<p>A finite copower program can be read as a family program by giving every point the same space. For a V-KLEI program the corresponding family can have different dimensions at different fixed points. Both compilers write ordinary family declarations, and the interpreter reads the result in exactly the same way as a handwritten program. The compiler and its examples are in the separate <a href="../../fam/from-klei/guide/index.html#chapter-0">family translation package</a>.</p>
+</section><section class="chapter" id="chapter-1" aria-label="Rational indices"><h2 id="ch-1-families-over-subsets-of-the-rationals">Families over subsets of the rationals</h2>
+<p>Consider a family indexed by all rational numbers, with a one-dimensional space at each positive index and the zero space everywhere else. Its description takes one line.</p>
+<pre class="text"><code>family OpenGate = Q where true fibre line when lt(0,x);</code></pre>
+<p>In <code>family A = Q where b fibre line when p;</code>, the base is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>∈</mo><mi>ℚ</mi><mo>∣</mo><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{x\in\mathbb Q\mid b(x)\}</annotation></semantics></math>. At an index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> of the base we take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℚ</mi><annotation encoding="application/x-tex">\mathbb Q</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(x)</annotation></semantics></math> holds and the zero space otherwise. Both predicates may depend on the bound index <code>x</code>. Thus <code>Q where lt(0,x)</code> presents the strictly positive rationals without enumerating them.</p>
+<pre class="text"><code>family Line = Q where true fibre line when true;
+arrow square : Line -&gt; Line = x*x | 2*x;
+square(7/2; [3]);</code></pre>
+<p>The first clause gives the point. The second is the coefficient of the reverse linear map between two one-dimensional rational spaces. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">7/2</annotation></semantics></math> that coefficient is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>. We obtain <code>value = 49/4; linear = [21]</code>. If either endpoint fibre is zero, there is a unique linear map with those endpoints. The result uses <code>[]</code> for a vector in the zero space and <code>[q]</code> for one in the line.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Syntax</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>x</code>, <code>-2/3</code>, <code>a+b</code>, <code>a-b</code>, <code>a*b</code></td>
+<td>Index, rational literal and rational arithmetic. Multiplication binds more tightly than addition and subtraction.</td>
+</tr>
+<tr class="even">
+<td><code>true</code>, <code>false</code>, <code>lt(a,b)</code>, <code>eq(a,b)</code></td>
+<td>Constant predicates, strict order and rational equality</td>
+</tr>
+<tr class="odd">
+<td><code>if c then a else b</code></td>
+<td>Piecewise rational expression</td>
+</tr>
+<tr class="even">
+<td><code>arrow h = g . f;</code></td>
+<td>Compose two declared maps with the same intermediate family</td>
+</tr>
+<tr class="odd">
+<td><code>fibre A(2);</code>, <code>eval f(2);</code>, <code>f(2; [3]);</code></td>
+<td>Read a fibre, evaluate the index map, or evaluate the map together with its linear action</td>
+</tr>
+</tbody>
+</table>
+<p>A handwritten arrow carries the obligation that its point function sends every admitted input to an admitted output. The interpreter accepts an ordinary declaration when the target admits every point, the source predicate is literally false, or substituting the point expression into the target predicate yields the source predicate syntactically. A declaration justified by another argument uses <code>assume arrow</code>. Every evaluated call checks membership at both endpoints. An unchecked assertion is therefore visible in the program and a concrete counterexample reports an error. Use an ordinary arrow whenever the automatic sufficient tests apply.</p>
+<pre class="sh"><code>cabal run exe:vfam -- --rational  examples/rational.famq</code></pre>
+<p>In the Haskell module <code>Fam.Scalar</code>, <code>Term</code> and <code>Test</code> are the two abstract syntax trees. We first interpret a term at a rational index, then check the fibre shape of a supplied vector. For composition, we multiply the coefficient at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> of the first map by the coefficient at its image of the second. The interpreter uses Haskell 2010 and exact <code>Rational</code> arithmetic. The purely finite notation in <code>Fam.Language</code> also reads matrices of higher rank. The <code>.famq</code> notation fixes the fibre options at ranks zero and one.</p>
+</section><section class="chapter" id="chapter-2" aria-label="Implementing the language"><h2 id="ch-2-implementing-the-family-interpreter">Implementing the family interpreter</h2>
+<h3 id="ch-2-indexing-the-linear-action">Indexing the linear action</h3>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f:(I,V)\to(J,W)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo>,</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g:(J,W)\to(K,U)</annotation></semantics></math>, with point functions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. At an input <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> we have <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mover><mo>→</mo><msub><mi>G</mi><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub></mover><msub><mi>W</mi><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mover><mo>→</mo><msub><mi>F</mi><mi>i</mi></msub></mover><msub><mi>V</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+U_{v(u(i))}\xrightarrow{G_{u(i)}}W_{u(i)}\xrightarrow{F_i}V_i.
+</annotation></semantics></math> This diagram gives almost the whole interpreter. Compute the intermediate point once; at that point obtain the second linear map, then compose the two linear maps in the opposite order. The identity has identity point and linear components. These definitions prove the unit and associativity laws from those of ordinary function composition.</p>
+<p>In <code>examples/observation.fam</code>, the column for <code>score</code> at <code>present</code> has entries <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">2,-1/2</annotation></semantics></math> and the matrix for <code>convert</code> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[3]</annotation></semantics></math>. At a final weight of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>, the intermediate weight is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math>, and the original fibre receives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>24</mn><mo>,</mo><mi>−</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(24,-6)</annotation></semantics></math>. The same final weight at <code>absent</code> produces the unique vector in the zero space. Check both results before opening the interpreter.</p>
+<h3 id="ch-2-the-syntax-tree">The syntax tree</h3>
+<p>In <code>src/Fam/Syntax.hs</code>, the datatype <code>MapExpr</code> has a reference, an identity, and a binary composition constructor. A primitive arrow declaration contains a list of <code>Branch</code> values. For example, the text <code>present =&gt; result : [[2],[-1/2]]</code> is a branch with input label <code>present</code>, output label <code>result</code> and two rows. None of these syntax constructors performs a computation.</p>
+<p>The parser is built from <code>ReadP</code> in the base library. The semicolon inside a seeded call belongs to that call. The semicolon following the closing parenthesis belongs to the enclosing statement. The recursive grammar handles both. In <code>parseProgram</code> the outer loop retains the first line of each statement, which is also where the checker reports malformed declarations.</p>
+<h3 id="ch-2-elaborating-a-declaration">Elaborating a declaration</h3>
+<p>In <code>src/Fam/Language.hs</code>, an <code>Object</code> contains its name and a table of dimensions. Before accepting a primitive, <code>checkTable</code> compares its source labels with those of the object, checks the existence of each target point, and verifies the shape of the matrix. It then constructs an <code>ArrowValue</code>, with source, target, and a computation taking a label <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><msub><mi>F</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u(i),F_i)</annotation></semantics></math>. Each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>i</mi></msub><annotation encoding="application/x-tex">F_i</annotation></semantics></math> multiplies rows by an input column. Although the runtime representation of a column is a list, the data entering it has passed the dimension checks. Empty matrices obtain their missing dimension from the source and target objects.</p>
+<p>In <code>evalMap</code>, the constructor <code>After g f</code> first compares the middle family names. At a point, the evaluator obtains <code>(y,p)</code> from the first arrow and <code>(z,q)</code> from the second. The result is <code>(z,p . q)</code>. Ordinary <code>eval</code> selects <code>z</code>. A seeded observation demands the vector and checks its length against the output fibre at <code>z</code>.</p>
+<h3 id="ch-2-a-haskell-type-for-each-fibre">A Haskell type for each fibre</h3>
+<p>In <code>Fam.Indexed</code>, a family is given by an index type constructor <code>i</code>. A value of <code>i v</code> names a point whose fibre has carrier <code>v</code>. For example,</p>
+<pre class="haskell"><code>data Reading v where
+  Missing :: Reading ()
+  Sample  :: Rational -&gt; Reading (Rational, Rational)</code></pre>
+<p>The index set here is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>ℚ</mi></mrow><annotation encoding="application/x-tex">1+\mathbb Q</annotation></semantics></math>. A value <code>Sample 3</code> selects a two-dimensional fibre; <code>Missing</code> selects the zero space. In a branch of the form <code>At y linear</code>, the result carries some vector type <code>w</code>, a point <code>y :: j w</code>, and a map <code>linear :: w -&gt; v</code> back to the input fibre. The return type is <code>Step j v</code>. Pattern matching on the point determines which values may be passed to its linear map.</p>
+<p>The term datatype has constructors for a primitive, identity and composition. Thus the composition tree is deeply embedded. Open primitives have Haskell implementations, just as a language might be parameterized by a signature together with its interpretation. The host type enforces the directions of maps; a primitive author supplies the vector-space structures and proves linearity. The matrix checker in the closed text fragment is one way of discharging this obligation mechanically.</p>
+<p>Two extensions occur in <code>Fam.Indexed</code>. <strong>GADTs</strong> let a constructor refine an index; the type of the vector at <code>Missing</code> reduces to <code>()</code> in its branch. <strong>RankNTypes</strong> permits <code>primitive</code> to take an argument with type <code>forall v. i v -&gt; Step j v</code>. A single such Haskell function covers every input point, even when the fibres have different types. Build <code>examples/Indexed.hs</code> with <code>runghc -isrc examples/Indexed.hs</code> to run this example.</p>
+<h4 id="ch-2-products-and-coproducts">Products and coproducts</h4>
+<p>The point constructors in <code>Fam.Constructions</code> specify the fibre type of the new family. A product point <code>Both x y</code> has fibre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>V</mi><mi>x</mi></msub><mo>,</mo><msub><mi>W</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(V_x,W_y)</annotation></semantics></math>, written as a Haskell pair. The first projection sends a vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(v,0)</annotation></semantics></math> in the opposite direction. To pair two maps, their linear contributions are added in the common source fibre. The type <code>Fibres i</code> asks for rational vector-space operations at every point of <code>i</code>. The laws of these operations are part of a Haskell primitive’s contract.</p>
+<p>At a coproduct point <code>LeftPoint x</code>, the fibre is exactly the fibre at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. The arrow <code>injectLeft</code> is the identity on that fibre. The general construction is <code>SumOf t</code>. A value of type <code>t j</code> names a summand family <code>j</code>, and <code>Summand tag x</code> chooses a point of that family. The eliminator <code>copair</code> takes a map out of each named summand and selects the appropriate map when it sees the tag. This construction also accepts infinite computably indexed collections of summands. <code>Unit</code> has zero fibre; the empty family has no point constructor. <strong>EmptyDataDecls</strong> allows the declaration of that empty type. <strong>EmptyCase</strong> lets <code>initial</code> eliminate an impossible point with a pattern match having no branches.</p>
+<h3 id="ch-2-evaluating-an-image-presentation">Evaluating an image presentation</h3>
+<p><code>Fam.Semantics</code> implements families whose indices and fibre vectors have convenient ambient representatives. An idempotent function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>:</mo><mi>X</mi><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">u:X\to X</annotation></semantics></math> presents its image using the operation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x\mapsto u(x)</annotation></semantics></math>. Above a fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, a linear projector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>:</mo><mi>V</mi><mo>→</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">P_i:V\to V</annotation></semantics></math> presents the fibre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>im</mo><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{im}P_i</annotation></semantics></math>. We represent a fibre vector by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_i(w)</annotation></semantics></math>. There is no need for equality on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> or a basis for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> in order to perform these two operations.</p>
+<p>The constructor <code>imageFamily</code> supplies these normalizing functions; their idempotence and the linearity of the fibre projector are hypotheses of this open Haskell API. At a canonical input <code>restrictMap</code> obtains the target point and a linear operation, and canonicalizes the representatives at the boundaries. <code>mapPoint</code> and <code>runFamilyMap</code> are observations. In this API two ambient Haskell types can be the same while the corresponding families differ. When composing a diagram, introduce each family once with <code>withNamedFamily</code> and compose maps through that same name with <code>composeNamed</code>. The continuation receives a fresh phantom index on an opaque <code>NamedFamily</code> witness. The only way to construct a named primitive or identity is to supply those witnesses; composing the results requires the same middle name. <strong>RoleAnnotations</strong> marks the name parameter nominal so that ordinary representational coercions between names cannot identify different named families. The separate low-level <code>restrictMap</code> exposes no constructor for a named witness. In either API, linearity of a Haskell primitive and idempotence of an external normalizer remain hypotheses.</p>
+<p>The labelled text language and this image interface make different choices of presentation. A coordinate basis is appropriate when one wants ordinary matrices, a serializable finite table and explicit ranks. Normalized representatives also work when the input space is indexed by function points or no finite basis has been supplied. The <code>Fam.Indexed</code> interface can express families directly by indexed Haskell constructors, independently of either choice.</p>
+<p>The suite in <code>test/Main.hs</code> includes a composite with a non-square matrix, both orientations of a zero dimension, the empty family, erroneous middle types and shapes, exact fraction arithmetic, and a family with an infinite set of Haskell indices. It also checks the boundary operations of the image representation.</p>
+</section></article>
+<footer class="project-links"><a href="../../../../klei-ad/studio/">KarCHAD</a><a href="../../runtime/NOTICE.txt">Runtime licences and relinking</a></footer></main></div>
+<script>(()=>{const menu=document.querySelector('.studio-menu');const narrow=window.matchMedia('(max-width: 760px)');const size=()=>{menu.open=!narrow.matches};size();narrow.addEventListener('change',size)})()</script>
+</body></html>

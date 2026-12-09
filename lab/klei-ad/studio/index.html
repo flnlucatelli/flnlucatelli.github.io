@@ -1,2 +1,38 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>KarCHAD studio</title><script>location.replace("https://klei-ad-studio.flnlucatelli.chatgpt.site/" + location.search + location.hash);</script><noscript><meta http-equiv="refresh" content="0;url=https://klei-ad-studio.flnlucatelli.chatgpt.site/"></noscript></head><body><p><a href="https://klei-ad-studio.flnlucatelli.chatgpt.site/">Open KarCHAD studio</a></p></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#183c3c">
+  <title>KarCHAD · Reverse-mode automatic differentiation</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  
+</head>
+<body data-page="" data-target-url="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><div class="wrap">
+    <a class="brand" href="./index.html">KarCHAD</a>
+    <a class="repository" href="source/">Sprig playground</a>
+  </div></header>
+  <div class="layout wrap">
+    <aside class="side"><nav aria-label="Studio"><div class="menu"><p>Studio</p><a aria-current="page" href="./index.html">KarCHAD</a><a href="./source/index.html">Sprig</a><a href="./to-v/index.html">Sprig to V-KLEI</a><a href="./to-p/index.html">Sprig to P-KLEI</a><p>Reference</p><a href="./syntax/index.html">Syntax and examples</a><a href="./implementation/index.html">Semantics and implementation</a><a href="./primitives/index.html">Adding a primitive</a></div></nav></aside>
+    <main id="main" class="content">
+      <details class="mobile-menu"><summary>Studio navigation</summary>
+        <nav aria-label="Mobile studio"><div class="menu"><p>Studio</p><a aria-current="page" href="./index.html">KarCHAD</a><a href="./source/index.html">Sprig</a><a href="./to-v/index.html">Sprig to V-KLEI</a><a href="./to-p/index.html">Sprig to P-KLEI</a><p>Reference</p><a href="./syntax/index.html">Syntax and examples</a><a href="./implementation/index.html">Semantics and implementation</a><a href="./primitives/index.html">Adding a primitive</a></div></nav>
+      </details>
+      <h1>KarCHAD</h1>
+      <p class="hero">If the argument of a function is either a number or a pair of numbers, what, precisely, do I get back when I differentiate it? I wrote KarCHAD for the fun of being able to inspect the program that answers this question.</p><div class="routes"><a class="route" href="./source/index.html"><h2>Sprig</h2><p>Write a simply typed program with products, functions and variants. Evaluate it at a point.</p></a><a class="route" href="./to-v/index.html"><h2>Sprig to V-KLEI</h2><p>Inspect the generated vectorial arrow and run its backwards linear action.</p></a><a class="route" href="./to-p/index.html"><h2>Sprig to P-KLEI</h2><p>Run the reverse arrow on pointed numerical seeds, where zero is the distinguished element.</p></a></div><p class="actions contents"><a href="./syntax/index.html">Syntax and examples</a><a href="./syntax/index.html#split">split, embedMap and projectMap</a><a href="./syntax/index.html#assume">assume</a><a href="./syntax/index.html#pointed">pointed and forget</a></p><section class="section"><h2>Where the seed goes</h2><p>Suppose a reading is either a number or a pair. On a single number the cost is its square. On a pair it is the product of the two entries. At the reading <code>right((4,5))</code> the cost is 20. A seed of 1 contributes 5 to the first coordinate and 4 to the second. The unused branch receives zero.</p><pre class="code"><code>type Reading = Q + (Q * Q);
+def cost(v : Reading) : Q =
+  case v of
+    left(x)  =&gt; x*x
+  | right(p) =&gt; fst(p)*snd(p);
+
+eval cost(left(3));
+eval cost(right((4,5)));</code></pre><p><a href="./to-v/index.html">Run the two branches</a></p></section><section class="section"><h2>The construction</h2><p>Sprig is the source language. KarCHAD is the translation. The name joins Karoubi and CHAD, combinatory homomorphic automatic differentiation. The vectorial translation is based on my paper with Diogo Simm and Matthijs Vákár. Splitting idempotents lets us recover the different spaces associated with the summands of a variant. Here I also consider what remains of a computed backwards arrow when its linear maps are viewed as pointed maps.</p><p><a href="https://arxiv.org/abs/2607.14453">Simply Typed Reverse-Mode AD with Variants: Denotational Correctness via Idempotent Completion</a></p></section>
+    </main>
+  </div>
+  <footer class="wrap"><a href="./runtime/NOTICE.txt">Runtime licences and relinking</a></footer>
+</body>
+</html>

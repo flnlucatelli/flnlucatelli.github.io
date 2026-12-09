@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#183c3c">
+  <title>Semantics and implementation · KarCHAD</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-page="implementation" data-target-url="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><div class="wrap">
+    <a class="brand" href="../index.html">KarCHAD</a>
+    <a class="repository" href="../source/">Sprig playground</a>
+  </div></header>
+  <div class="layout wrap">
+    <aside class="side"><nav aria-label="Studio"><div class="menu"><p>Studio</p><a href="../index.html">KarCHAD</a><a href="../source/index.html">Sprig</a><a href="../to-v/index.html">Sprig to V-KLEI</a><a href="../to-p/index.html">Sprig to P-KLEI</a><p>Reference</p><a href="../syntax/index.html">Syntax and examples</a><a aria-current="page" href="../implementation/index.html">Semantics and implementation</a><a href="../primitives/index.html">Adding a primitive</a></div></nav></aside>
+    <main id="main" class="content">
+      <details class="mobile-menu"><summary>Studio navigation</summary>
+        <nav aria-label="Mobile studio"><div class="menu"><p>Studio</p><a href="../index.html">KarCHAD</a><a href="../source/index.html">Sprig</a><a href="../to-v/index.html">Sprig to V-KLEI</a><a href="../to-p/index.html">Sprig to P-KLEI</a><p>Reference</p><a href="../syntax/index.html">Syntax and examples</a><a aria-current="page" href="../implementation/index.html">Semantics and implementation</a><a href="../primitives/index.html">Adding a primitive</a></div></nav>
+      </details>
+      <h1>Semantics and implementation</h1>
+      <p class="hero">The two transformations start with the same typed Sprig term. On a given numerical seed they agree because passing from a linear map to its underlying pointed map preserves its value at that seed.</p><section class="section"><h2>The vectorial translation</h2><p>A source scalar receives rational points and a rational linear space. A product pairs points and spaces. A variant tags the point and uses an idempotent on a common space to retain the active branch. A function receives the higher-order interpretation, where finitely supported calls record contributions from applications.</p><p>First-order code can be emitted as an <code>arrow</code> with a point clause and a linear clause. Higher-order terms use pairing, currying and evaluation. V-KLEI interprets a primitive ambient rule <i>k</i> from A to B as <i>e<sub>B</sub> ∘ k ∘ e<sub>A</sub></i>. The type carries the idempotent. Composition uses the intermediate projector.</p></section><section class="section"><h2>The pointed translation</h2><p>The functor from rational vector spaces to pointed sets sends a space to its set of vectors pointed at zero. Every linear map preserves zero. Applied to an entire copower arrow it keeps the forwards map and takes each backwards linear map to its underlying pointed function. It preserves composition, identities and idempotents.</p><p>Application to an entire arrow matters. In <code>x*x</code> the two uses of <code>x</code> contribute <code>x*w + x*w</code>. At 3 with seed 1 the result is 6. The translation builds that addition before passing to pointed sets. The distinguished inclusions into a pair of vector spaces leave room for mixed directions such as (1,1). In the wedge of two pointed sets every non-basepoint belongs to one summand. Thus one cannot translate a vectorial pairing simply by forming the pointed categorical product.</p><p>The output uses the symbolic numerical fragment of P-KLEI. Rational positions and seeds are computed on demand. The finite-table fragment remains useful for examples with a finite alphabet of requests.</p></section><section class="section"><h2>Reading the Haskell</h2><p><code>Source.Check</code> elaborates surface expressions into <code>Source.Core</code>. <code>Source.Eval</code> evaluates them. <code>Macro.Reverse</code> translates the checked declarations and <code>Sprig.ToVKlei</code> checks the emitted text in its destination. <code>Sprig.ToPKlei</code> selects the same primitive rules and passes the resulting arrow to <code>Pointed.Numeric</code>. Each transformation is independently callable.</p><p>The source grammar and the transformation entry points use Haskell 2010. The numerical evaluator uses <code>BangPatterns</code> to evaluate each accumulator in its series calculations before the next iteration. The vectorial interpreter uses <code>GADTs</code> to index type witnesses and terms by their Haskell types. Pattern matching on a witness refines the type in that branch. <code>TypeFamilies</code> expresses the point and linear interpretations at the type level. These extensions belong to the target implementation.</p></section><p class="actions"><a href="https://arxiv.org/abs/2607.14453">The paper with Diogo Simm and Matthijs Vákár</a> <a href="../../../v-klei/studio/reference/klei/">V-KLEI syntax</a> <a href="../../../p-klei/studio/reference/point/">P-KLEI syntax</a></p>
+    </main>
+  </div>
+  <footer class="wrap"><a href="../runtime/NOTICE.txt">Runtime licences and relinking</a></footer>
+</body>
+</html>

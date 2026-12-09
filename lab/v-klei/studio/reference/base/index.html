@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>VBase · syntax and semantics · V-KLEI studio</title><style>:root { color-scheme: light; --paper:#f8f8f4; --panel:#fff; --ink:#202c28; --green:#165d4b; --muted:#52625a; --border:#ced7ce; --tint:#e3eee7; --serif:Georgia,Cambria,serif; --sans:system-ui,-apple-system,"Segoe UI",sans-serif; --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.5 var(--sans); }
+a { color:var(--green); text-underline-offset:3px }
+button,select,input,textarea { font:inherit; color:inherit }
+button,a,select,input { touch-action:manipulation }
+:focus-visible { outline:3px solid #3c8f75; outline-offset:3px }
+.skip { position:absolute; top:-100px; left:15px; padding:10px; background:white; z-index:10 }
+.skip:focus { top:10px }
+header { background:#163e33; color:white; border-bottom:4px solid #739f84 }
+.headerwrap { max-width:1600px; margin:auto; height:66px; padding:0 clamp(16px,3.5vw,55px); display:flex; align-items:center; justify-content:space-between }
+header a { color:inherit; text-decoration:none }
+.brand { display:inline-flex; align-items:center; gap:12px; font-weight:650; font-size:17px; letter-spacing:-.02em }
+.mark { border:1px solid #b5cfbc; height:31px; width:31px; display:grid; place-items:center; font:italic 23px/1 var(--serif) }
+.author { color:#dcE9DF; font-size:13px; letter-spacing:.015em }
+.shell { display:grid; grid-template-columns:190px minmax(0,1fr); gap:clamp(22px,3vw,52px); max-width:1600px; margin:auto; padding:32px clamp(16px,3.5vw,55px) 48px }
+.studio-menu nav { padding:8px 16px 0 0; border-right:1px solid var(--border) }
+.studio-menu nav h2 { margin:0 0 7px 9px; font:600 11px/1.5 var(--sans); letter-spacing:.09em; text-transform:uppercase; color:var(--muted) }
+.studio-menu nav h2:not(:first-child) { margin-top:30px }
+.studio-menu nav a { display:block; text-decoration:none; padding:7px 10px; margin:2px 0; border-radius:4px; font-size:14px; color:var(--ink) }
+.studio-menu nav a[aria-current=page] { background:var(--tint); font-weight:650; color:var(--green) }
+.studio-menu nav a:hover, .studio-menu nav a:focus-visible { background:var(--tint) }
+main { min-width:0 }
+h1 { margin:0; font:normal clamp(36px,4vw,59px)/1.06 var(--serif); letter-spacing:-.045em }
+.intro { max-width:76ch; margin:11px 0 23px; color:var(--muted); font-size:15px }
+.toolbar { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:flex-end; margin:0 0 15px }
+.field { display:flex; flex-direction:column; gap:4px; font-weight:550; font-size:12px; color:var(--muted); min-width:0 }
+.field select { max-width:100% }
+select,.field input { min-height:37px; padding:5px 8px; border-radius:4px; border:1px solid var(--border); background:var(--panel); color:var(--ink); font-size:14px; font-weight:400 }
+.action { border:1px solid var(--green); background:var(--green); padding:8px 18px; border-radius:4px; color:white; font-weight:620; cursor:pointer; min-height:38px }
+.action:hover { background:#104737 }
+.action:disabled { opacity:.65; cursor:wait }
+.live { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:13px; min-height:38px }
+input[type=checkbox] { accent-color:var(--green); width:16px; height:16px }
+.panels { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.88fr); min-height:370px; border:1px solid var(--border); background:var(--panel); border-radius:7px; overflow:hidden }
+.panel { display:flex; flex-direction:column; min-width:0 }
+.panel + .panel { border-left:1px solid var(--border); background:#f1f5ef }
+.panelbar { display:flex; justify-content:space-between; align-items:center; padding:9px 15px; border-bottom:1px solid var(--border); min-height:43px; gap:10px }
+.panelbar h2 { margin:0; font:600 13px var(--sans) }
+.panelbar button,.text-action { border:0; background:none; color:var(--green); font-size:12px; font-weight:600; padding:2px; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+.panelbar button:disabled { color:var(--muted); cursor:default; text-decoration:none }
+textarea { display:block; width:100%; flex:1; min-height:345px; padding:15px; font:14px/1.65 var(--mono); border:0; background:transparent; resize:vertical; tab-size:2; border-radius:0; color:var(--ink) }
+textarea:focus-visible { outline-offset:-3px }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:15px; font:14px/1.65 var(--mono); max-height:62vh; overflow:auto }
+.controls { display:flex; align-items:flex-end; flex-wrap:wrap; gap:9px; margin-bottom:14px }
+.controls .field input { width:155px; font-family:var(--mono); font-size:13px }
+.controls [hidden], [hidden] { display:none !important }
+.statusline { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; margin-top:8px }
+.status { color:var(--muted); font-size:13px; margin:0 }
+.status[data-state=error] { color:#8c3428 }
+.footer { margin-top:23px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted) }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:13px 0 28px }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:18px; display:block; color:var(--ink); text-decoration:none }
+.card:hover { border-color:var(--green) }
+.card strong { display:block; font:normal 24px var(--serif); color:var(--green); margin-bottom:6px }
+.card span { font-size:14px; color:var(--muted) }
+.section-title { font:normal 23px var(--serif); margin:25px 0 0 }
+@media(max-width:1000px) { .shell { grid-template-columns:150px minmax(0,1fr); gap:16px } .panels { grid-template-columns:1.1fr 1fr } .panelbar {padding:9px 10px} }
+@media(max-width:760px) { .shell {display:block; padding-top:12px} .studio-menu nav {display:flex; gap:4px; flex-wrap:wrap; margin:0 0 18px; padding:0 0 8px; border-right:0; border-bottom:1px solid var(--border)} .studio-menu nav h2 {display:none} .studio-menu nav a {padding:5px 7px; font-size:12px} .panels{grid-template-columns:1fr; min-height:0} .panel + .panel{border-left:0;border-top:1px solid var(--border)} textarea{min-height:260px} pre{min-height:95px} .intro{margin-bottom:15px} .author{font-size:11px} .headerwrap {height:54px} }
+@media(max-width:400px){.author{display:none}.field select{max-width:calc(100vw - 40px)}.toolbar{gap:8px}.controls .field input{width:110px}}
+article { max-width:78ch; font:17px/1.65 var(--serif); }
+article h2 {font:normal 28px/1.2 var(--serif); margin:1.2em 0 .4em}
+article math {font-size:.98em}
+article math[display=block] {overflow:auto; max-width:100%; padding:12px 0}
+details {margin-top:12px; color:var(--muted);max-width:80ch;font-size:13px}
+details summary {cursor:pointer; color:var(--green);font-weight:550}
+.doc-link { color:var(--green); font:600 13px var(--sans); white-space:nowrap; }
+article {margin:1.2rem 0 2rem;overflow-wrap:anywhere}
+article p,article ul,article ol {margin:.65rem 0 1rem}
+article h3,article h4 {line-height:1.25;margin:1.4rem 0 .45rem}
+article pre {background:var(--panel);border:1px solid var(--border);border-radius:5px;white-space:pre-wrap;max-height:none;margin:1rem 0;line-height:1.55}
+article code {font: .84em var(--mono);background:var(--tint);border-radius:2px;padding:.09em .14em}
+article pre code {background:transparent;padding:0;font:inherit}
+article table {border-collapse:collapse;max-width:100%;font: .9em var(--sans);margin:1rem 0;display:block;overflow:auto}
+article td,article th {border-bottom:1px solid var(--border);text-align:left;padding:.6em .7em;vertical-align:top}
+.chapter {padding:.3rem 0 1rem}
+.chapter + .chapter {border-top:1px solid var(--border)}
+.contents {padding:.9rem 2rem;background:var(--tint);border-radius:5px;font:1rem/1.8 var(--sans)}
+.doc-actions {font:600 .9rem var(--sans)}
+body {font-size:16px}
+.outbound {display:flex;gap:7px 18px;flex-wrap:wrap;margin-top:14px}
+.outbound a {font-weight:550;font-size:.85rem}
+
+/* Studio frame */
+:root {--paper:#fafbf9;--border:#ccd8d0;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--green:#195943}
+.shell {max-width:1536px;grid-template-columns:clamp(164px,14.2vw,216px) minmax(0,1fr);padding-top:clamp(26px,3vw,48px)}
+.shell main {max-width:1280px}
+main > h1 {font-size:clamp(2.4rem,4.3vw,4.3rem);text-wrap:balance}
+.studio-menu {margin:0;max-width:none;font-size:1rem}
+.studio-menu > summary {display:none}
+.studio-menu nav {border:0;padding:0 10px 0 0}
+.sidebar {border-right:1px solid var(--border)}
+.studio-menu nav h2 {margin-top:1.6rem;color:#53665b;font-size:.75rem}
+.studio-menu nav a,.live,.doc-link,.panelbar h2 {font-size:.875rem}
+.studio-menu nav a {line-height:1.4}
+.studio-menu nav a[aria-current=page] {box-shadow:inset 3px 0 var(--green)}
+.category {display:block;color:var(--green);font:normal 1.32rem/1.35 var(--serif);margin:.6rem 0 .2rem;letter-spacing:.005em}
+.category sub,.category sup {font-size:.67em;line-height:0}
+main > .direction {margin-top:.6rem}
+.intro {font-size:1rem;line-height:1.6;margin-bottom:1rem}
+.lead {max-width:61ch;margin:1.1rem 0 1.7rem;font-size:clamp(1.08rem,1.4vw,1.24rem)}
+.page-actions {display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin: .6rem 0 1.3rem}
+.field {font-size:.875rem}
+.field select {min-height:40px; padding-right:2.25rem;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23385449' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .7rem center}
+.action {min-height:40px}
+.status,.footer {font-size:.84rem}
+.orientation {padding:1rem 0 1.25rem;border-bottom:1px solid var(--border);margin-bottom:1rem}
+.orientation h2,.project-section h2,.background h2 {font:normal clamp(1.55rem,2.2vw,2rem)/1.2 var(--serif);margin:0 0 .65rem;letter-spacing:-.025em}
+.example-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 1.5rem;align-items:start}
+.example-layout pre {background:#edf3ee;color:#153f32;border-left:3px solid #74a28a;max-height:none;min-height:0}
+.example-layout p {margin:0 0 .65rem}
+.example-layout p code {font-size:.89em}
+.example-layout pre code {font:inherit}
+
+/* Each card identifies a language by its category before giving the links. */
+.language-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-top:3px solid var(--green);border-radius:4px;background:white}
+.language-card {display:flex;flex-direction:column;min-width:0;padding:clamp(16px,2vw,28px)}
+.language-card + .language-card {border-left:1px solid var(--border)}
+.language-card h3 {font:normal clamp(1.66rem,2.5vw,2.45rem)/1.1 var(--serif);margin:0 0 .3rem;letter-spacing:-.035em}
+.language-card .category {font-size:1.075rem;margin:.3rem 0 .32rem}
+.language-card p {color:var(--muted);font-size:1rem;line-height:1.55;margin:.5rem 0 1.3rem}
+.card-links {display:flex;gap:.45rem 1rem;flex-wrap:wrap;margin-top:auto}
+.card-links a {font-size:.88rem;font-weight:600}
+.card-links a:first-child,.doc-link {text-decoration-thickness:1.5px}
+.project-section,.background {margin:clamp(1.9rem,4vw,3.2rem) 0}
+.project-section > p,.background p {color:var(--muted);max-width:74ch}
+.transform-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.8vw,3rem)}
+.transform-groups h3 {font-size:1rem;margin:.55rem 0;color:var(--green)}
+.transform-list {list-style:none;padding:0;margin:0}
+.transform-list li {border-top:1px solid var(--border)}
+.transform-list a {padding:.8rem 0 1rem;display:grid;gap:.2rem;text-decoration:none}
+.transform-list a:hover strong,.transform-list a:focus-visible strong {text-decoration:underline}
+.direction {display:block;color:var(--green);font:550 .875rem/1.4 var(--sans)}
+.transform-list strong {font:normal 1.38rem/1.35 var(--serif);color:var(--ink)}
+.explain {color:var(--muted);font-size:.95rem}
+.background {border-top:1px solid var(--border);padding-top:1.4rem}
+@media(min-width:761px) {.studio-menu:not([open]) > nav {display:block}}
+@media(max-width:1060px) {
+ .language-card {padding:16px}
+ .example-layout {grid-template-columns:1fr}
+}
+@media(max-width:760px) {
+ .shell {display:block;padding-top:0}
+ .sidebar {border-right:0;border-bottom:1px solid var(--border);margin-bottom:1.25rem}
+ .studio-menu > summary {display:list-item;padding:.75rem .2rem;font-size:.9rem}
+ .studio-menu nav {display:block;padding:0 0 12px;margin:0;border-bottom:0}
+ .studio-menu nav h2 {display:block;margin:1rem 0 .3rem .6rem}
+ .studio-menu nav a {display:inline-block;margin:2px;padding:7px 8px}
+ .studio-menu nav a[aria-current=page] {box-shadow:none}
+ .language-grid {grid-template-columns:1fr}
+ .language-card + .language-card {border-left:0;border-top:1px solid var(--border)}
+ .language-card p {margin:.45rem 0 .7rem}
+ .transform-groups {grid-template-columns:1fr}
+ .field, .live, .doc-link,.card-links a,.panelbar button {font-size:.9rem}
+}
+@media print {
+ header,.sidebar,.skip,.page-actions,.doc-actions {display:none}
+ body,.shell {background:white}
+ .shell {display:block;padding:0} main > h1{font-size:34pt}
+ article {max-width:none;font-size:11pt} article pre {break-inside:avoid}
+}
+
+
+.project-lead{max-width:70ch;font-size:1.04rem;line-height:1.62;margin:.7rem 0 1.1rem}.repo{color:#e2eee8;font-size:.92rem;text-underline-offset:.2em}.project-links{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;border-top:1px solid var(--border);padding:1.1rem 0;margin-top:1.6rem;font-size:.95rem}.project-links a{color:var(--green)}
+.ref-article { --ref-ink: var(--ink, #20352c); --ref-rule: var(--border, #cdd8cf); --ref-wash: var(--tint, #e8f1ea); max-width: 53rem; color: var(--ref-ink) }
+.ref-article .ref-contents { display:flex; flex-wrap:wrap; gap:.4rem 1.15rem; margin:.8rem 0 2rem; padding:.7rem 0; border:0; border-block:1px solid var(--ref-rule); font-size:.94rem }
+.ref-contents a { padding: .15rem 0; margin: 0; color: var(--green, #165d4b); text-decoration: underline; text-underline-offset:.2em }
+.ref-article section { margin: 0 0 2.2rem; scroll-margin-top:1rem }
+.ref-article section h2 { font:500 clamp(1.55rem,2.5vw,2rem)/1.22 Georgia,Cambria,serif; letter-spacing:-.022em; margin:0 0 .7rem }
+.ref-article section p { font-size:1rem; line-height:1.63; max-width:76ch; margin:.45rem 0 1rem }
+.ref-formula { border-left:3px solid var(--green,#24654c); background:var(--ref-wash); padding:.7rem 1rem; margin:.7rem 0 1rem; font:1.16rem/1.55 Georgia,Cambria,serif; overflow-wrap:anywhere }
+.ref-sample { background:#fff; border:1px solid var(--ref-rule); border-radius:.32rem; margin:.8rem 0 }
+.ref-sample figcaption { border-radius:.32rem .32rem 0 0; padding:.45rem .9rem; color:var(--ref-ink); background:var(--ref-wash); font:600 .875rem/1.4 system-ui,sans-serif }
+.ref-article .ref-sample pre { padding:.8rem .9rem; max-height:none; margin:0; border:0; background:transparent; color:var(--ref-ink); overflow:auto; font: .91rem/1.58 var(--mono,ui-monospace,monospace); white-space:pre }
+.ref-sample pre code { background:transparent; padding:0; font:inherit; white-space:inherit; color:inherit }
+.ref-table { margin: .65rem 0 1rem; overflow-x:auto }
+.ref-table table { width:100%; margin:0; border-collapse:collapse; text-align:left; font:.95rem/1.52 system-ui,sans-serif }
+.ref-table th, .ref-table td { padding:.58rem .7rem; border:0; border-bottom:1px solid var(--ref-rule); vertical-align:top }
+.ref-table th { background:var(--ref-wash); font-weight:630 }
+.ref-table td code { overflow-wrap:anywhere; white-space:normal }
+.ref-math { font: 1.08em Georgia,Cambria,serif }
+@media(max-width:36rem) {
+  .ref-table td,.ref-table th { padding:.53rem .4rem }
+  .ref-article .ref-contents { gap:.25rem .75rem }
+  .ref-article .ref-sample pre { white-space:pre-wrap; overflow-wrap:anywhere }
+}
+.ref-article .ref-action { margin: -.1rem 0 1rem; font-size:.94rem; font-weight:600 }
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="headerwrap"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">k</span>V-KLEI studio</a><a class="repo" href="../../klei/">V-KLEI playground</a></div></header>
+<div class="shell"><div class="sidebar"><details class="studio-menu" open><summary>Studio navigation</summary><nav aria-label="Studio pages"><a href="../../index.html">Studio overview</a><h2>Languages</h2><a href="../../klei/index.html">V-KLEI</a><a href="../../base/index.html">VBase</a><a href="../../fam/index.html">VFam</a><h2>Equivalence</h2><a href="../../fam/from-klei/index.html">V-KLEI → VFam</a><a href="../../klei/from-fam/index.html">VFam → V-KLEI</a><h2>Ambient maps</h2><a href="../../base/from-klei/index.html">V-KLEI → VBase</a><a href="../../fam/from-base/index.html">VBase → VFam</a><h2>Syntax and semantics</h2><a href="../../reference/klei/index.html">V-KLEI reference</a><a href="../../reference/base/index.html" aria-current="page">VBase reference</a><a href="../../reference/fam/index.html">VFam reference</a><h2>Background</h2><a href="../../background/index.html">Idempotents as types</a><a href="../../klei/guide/index.html">Haskell implementation</a></nav></details></div>
+<main id="main"><h1>VBase · syntax and semantics</h1><span class="category">Copow(<i>Vect</i><sub>ℚ</sub><sup>op</sup>)</span><p class="intro">A copower assigns one vector space to all its points. An arrow computes a new point and a linear map back to the input space.</p>
+<div class="page-actions"><a class="doc-link" href="../../base/index.html">Open playground</a>
+<a class="doc-link" href="../../base/guide/index.html">Haskell implementation</a></div>
+<article class="reference"><div class="ref-article"><nav class="ref-contents" aria-label="On this page"><a href="#types">Types and terms</a><a href="#example">Run a function</a><a href="#functions">The function type</a><a href="#syntax">Syntax and evaluation</a><a href="#forms">The other playground modes</a></nav><section id="types"><h2>Types and terms</h2><p>A ground type denotes a constant family <span class="ref-math">(X,V)</span>. The first entry gives the set of points and the second gives the vector space shared by all those points. For example <code>type Sensor = (Bool,Q[2]);</code> has two points, with the same plane available at each. With <code>type Count = (Bool,Zero);</code> the points are again Boolean and the chosen space is zero.</p><p>An arrow from (X,V) to (Y,W) consists of a function <i>f</i> on points and, at each input <i>x</i>, a linear map in the opposite direction.</p><div class="ref-formula">f : X → Y, &emsp; L<sub>x</sub> : W → V.</div><p>As a result, an arrow can double a vector at one point and discard it at another even though the underlying vector space is the same. The identity fixes every point and every vector. If the next arrow has linear map M at f(x), the composite acts by L<sub>x</sub> ∘ M.</p></section><section id="example"><h2>Run a function</h2><figure class="ref-sample"><figcaption>Simply typed terms</figcaption><pre><code>type Line = (Q, Q);
+arrow times(p : Line * Line) : Line =
+  fst(p)*snd(p) | w =&gt; (snd(p)*w, fst(p)*w);
+arrow scale : Line -&gt; Line -&gt; Line = curry(times);
+
+eval scale(7)(3);
+scale(7)(3; 2);
+scale(7; calls [2 =&gt; 3, 5 =&gt; -1]);</code></pre></figure><p class="ref-action"><a href="../../base/index.html#edit=type+Line+%3D+%28Q%2C+Q%29%3B%0Aarrow+times%28p+%3A+Line+%2A+Line%29+%3A+Line+%3D%0A++fst%28p%29%2Asnd%28p%29+%7C+w+%3D%3E+%28snd%28p%29%2Aw%2C+fst%28p%29%2Aw%29%3B%0Aarrow+scale+%3A+Line+-%3E+Line+-%3E+Line+%3D+curry%28times%29%3B%0A%0Aeval+scale%287%29%283%29%3B%0Ascale%287%29%283%3B+2%29%3B%0Ascale%287%3B+calls+%5B2+%3D%3E+3%2C+5+%3D%3E+-1%5D%29%3B&amp;mode=veen-typed">Open this example in the playground</a></p><figure class="ref-sample"><figcaption>Result</figcaption><pre><code>21
+value = 21; linear = 14
+value = &lt;function&gt;; linear = 1</code></pre></figure><p>Fixing the first argument of multiplication at 7 gives a function. Applied at 3 it returns 21. Supplying the seed 2 to that application gives 7 · 2 = 14 for the remaining argument. The last query is about the <em>captured</em> argument. Its two calls contribute 2 · 3 + 5 · (−1) = 1.</p></section><section id="functions"><h2>The function type</h2><p>For A = (X,V) and B = (Y,W), a point of <code>A -> B</code> is a whole ambient arrow <i>h</i>. Its space is an indexed direct sum.</p><div class="ref-formula">points(Bᴬ) = Copow(Vect<sub>ℚ</sub><sup>op</sup>)(A,B), &emsp; space(Bᴬ) = ⨁<sub>x∈X</sub> W.</div><p>A vector in this sum has finite support, even when <i>X</i> is infinite. The notation <code>calls [x =&gt; w]</code> inserts the weight <i>w</i> in the summand labelled by <i>x</i>. If <i>h</i> at <i>x</i> returns (y,L), evaluation returns <i>y</i> and sends <i>w</i> to the pair (ι<sub>x</sub>w,Lw). This accounts for both the contribution to the function and the contribution to its argument.</p></section><section id="syntax"><h2>Syntax and evaluation</h2><div class="ref-table"><table><thead><tr><th scope="col">Syntax</th><th scope="col">Denotation or observation</th></tr></thead><tbody><tr><td><code>type A = (X,V);</code></td><td>Declare the common space once. Point carriers include <code>Bool</code>, <code>Q</code>, <code>Unit</code>, coordinate tuples and tagged point data.</td></tr><tr><td><code>A * B    A -&gt; B    One</code></td><td>Product, function type and terminal type. The product uses the direct sum of the two vector spaces. Arrows associate to the right.</td></tr><tr><td><code>arrow f(x : A) : B = t | w =&gt; s;</code></td><td>Give the point and the linear action explicitly. A matrix clause such as <code>| [[2,3]]</code> has one row per input-space coordinate and one column per output-space coordinate.</td></tr><tr><td><code>arrow h : A -&gt; C = g . f;</code></td><td>Compose two typed maps. <code>identity[A]</code>, <code>pair(f,g)</code>, <code>curry(f)</code> and <code>evalMap[A,B]</code> build structural maps.</td></tr><tr><td><code>typeof f;  eval f(x);  f(x; w);</code></td><td>Observe the function type, the output point, or the point and the result of applying its linear map.</td></tr></tbody></table></div><p>The checker checks both clauses and both alternatives of a conditional. <code>w</code> can be scaled by a coefficient depending on <code>x</code>. Using <code>w*w</code> as its linear action fails the linearity check. At run time the evaluator demands point values as needed, shares local bindings and follows the selected conditional branch. Function values are closures. <code>eval</code> need not force their linear action.</p></section><section id="forms"><h2>The other playground modes</h2><p>Choose <strong>Simply typed terms</strong> for the program above. The same category has two smaller textual presentations. The finite table mode gives a finite set of point labels, one dimension for the whole object and a matrix for each branch of an arrow. Its checker verifies coverage and matrix shape. The rational mode gives a symbolic point expression and one scalar coefficient on a common line.</p><figure class="ref-sample"><figcaption>Rational indices</figcaption><pre><code>object Line = Q * Q;
+arrow square : Line -&gt; Line = x*x | 2*x;
+square(3; [2]);</code></pre></figure><p class="ref-action"><a href="../../base/index.html#edit=object+Line+%3D+Q+%2A+Q%3B%0Aarrow+square+%3A+Line+-%3E+Line+%3D+x%2Ax+%7C+2%2Ax%3B%0Asquare%283%3B+%5B2%5D%29%3B&amp;mode=copower-q">Open this example in the playground</a></p><figure class="ref-sample"><figcaption>Result</figcaption><pre><code>point = 9, vector = [12]</code></pre></figure><p>In the simply typed grammar a tagged carrier such as <code>Bool + Unit</code> can occupy the first slot of one pair. The categorical coproduct of arbitrary objects is available in V-KLEI, where the tag selects a projector.</p></section></div></article>
+<footer class="project-links"><a href="../../../../klei-ad/studio/">KarCHAD</a><a href="../../runtime/NOTICE.txt">Runtime licences and relinking</a></footer></main></div>
+<script>(()=>{const menu=document.querySelector('.studio-menu');const narrow=window.matchMedia('(max-width: 760px)');const size=()=>{menu.open=!narrow.matches};size();narrow.addEventListener('change',size)})()</script>
+</body></html>

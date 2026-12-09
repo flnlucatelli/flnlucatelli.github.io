@@ -39,3 +39,35 @@
 .repo-link:hover { text-decoration:underline; text-underline-offset:.2em; }
 .studio-related { margin:2rem 0 3rem; line-height:1.75; }
 @media (max-width:43rem) { .repo-link {font-size:.78rem;} }
+
+.reader-body h2 { margin:0 0 .8rem; font-size:clamp(1.45rem,2.35vw,1.85rem); line-height:1.2; letter-spacing:-.025em; }
+.guide .reference { margin-top:1.2rem; border-top:0; }
+.guide .reference h1 { margin:.6rem 0 1.4rem; font-family:var(--serif); line-height:1.15; font-weight:500; color:#202e54; }
+.reader-nav .full-reference { margin-top:.5rem; color:var(--blue-dark); font-weight:600; }
+.reader-body .run-example { margin-top:.85rem; font-weight:570; font-size:.94rem; }
+.reader-body .operations { margin:1rem 0; }
+.operations div { grid-template-columns:10.4rem minmax(0,1fr); }
+.reader-body .sample { font-size:1rem; }
+.reader-body .sample code { overflow-wrap:normal; }
+.reader-body :is(h2,h3) code { font-size:.82em; }
+.reader-body section:target :is(h2,h3), .reader-body :is(h2,h3):target, .operations div:target dt { color:var(--blue-dark); }
+.keyword-links, .studio-related { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem 1.3rem; padding:1.1rem 0; border-top:1px solid var(--line); font-size:.9rem; }
+.keyword-links a, .studio-related a { color:#354969; text-underline-offset:.2em; text-decoration-color:#bcc7d7; }
+.keyword-links a:hover, .studio-related a:hover { color:var(--blue); text-decoration-color:currentColor; }
+.keyword-links code { font:500 .9rem var(--mono); }
+.keyword-links a:first-child { font-weight:650; color:#223965; }
+.keyword-links { margin-top:.75rem; }
+.background { margin-top:2rem; }
+.studio-related { margin-top:.5rem; }
+@media (max-width:43rem) {
+  .keyword-links, .studio-related { gap:.4rem 1rem; }
+  .keyword-links { margin-top:.4rem; }
+  .project-menu { gap:.8rem; }
+  .operations div { grid-template-columns:minmax(0,1fr); gap:.25rem; }
+  .reader-body .sample { font-size:.95rem; }
+}
+@media (max-width:22rem) {
+  .signature span { display:none; }
+  .masthead-inner { gap:.35rem; }
+  .keyword-links a:first-child { flex-basis:100%; }
+}

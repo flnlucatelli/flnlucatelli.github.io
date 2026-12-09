@@ -1,0 +1,8 @@
+V-KLEI studio — browser runtime
+SHA-256: 04bc5f1332d19e1123812a2f48a5ea56669e26e5e665b12384602813185d0ed5
+
+This interpreter was compiled with the GHC/WASI toolchain. It statically links GNU MP 6.3.0 under the GNU Lesser General Public License, version 3 or later.
+
+Open relink.zip in this same directory for the application object files, the complete GNU MP sources and patches used by this toolchain, the library licence texts, and the instructions and scripts for rebuilding this executable with a modified GNU MP. On the website, replace NOTICE.txt at the end of this address with relink.zip to download it. In a local copy both files are adjacent.
+
+Recipients may modify the parts of this executable provided by the GNU MP Library, recombine or relink the supplied application object files with a modified compatible GNU MP, and reverse engineer the executable to debug such modifications. The licence for GNU MP is in licences/gmp-COPYING.LESSERv3.txt together with licences/gmp-COPYINGv3.txt in the archive. The other runtime libraries retain their own notices, also in licences/.
