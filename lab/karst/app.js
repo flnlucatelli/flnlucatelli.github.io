@@ -16,7 +16,7 @@ const filename = byId("filename");
 const note = byId("example-note");
 const position = byId("position");
 const panel = byId("output-panel");
-const keywords = new Set("type arrow map value eval typeof let in if then else case of assume split as fold calls zero id true false".split(" "));
+const keywords = new Set("type arrow value eval typeof let in if then else case of assume split as fold calls zero id true false".split(" "));
 const types = new Set("Q Unit Void Bool Zero Calls Empty One".split(" "));
 const primitives = new Set("identity ambient project embed first second fst snd curry pair cases left right leftMap rightMap projectMap embedMap global terminal initial const evalMap decide dist compose absurd sin cos tanh sigmoid softplus relu abs square lt vadd vsub vscale sum mean dot mse softmax".split(" "));
 const tokens = /--[^\n]*|[A-Za-z_][A-Za-z_0-9']*|\d+(?:\/\d+|\.\d+)?|->|=>|[=|*:;+\-→⇒×∘]/g;
@@ -24,7 +24,8 @@ const drafts = new Map();
 const debounceMs = 380;
 const startupTimeout = 45000;
 const runTimeout = 15000;
-let current = examples[0];
+const sharedExample = new URLSearchParams(location.search).get("example");
+let current = examples.find(example => example.id === sharedExample) || examples[0];
 let sequence = 0;
 let worker = null;
 let ready = false;
@@ -163,7 +164,7 @@ function startWorker() {
       const stderr = data.stderr || "";
       const join = stdout && stderr && !stdout.endsWith("\n") ? "\n" : "";
       const text = (stdout + join + stderr).replace(/\n$/, "");
-      output.textContent = text || (data.ok ? "No observations. Add an eval or a map query." : "Evaluation failed.");
+      output.textContent = text || (data.ok ? "No observations. Add an eval or a seeded call." : "Evaluation failed.");
       state(data.ok ? "success" : "error", data.ok ? "Evaluated" : "Program error");
     };
     instance.onerror = event => {

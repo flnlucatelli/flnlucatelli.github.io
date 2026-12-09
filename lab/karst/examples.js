@@ -5,7 +5,7 @@ export const examples = [
     title: "A scalar map",
     file: "square.tgt",
     note: "Change the point or the linear argument in the last line to see how each contributes.",
-    source: `-- A point and its linear action.
+    source: `-- The second clause is the chosen reverse action for squaring.
 type Line = (Q, Q, id);
 
 arrow sq(x : Line) : Line =
@@ -22,7 +22,7 @@ sq(3; 2);`
     source: `type A = (Q, Q, id);
 type B = (Unit, Q[2], id);
 
-map keep : A + B -> A + B = identity[A + B];
+arrow keep : A + B -> A + B = identity[A + B];
 
 keep(left(3); (1,(4,5)));
 keep(right(()); (1,(4,5)));`
@@ -37,7 +37,7 @@ arrow p(x : Host) : Host =
   x | w => (fst(w) + snd(w), zero);
 
 type Image = split p;
-map i : Image -> Image = identity[Image];
+arrow i : Image -> Image = identity[Image];
 
 i((); (4,5));`
   },
@@ -49,7 +49,7 @@ i((); (4,5));`
     source: `type Line = (Q, Q, id);
 arrow mul(p : Line * Line) : Line =
   fst(p)*snd(p) | w => (snd(p)*w, fst(p)*w);
-map scale : Line -> (Line -> Line) = curry(mul);
+arrow scale : Line -> (Line -> Line) = curry(mul);
 
 eval scale(7)(3);
 scale(7; calls [2 => 3, 5 => -1]);`
@@ -72,7 +72,7 @@ eval loss((1,2));`
     id: "mix",
     title: "An arrow between two triples",
     file: "mix.tgt",
-    note: "Inspect the separate choices of point carrier and linear space at each end of the arrow.",
+    note: "The point increases by one. The second coordinate of an incoming weight counts twice.",
     source: `type Line = (Q, Q, id);
 type Probe = (Q, Q[2], id);
 

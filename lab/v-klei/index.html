@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8f9fc"><meta name="description" content="A playground for the vectorial Karoubi language with explicit idempotents."><title>V-KLEI · KLEI</title><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="license" href="runtime/NOTICE.txt"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css"><script type="module" src="app.js"></script></head><body><a class="skip" href="#editor">Skip to the editor</a><header class="masthead"><div class="wrap masthead-inner"><div class="signature"><img src="mark.svg" width="30" height="30" alt=""><span>KLEI</span></div><nav class="project-menu" aria-label="Project"><a class="guide-link" href="syntax/">Syntax and semantics</a><a class="repo-link" href="https://github.com/flnlucatelli/KLEI">GitHub</a></nav></div></header><main class="wrap"><section class="intro" aria-labelledby="title"><div class="intro-copy"><h1 id="title">V-KLEI</h1><p class="expansion">Vectorial Karoubi Language with Explicit Idempotents</p><p class="intro-blurb">I am exploring what one can express by making an idempotent part of a type. Here a point travels forwards, and a rational vector travels backwards. The programmer chooses what that vector means.</p></div>      <figure class="map-figure" aria-label="An arrow from (X,V) to (Y,W) sends points from X to Y by f, and at x sends vectors from W to V by L sub x.">
+        <div class="diagram" aria-hidden="true">
+          <span class="diagram-caption">Points</span><i>X</i><span class="edge"><b>f</b></span><i>Y</i>
+          <span class="diagram-caption">Linear spaces</span><i>V</i><span class="edge reversed"><b>L<sub>x</sub></b></span><i>W</i>
+        </div>
+      </figure>
+    </section>
+
+    <section class="playground" aria-labelledby="playground-title">
+      <div class="section-head">
+        <h2 id="playground-title">Playground</h2>
+        <p>Runs locally in your browser</p>
+      </div>
+      <div id="workspace" class="workspace">
+        <div class="toolbar">
+          <div class="select-group">
+            <label for="example">Example</label>
+            <span class="select-wrap"><select id="example" aria-describedby="example-note"><option value="">Loading examples…</option></select></span>
+          </div>
+          <div class="run-group">
+            <label class="live-label"><input id="live" type="checkbox" checked><span class="switch" aria-hidden="true"></span><span>Live</span></label>
+            <button id="stop" class="stop" type="button" hidden>Stop</button>
+            <button id="run" class="run" type="button" title="Run program (Ctrl+Enter or Command+Enter)"><span class="play-glyph" aria-hidden="true"></span> Run</button>
+          </div>
+        </div>
+        <div class="panels">
+          <section class="editor-panel" aria-labelledby="program-title">
+            <div class="panel-head">
+              <h3 id="program-title"><span class="code-glyph" aria-hidden="true">&lt;/&gt;</span> Program</h3>
+              <span id="filename" class="filename">square.tgt</span>
+            </div>
+            <div class="code-frame">
+              <pre id="gutter" class="gutter" aria-hidden="true"></pre>
+              <div class="code-surface">
+                <pre id="highlight" class="source-text" aria-hidden="true"></pre>
+                <textarea id="editor" class="source-text" aria-label="V-KLEI program" aria-describedby="editor-tip" aria-keyshortcuts="Control+Enter Meta+Enter" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea>
+              </div>
+            </div>
+            <div class="panel-foot editor-foot">
+              <div class="edit-actions">
+                <button id="copy" class="quiet" type="button" title="Copy the program"><span class="copy-icon" aria-hidden="true"></span><span class="control-label">Copy</span></button>
+                <button id="reset" class="quiet" type="button" title="Restore this example"><span class="reset-icon" aria-hidden="true">↺</span><span>Reset</span></button>
+              </div>
+              <span id="position" class="position"></span>
+            </div>
+          </section>
+          <section id="output-panel" class="output-panel" aria-labelledby="output-title">
+            <div class="panel-head">
+              <h3 id="output-title"><span class="terminal-glyph" aria-hidden="true">›_</span> Output</h3>
+              <span id="run-status" class="status" role="status" aria-live="polite">Loading interpreter…</span>
+            </div>
+            <pre id="output" tabindex="0" aria-label="Interpreter output"></pre>
+          </section>
+        </div>
+      </div>
+      <div class="under-editor">
+        <p id="example-note"></p>
+        <p id="editor-tip"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> to run</p>
+      </div>
+      <noscript><p class="fallback">Enable JavaScript to load the interpreter and run a program.</p></noscript>
+    </section>
+
+<section id="background" class="background"><h2>Where this comes from</h2><p>In joint work with Diogo Simm and Matthijs Vákár we use idempotent completion to give a simply typed interpretation of reverse-mode AD with variants. Splitting the idempotents recovers the family interpretation. I wanted to see what the target language would look like if one could simply write the idempotents into its types. V-KLEI is the rational vector-space instance of that experiment.</p><p><a href="https://arxiv.org/abs/2607.14453">Simply Typed Reverse-Mode AD with Variants: Denotational Correctness via Idempotent Completion</a></p><p>The studio also contains the ambient language VBase, the family language VFam and the translations between them. <a href="./studio/">Open the V-KLEI studio</a> · <a href="https://github.com/flnlucatelli/KLEI">KLEI on GitHub</a></p><p>KarCHAD supplies the backwards action from a choice of primitive derivative rules. A variant makes the distinction visible, since the tag selects the summand that receives the incoming vector. <a href="../klei-ad/">Open KarCHAD</a> · <a href="https://github.com/flnlucatelli/Kar-AD">Kar-AD on GitHub</a></p></section><section id="reference" class="reference" aria-labelledby="reference-title"><h2 id="reference-title">Syntax and semantics</h2><div class="reader-grid"><nav class="reader-nav" aria-label="On this page"><a href="#first-arrow">An arrow</a><a href="#objects">Types and idempotents</a><a href="#arrows">Writing and composing arrows</a><a href="#splitting">Splitting an existing idempotent</a><a href="#type-formers">Products, sums and functions</a><a href="#evaluation">Evaluation and observations</a><a href="#assume">What assume records</a></nav><div class="reader-body"><section id="first-arrow"><h3>A point and a backwards action</h3>
+<p>Suppose that an instrument reports a single reading and that two channels can register an interest in that reading. I want a query from the second channel to count twice as much as a query from the first. I can put this convention directly into an arrow.</p>
+<pre class="sample"><code>type Line = (Q, Q, id);
+type Probe = (Q, Q[2], id);
+
+arrow mix(x : Line) : Probe =
+  x + 1 | w =&gt; fst(w) + 2*snd(w);
+
+eval mix(3);
+mix(3; (4,5));</code></pre>
+<p>The first clause gives the reading <code>4</code>. The second takes the incoming pair <code>(4,5)</code> and returns <code>14</code>. Both clauses belong to the same morphism. The choice of weights comes from the interpretation of the channels. Differentiating the point computation would give no such convention.</p>
+<a data-example="mix" href="?example=mix#playground-title">Open the two-channel example</a></section><section id="objects"><h3>Types and idempotents</h3><p>I write a type as <span class="math">(X, V, e)</span>. Here <i>X</i> is a set of points, <i>V</i> is a rational vector space, and <i>e</i> is an idempotent on this copower. Choosing <code>Q</code> for the points still leaves both <i>V</i> and <i>e</i> to be specified. The built-in projector <code>id</code> is available at every carrier.</p>
+<pre class="sample"><code>type Gate = (Bool, Q, b =&gt; b | w =&gt; if b then w else zero);
+arrow gateId : Gate -&gt; Gate = identity[Gate];
+gateId(false; 7);
+gateId(true; 7);</code></pre>
+<p>The projector fixes both Boolean points. At <code>false</code> its image is the zero space. At <code>true</code> its image is the whole rational line. Accordingly, the two calls to the identity return <code>0</code> and <code>7</code> as their linear results.</p></section><section id="arrows"><h3>Writing and composing arrows</h3><p>An <code>arrow</code> declaration accepts a point parameter and two clauses, as in <code>mix</code>, or a type and an expression built from existing arrows, as in <code>gateId</code>. The bar separates the point computation from the backwards linear action. The interpreter checks the types of both clauses and linearity in the incoming vector. Coefficients may depend on the input point.</p>
+<p>For a primitive with ambient clauses <i>k</i>, source idempotent <i>e</i> and target idempotent <i>d</i>, the implementation constructs <span class="math">h = d ∘ k ∘ e</span>. Then <span class="math">h ∘ e = h = d ∘ h</span> by idempotence. At an object with projector <i>e</i>, the identity arrow is <i>e</i> itself.</p>
+<pre class="sample"><code>arrow enter(b : Gate) : Gate = b | w =&gt; 2*w;
+arrow leave(b : Gate) : Gate = b | w =&gt; 3*w;
+arrow trip : Gate -&gt; Gate = leave . enter;</code></pre>
+<p>The point travels through <code>enter</code> and then <code>leave</code>. An incoming vector travels through their linear actions in reverse order. Thus <code>trip(true; 1);</code> gives linear result <code>6</code>, and <code>trip(false; 1);</code> gives <code>0</code>.</p></section><section id="splitting"><h3>Splitting an existing idempotent</h3><p>For an idempotent <code>p : A -&gt; A</code>, <code>type B = split p;</code> gives a name to its splitting. The expression <code>projectMap[B]</code> has type <code>A -&gt; B</code>, and <code>embedMap[B]</code> has type <code>B -&gt; A</code>. If we call them <i>r</i> and <i>i</i>, then <span class="math">r ∘ i = id<sub>B</sub></span> and <span class="math">i ∘ r = p</span>. The projector example takes <i>(u, v)</i> to <i>(u + v, 0)</i>, so that the identity on the splitting sends the ambient coordinates <code>(4,5)</code> to <code>(9,0)</code>.</p><a data-example="projector" href="?example=projector#playground-title">Open the projector example</a></section><section id="type-formers"><h3>Products, sums and functions</h3><dl class="syntax-list">
+<div><dt><code>Q[n]</code></dt><dd>A tuple of <i>n</i> rationals, available in the point and the linear slots of a declaration.</dd></div>
+<div><dt><code>A * B</code></dt><dd>Take a pair of points and the direct sum of the two vector spaces. The product projector applies the two projectors componentwise.</dd></div>
+<div><dt><code>A + B</code></dt><dd>A point is tagged <code>left(x)</code> or <code>right(y)</code>. The tag selects the summand whose own projector acts on the point and its vector component. The other vector component is set to zero. <a data-example="coproduct" href="?example=coproduct#playground-title">Open the coproduct example</a>.</dd></div>
+<div><dt><code>A -&gt; B</code></dt><dd>A function point contains its point computation and linear action. A linear input at the function type is represented by a finite sum of weighted calls, as in <code>calls [2 =&gt; 3, 5 =&gt; -1]</code>. <a data-example="calls" href="?example=calls#playground-title">Open the function example</a>.</dd></div></dl></section><section id="evaluation"><h3>Evaluation and observations</h3><p>Declarations are checked in order. Point expressions are evaluated on demand. A local point binding shares its result, and a conditional evaluates its selected branch after both branches have been type-checked. Each run of the playground reads the whole program into a fresh environment.</p>
+<p><code>typeof f;</code> gives the type of the arrow <code>f</code>. The query <code>eval f(x);</code> asks for the output point. The query <code>f(x; w);</code> also supplies a vector in the space at that output and returns its image in the space at the input.</p></section><section id="assume"><h3>What assume records</h3><p>A programmed projector must satisfy <span class="math">e ∘ e = e</span>. The checker can enumerate finite point carriers and compare the two linear actions on a finite basis when one is available. If it finds a counterexample, the declaration fails.</p><p>For a separately proved idempotent beyond this check, I can write <code>type Image = assume split p;</code>. In a triple the corresponding form is <code>type Image = (Q, Q[2], assume x =&gt; x | w =&gt; (fst(w)+snd(w),zero));</code>. Here the obligation is the identity <span class="math">(u + v + 0, 0) = (u + v, 0)</span> for every rational point. The clauses still undergo type checking. Ordinary <code>arrow</code> declarations need no assumption about absorption, since composition with the two endpoint projectors already ensures it.</p></section></div></div></section></main></body></html>
