@@ -1,6 +1,6 @@
 # Maintaining the language editions
 
-The root HTML pages are the canonical English sources. The ten pages listed in
+The root HTML pages are the canonical English sources. The pages listed in
 `pages.json` have Dutch, French, German, Italian and European Portuguese editions.
 Publication titles, proper names and source documents retain their original wording.
 Detailed teaching and event archives remain at their existing URLs.
@@ -68,3 +68,9 @@ pages include a small overview link; Research ends with a discreet contextual
 link below the publication sections, independent of the publication filters.
 There is no standalone overview link beneath the homepage degree information.
 These links and their wording are maintained in all five translation catalogs.
+
+The Lab index and the three abstracts follow the same language selection as the
+homepage. The studios and their technical references remain in English. When
+adding a project, register the English abstract in `pages.json` and use paths
+from the site root for links and assets. Mark program text and bibliographic
+titles with `translate="no"` so that they survive the build verbatim.

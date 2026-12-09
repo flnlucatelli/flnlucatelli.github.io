@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 82" fill="none" stroke="#11675f" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 46C50 46 57 12 112 12" stroke="#11675f" stroke-width="1.5" opacity="1"/>
+<path d="M14 46C50 46 57 17.7 112 17.7" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
+<path d="M14 46C50 46 57 23.4 112 23.4" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
+<path d="M14 46C50 46 57 29.1 112 29.1" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
+<path d="M14 46C50 46 57 34.8 112 34.8" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
+<path d="M14 46C50 46 57 40.5 112 40.5" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
+<path d="M14 46C50 46 57 46.2 112 46.2" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
+<path d="M14 46C50 46 57 51.9 112 51.9" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
+<path d="M14 46C50 46 57 57.6 112 57.6" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
+<path d="M14 46C50 46 57 63.3 112 63.3" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
+<path d="M14 46C50 46 57 69 112 69" stroke="#11675f" stroke-width="1.5" opacity="1"/>
+<path d="M14 46H51M112 12H92" stroke="#16384d" stroke-width="1.2"/>
+<path d="M105.79 8.77L112 12 105.79 15.23" stroke="#11675f" stroke-width="1.65"/>
+<path d="M105.79 65.77L112 69 105.79 72.23" stroke="#11675f" stroke-width="1.65"/>
+<circle cx="14" cy="46" r="3.8" fill="#aa4e2c" stroke="#aa4e2c" stroke-width="1.45"/>
+<circle cx="112" cy="12" r="3.2" fill="#f8f8f4" stroke="#11675f" stroke-width="1.45"/>
+<circle cx="112" cy="69" r="3.2" fill="#f8f8f4" stroke="#11675f" stroke-width="1.45"/>
+
+</svg>

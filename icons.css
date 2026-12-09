@@ -49,3 +49,5 @@ body > .nav .link-icon { margin-inline-end: 6px; }
   .link-icon { display: none; }
   .directory-item { grid-template-columns: minmax(0, 1fr) 12px; }
 }
+
+.out-arrow { display: inline-block; vertical-align: -.1em; flex: none; }

@@ -12,7 +12,7 @@ PAGES = json.loads((ROOT/'i18n/pages.json').read_text())
 
 def norm(text): return ' '.join(str(text).split())
 def eligible(node):
-    return not (isinstance(node,(Comment,Doctype)) or node.find_parent(['script','style','svg']) or node.parent.name in ('script','style','svg') or node.find_parent(class_=['pub-title-line','pub-authors','authors']) or (node.parent.name=='em' and node.find_parent(class_='venue')))
+    return not (isinstance(node,(Comment,Doctype)) or node.find_parent(attrs={"translate":"no"}) or node.find_parent(['script','style','svg']) or node.parent.name in ('script','style','svg') or node.find_parent(class_=['pub-title-line','pub-authors','authors']) or (node.parent.name=='em' and node.find_parent(class_='venue')))
 def strings(soup):
     for node in soup.find_all(string=True):
         value=norm(node)
@@ -103,7 +103,10 @@ def main():
         add_chrome(soup,name,'en',{});(ROOT/name).write_text(str(soup)+'\n')
     for code,catalog in catalogs.items():
         (ROOT/code).mkdir(exist_ok=True)
-        for name in PAGES:(ROOT/code/name).write_text(localize(name,code,catalog))
+        for name in PAGES:
+            target=ROOT/code/name
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_text(localize(name,code,catalog))
     hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in PAGES}
     (ROOT/'i18n/source-hashes.json').write_text(json.dumps(hashes,indent=2)+'\n')
     print(f'Built {len(PAGES)*len(catalogs)} translated pages; {len(PAGES)} canonical English pages retained.')
