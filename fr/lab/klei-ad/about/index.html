@@ -5,13 +5,14 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>KarCHAD · Lab · Fernando Lucatelli Nunes</title>
-<meta content="Que doit faire une transformation en mode inverse de la branche du programme qui n’a pas été empruntée ?" name="description"/>
+<meta content="J’implémente ici la différentiation automatique en mode inverse sous la forme d’une transformation de programmes." name="description"/>
 <meta content="#152f43" name="theme-color"/>
 <link href="/favicon.svg" rel="icon"/>
 <link href="/home.css" rel="stylesheet"/>
 <link href="/icons.css" rel="stylesheet"/>
 <link href="/lab/lab.css" rel="stylesheet"/>
-<script defer="" src="/lab/return.js"></script><link href="/languages.css" rel="stylesheet"/><script src="/languages.js"></script><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" rel="canonical"/><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" hreflang="en" rel="alternate"/><link href="https://flnlucatelli.github.io/nl/lab/klei-ad/about/index.html" hreflang="nl" rel="alternate"/><link href="https://flnlucatelli.github.io/fr/lab/klei-ad/about/index.html" hreflang="fr" rel="alternate"/><link href="https://flnlucatelli.github.io/de/lab/klei-ad/about/index.html" hreflang="de" rel="alternate"/><link href="https://flnlucatelli.github.io/it/lab/klei-ad/about/index.html" hreflang="it" rel="alternate"/><link href="https://flnlucatelli.github.io/pt/lab/klei-ad/about/index.html" hreflang="pt" rel="alternate"/><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" hreflang="x-default" rel="alternate"/></head>
+<script defer="" src="/lab/return.js"></script>
+<link href="/languages.css" rel="stylesheet"/><script src="/languages.js"></script><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" rel="canonical"/><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" hreflang="en" rel="alternate"/><link href="https://flnlucatelli.github.io/nl/lab/klei-ad/about/index.html" hreflang="nl" rel="alternate"/><link href="https://flnlucatelli.github.io/fr/lab/klei-ad/about/index.html" hreflang="fr" rel="alternate"/><link href="https://flnlucatelli.github.io/de/lab/klei-ad/about/index.html" hreflang="de" rel="alternate"/><link href="https://flnlucatelli.github.io/it/lab/klei-ad/about/index.html" hreflang="it" rel="alternate"/><link href="https://flnlucatelli.github.io/pt/lab/klei-ad/about/index.html" hreflang="pt" rel="alternate"/><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" hreflang="x-default" rel="alternate"/></head>
 <body class="lab-page">
 <a class="skip-link" href="#content">Aller au contenu principal</a>
 <header class="topbar">
@@ -32,24 +33,31 @@
 </div>
 </header><div class="language-tools"><details class="language-menu"><summary><svg aria-hidden="true" height="13" viewbox="0 0 20 20" width="13"><circle cx="10" cy="10" fill="none" r="7.4" stroke="currentColor"></circle><ellipse cx="10" cy="10" fill="none" rx="3.3" ry="7.4" stroke="currentColor"></ellipse><path d="M3 7h14M3 13h14" fill="none" stroke="currentColor"></path></svg>Langues · Français</summary><ul class="language-options"><li><a data-language="en" href="/lab/klei-ad/about/index.html" hreflang="en" lang="en">English</a></li><li><a data-language="nl" href="/nl/lab/klei-ad/about/index.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a aria-current="true" data-language="fr" href="/fr/lab/klei-ad/about/index.html" hreflang="fr" lang="fr">Français</a></li><li><a data-language="de" href="/de/lab/klei-ad/about/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a data-language="it" href="/it/lab/klei-ad/about/index.html" hreflang="it" lang="it">Italiano</a></li><li><a data-language="pt" href="/pt/lab/klei-ad/about/index.html" hreflang="pt" lang="pt">Português</a></li></ul></details></div>
 <main class="lab-content" id="content">
-<a class="all-projects" href="/fr/lab/index.html"><svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg>Toutes les implémentations</a>
-<article class="abstract">
+<nav aria-label="Parcours dans le Lab" class="lab-path"><ol><li><a href="/fr/lab/index.html">Lab</a></li><li><a href="/fr/lab/transformations/index.html">Transformations de programmes</a></li></ol></nav><article class="abstract">
 <header class="abstract-heading">
 <div>
+<p class="rubric">DA en mode inverse</p>
 <h1 translate="no">KarCHAD</h1>
-<p class="lab-lead">Que doit faire une transformation en mode inverse de la branche du programme qui n’a pas été empruntée ?</p>
+<p class="lab-lead">J’implémente ici la différentiation automatique en mode inverse sous la forme d’une transformation de programmes.</p>
 </div>
-<img alt="" class="emblem" height="164" src="/lab/figures/a.svg" width="256"/>
-</header>
-<section class="abstract-text">
+<img alt="" class="emblem" height="168" src="/lab/figures/a.svg" width="256"/>
+</header><section class="abstract-text">
 <h2 class="rubric">Résumé</h2>
-<div><p>Considérons une fonction qui, si on lui donne un nombre, l’élève au carré et, si on lui donne un couple de nombres, en fait le produit. Quel est alors le type du résultat de la rétropropagation d’une dérivée ?</p><p>Pour m’amuser un peu avec cette question, j’ai écrit Sprig, un petit langage simplement typé avec des produits, des types variants et des fonctions. KarCHAD traduit un programme Sprig en un programme que l’on peut lire, modifier et exécuter en V-KLEI ou en P-KLEI.</p><p>Un détail mérite d’être souligné. Si une variable apparaît deux fois, il se peut que l’on ait à additionner deux contributions. On effectue cette addition dans les espaces vectoriels. C’est seulement ensuite, pour P-KLEI, que l’on considère l’application linéaire obtenue comme une application pointée, en prenant zéro pour point distingué.</p>
+<div><p>Le langage source, Sprig, comporte des produits, des types variants et des types fonctionnels. KarCHAD donne deux traductions d’un même programme, une dans chacun des deux langages KLEI. <a class="citation" href="/fr/lab/references/index.html#variants">[1]</a> <a class="citation" href="/fr/lab/references/index.html#chad">[3]</a></p>
+<p>Un détail de la seconde traduction a son importance. Si une variable apparaît deux fois, on additionne ses deux contributions dans l’espace vectoriel avant de considérer l’application linéaire obtenue comme une application d’ensembles pointés.</p>
+<div class="lab-actions">
 <a class="enter" href="/lab/klei-ad/studio/" hreflang="en">Ouvrir le studio<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
-</div></section>
-<section class="calculation">
-<div><h2>Un nombre ou un couple</h2>
-<p>Pour le couple (4, 5), on obtient 20. En rétropropageant 1, on obtient (5, 4) dans la composante de la somme correspondant à la branche empruntée. Dans l’espace vectoriel commun, la réponse est (0, (5, 4)). Le premier zéro correspond à la branche que l’on n’a pas empruntée.</p>
-<div class="try"><a class="run" href="/lab/klei-ad/studio/to-v/" hreflang="en">Essayer la traduction vers V-KLEI<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a><a class="run" href="/lab/klei-ad/studio/to-p/" hreflang="en">Essayer la traduction vers P-KLEI<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a></div>
+<a class="more" href="https://github.com/flnlucatelli/Kar-AD">Code source sur GitHub<svg aria-hidden="true" class="go" height="16" viewbox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+<a class="more" href="/fr/lab/references/index.html">Références</a>
+</div></div></section><section class="target-options">
+<h2 class="rubric">Traduire l’exemple</h2>
+<div class="targets">
+<a class="run target" href="/lab/klei-ad/studio/to-v/" hreflang="en"><strong>De Sprig à V-KLEI</strong><span>L’application qui va en sens inverse est linéaire.</span><svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
+<a class="run target" href="/lab/klei-ad/studio/to-p/" hreflang="en"><strong>De Sprig à P-KLEI</strong><span>Cette même application préserve le point distingué, à savoir zéro.</span><svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
+</div>
+</section><section class="calculation">
+<div><h2>Un nombre ou un couple</h2><p>Pour le couple (4, 5), le programme renvoie 20. En rétropropageant 1, on obtient (0, (5, 4)). Le zéro correspond à la branche que l’on n’a pas empruntée.</p>
+<a class="run" href="/lab/klei-ad/studio/source/" hreflang="en">Exécuter le programme source<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
 <small>Les studios et leur documentation sont en anglais.</small></div>
 <pre dir="ltr" tabindex="0" translate="no"><code>type Reading = Q + (Q * Q);
 def cost(v : Reading) : Q =
@@ -59,13 +67,7 @@ def cost(v : Reading) : Q =
 
 eval cost(left(3));
 eval cost(right((4,5)));</code></pre>
-</section>
-</article>
-<section class="lab-reference">
-<h2>Point de départ</h2>
-<div><p>Ces expériences ont pour point de départ un travail que j’ai mené avec Diogo Simm et Matthijs Vákár sur la différentiation automatique en mode inverse en présence de types variants.</p>
-<a class="paper-title" href="https://arxiv.org/abs/2607.14453" lang="en" translate="no">Simply Typed Reverse-Mode AD with Variants: Denotational Correctness via Idempotent Completion</a></div>
-</section>
+</section></article>
 </main>
 <p class="translation-origin"><a href="/lab/klei-ad/about/index.html" hreflang="en">Lire la version originale en anglais</a></p><footer class="footer">
 <div class="footer-inner">

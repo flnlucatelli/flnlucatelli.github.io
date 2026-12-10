@@ -1,20 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 82" fill="none" stroke="#11675f" stroke-linecap="round" stroke-linejoin="round">
-<path d="M14 46C50 46 57 12 112 12" stroke="#11675f" stroke-width="1.5" opacity="1"/>
-<path d="M14 46C50 46 57 17.7 112 17.7" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
-<path d="M14 46C50 46 57 23.4 112 23.4" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
-<path d="M14 46C50 46 57 29.1 112 29.1" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
-<path d="M14 46C50 46 57 34.8 112 34.8" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
-<path d="M14 46C50 46 57 40.5 112 40.5" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
-<path d="M14 46C50 46 57 46.2 112 46.2" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
-<path d="M14 46C50 46 57 51.9 112 51.9" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
-<path d="M14 46C50 46 57 57.6 112 57.6" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
-<path d="M14 46C50 46 57 63.3 112 63.3" stroke="#11675f" stroke-width="0.85" opacity="0.48"/>
-<path d="M14 46C50 46 57 69 112 69" stroke="#11675f" stroke-width="1.5" opacity="1"/>
-<path d="M14 46H51M112 12H92" stroke="#16384d" stroke-width="1.2"/>
-<path d="M105.79 8.77L112 12 105.79 15.23" stroke="#11675f" stroke-width="1.65"/>
-<path d="M105.79 65.77L112 69 105.79 72.23" stroke="#11675f" stroke-width="1.65"/>
-<circle cx="14" cy="46" r="3.8" fill="#aa4e2c" stroke="#aa4e2c" stroke-width="1.45"/>
-<circle cx="112" cy="12" r="3.2" fill="#f8f8f4" stroke="#11675f" stroke-width="1.45"/>
-<circle cx="112" cy="69" r="3.2" fill="#f8f8f4" stroke="#11675f" stroke-width="1.45"/>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 106" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-6 49.2L15.6 103.2" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M12 42L33.6 96" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M30 34.8L51.6 88.8" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M48 27.6L69.6 81.6" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M66 20.4L87.6 74.4" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M84 13.2L105.6 67.2" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M102 6L123.6 60" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M15.6 103.2L123.6 60" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M12 94.2L120 51" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M8.4 85.2L116.4 42" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M4.8 76.2L112.8 33" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M1.2 67.2L109.2 24" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M-2.4 58.2L105.6 15" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M-6 49.2L102 6" stroke="#94acae" stroke-width="0.7" opacity=".56"/>
+<path d="M12 94.2L147 40.2" stroke="#176b68" stroke-width="1.45"/>
+<path d="M30 87L84 13.2 102 58.2Z" stroke="#176b68" stroke-width="0.7" fill="#dbece8" fill-opacity=".72"/>
+<path d="M30 87L84 13.2" stroke="#18384f" stroke-width="2"/>
+<path d="M77.72 16.3L84 13.2 82.94 20.12" stroke="#18384f" stroke-width="2"/>
+<path d="M30 87L102 58.2" stroke="#176b68" stroke-width="2.4"/>
+<path d="M95.03 57.5L102 58.2 97.44 63.51" stroke="#176b68" stroke-width="2.4"/>
+<path d="M84 13.2L102 58.2" stroke="#a24e2d" stroke-width="1.6" stroke-dasharray="3.5 3.5"/>
+<path d="M95 61L92.2 54 99.2 51.2" stroke="#a24e2d" stroke-width="1.1"/>
+<circle cx="30" cy="87" r="2.6" fill="#18384f" stroke="#18384f" stroke-width="1.6"/>
+<circle cx="84" cy="13.2" r="2.6" fill="#18384f" stroke="#18384f" stroke-width="1.6"/>
+<circle cx="102" cy="58.2" r="3.05" fill="#a24e2d" stroke="#a24e2d" stroke-width="1.6"/>
+<text x="94" y="13" text-anchor="middle" fill="#18384f" font-size="13" font-style="italic" font-family="Georgia, Times New Roman, serif">v</text>
+<text x="111" y="73" text-anchor="middle" fill="#176b68" font-size="13" font-style="italic" font-family="Georgia, Times New Roman, serif">e(v)</text>
 </svg>

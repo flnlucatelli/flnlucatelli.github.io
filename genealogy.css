@@ -1,7 +1,6 @@
 .genealogy-page .genealogy-kicker { margin: 0 0 13px; color: var(--teal); font: 650 11px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
 .genealogy-page .genealogy-intro { margin-bottom: 28px !important; }
 .genealogy-page .genealogy-intro h2 { margin-bottom: 18px !important; }
-.genealogy-page .genealogy-lead { max-width: 68ch; margin: 0 0 23px; color: var(--text); font: 20px/1.6 var(--serif); }
 .genealogy-page .genealogy-links { display: flex; align-items: center; flex-wrap: wrap; gap: 13px 24px; font: 600 13.5px/1.5 var(--sans); }
 .genealogy-page .genealogy-links a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .genealogy-page .genealogy-links a:hover { text-decoration: underline; }
@@ -28,7 +27,6 @@
 .genealogy-caption p { margin: 0; color: var(--muted); }
 .genealogy-caption a { font-weight: 600; }
 .genealogy-page .genealogy-nearest { margin-bottom: 24px !important; }
-.genealogy-page .genealogy-nearest h3 { margin: 0 0 17px !important; font-size: 23px !important; font-weight: 500 !important; }
 .genealogy-supervisors { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; }
 .genealogy-supervisors > div { padding: 15px 0 0; border-top: 1px solid #d9dfdf; }
 .genealogy-page .genealogy-field { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; color: var(--teal); font: 650 11px/1.5 var(--sans); text-transform: uppercase; letter-spacing: .07em; }
@@ -41,7 +39,7 @@
 .genealogy-page .genealogy-credit { max-width: 78ch; margin: 28px 0 0; color: var(--muted); font: 15px/1.7 var(--sans); }
 .genealogy-panel:fullscreen { display: flex; flex-direction: column; width: 100%; height: 100%; border: 0; border-radius: 0; margin: 0 !important; }
 .genealogy-panel:fullscreen .genealogy-viewport { height: auto; flex: 1; }
-@media (max-width: 600px) { .genealogy-supervisors { grid-template-columns: 1fr; gap: 24px; } .genealogy-toolbar { gap: 8px; padding: 9px; } .genealogy-presets button { padding: 6px 9px; font-size: 14px; } .genealogy-tools button { width: 36px; } .genealogy-zoom { min-width: 35px; } .genealogy-tools .genealogy-expand { margin-left: 2px; } .genealogy-page .genealogy-lead { font-size: 18px; } }
+@media (max-width: 600px) { .genealogy-supervisors { grid-template-columns: 1fr; gap: 24px; } .genealogy-toolbar { gap: 8px; padding: 9px; } .genealogy-presets button { padding: 6px 9px; font-size: 14px; } .genealogy-tools button { width: 36px; } .genealogy-zoom { min-width: 35px; } .genealogy-tools .genealogy-expand { margin-left: 2px; } }
 @media print { .genealogy-toolbar { display: none !important; } .genealogy-panel.is-interactive .genealogy-viewport { height: auto; } .genealogy-panel.is-interactive .genealogy-chart { position: static; width: 100%; height: auto; transform: none !important; } .genealogy-caption { display: none; } }
 @media (prefers-reduced-motion: reduce) { .genealogy-toolbar button { transition: none; } }
 

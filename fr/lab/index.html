@@ -5,13 +5,14 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Lab · Fernando Lucatelli Nunes</title>
-<meta content="Quelques idées de sémantique des langages de programmation et de différentiation automatique mises en œuvre à petite échelle." name="description"/>
+<meta content="Quelques petites implémentations qui illustrent ce que j’entends par une solution guidée par la sémantique." name="description"/>
 <meta content="#152f43" name="theme-color"/>
 <link href="/favicon.svg" rel="icon"/>
 <link href="/home.css" rel="stylesheet"/>
 <link href="/icons.css" rel="stylesheet"/>
 <link href="/lab/lab.css" rel="stylesheet"/>
-<script defer="" src="/lab/return.js"></script><link href="/languages.css" rel="stylesheet"/><script src="/languages.js"></script><link href="https://flnlucatelli.github.io/lab/index.html" rel="canonical"/><link href="https://flnlucatelli.github.io/lab/index.html" hreflang="en" rel="alternate"/><link href="https://flnlucatelli.github.io/nl/lab/index.html" hreflang="nl" rel="alternate"/><link href="https://flnlucatelli.github.io/fr/lab/index.html" hreflang="fr" rel="alternate"/><link href="https://flnlucatelli.github.io/de/lab/index.html" hreflang="de" rel="alternate"/><link href="https://flnlucatelli.github.io/it/lab/index.html" hreflang="it" rel="alternate"/><link href="https://flnlucatelli.github.io/pt/lab/index.html" hreflang="pt" rel="alternate"/><link href="https://flnlucatelli.github.io/lab/index.html" hreflang="x-default" rel="alternate"/></head>
+<script defer="" src="/lab/return.js"></script>
+<link href="/languages.css" rel="stylesheet"/><script src="/languages.js"></script><link href="https://flnlucatelli.github.io/lab/index.html" rel="canonical"/><link href="https://flnlucatelli.github.io/lab/index.html" hreflang="en" rel="alternate"/><link href="https://flnlucatelli.github.io/nl/lab/index.html" hreflang="nl" rel="alternate"/><link href="https://flnlucatelli.github.io/fr/lab/index.html" hreflang="fr" rel="alternate"/><link href="https://flnlucatelli.github.io/de/lab/index.html" hreflang="de" rel="alternate"/><link href="https://flnlucatelli.github.io/it/lab/index.html" hreflang="it" rel="alternate"/><link href="https://flnlucatelli.github.io/pt/lab/index.html" hreflang="pt" rel="alternate"/><link href="https://flnlucatelli.github.io/lab/index.html" hreflang="x-default" rel="alternate"/></head>
 <body class="lab-page">
 <a class="skip-link" href="#content">Aller au contenu principal</a>
 <header class="topbar">
@@ -32,42 +33,26 @@
 </div>
 </header><div class="language-tools"><details class="language-menu"><summary><svg aria-hidden="true" height="13" viewbox="0 0 20 20" width="13"><circle cx="10" cy="10" fill="none" r="7.4" stroke="currentColor"></circle><ellipse cx="10" cy="10" fill="none" rx="3.3" ry="7.4" stroke="currentColor"></ellipse><path d="M3 7h14M3 13h14" fill="none" stroke="currentColor"></path></svg>Langues · Français</summary><ul class="language-options"><li><a data-language="en" href="/lab/index.html" hreflang="en" lang="en">English</a></li><li><a data-language="nl" href="/nl/lab/index.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a aria-current="true" data-language="fr" href="/fr/lab/index.html" hreflang="fr" lang="fr">Français</a></li><li><a data-language="de" href="/de/lab/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a data-language="it" href="/it/lab/index.html" hreflang="it" lang="it">Italiano</a></li><li><a data-language="pt" href="/pt/lab/index.html" hreflang="pt" lang="pt">Português</a></li></ul></details></div>
 <main class="lab-content" id="content">
-<div class="lab-intro">
+<header class="lab-intro">
 <div><h1>Lab</h1>
-<p class="lab-lead">Il m’arrive de programmer quelque chose pour le plaisir. Le plus souvent, c’est quelque chose que je pensais avoir assez bien compris sur le papier.</p>
-<p>Les langages que je présente ici sont délibérément petits. Je voulais voir jusqu’où l’on pouvait aller en inscrivant directement la sémantique dans le système de types, et ce que l’on gagnerait à le faire dans un langage plus riche.</p></div>
-<img alt="" class="plate" height="300" src="/lab/figures/splitting.svg" width="420"/>
-</div>
-<section class="projects-list">
-<h2 class="rubric">Implémentations</h2>
+<p class="lab-lead">Il m’arrive de programmer quelque chose pour le plaisir.</p><p class="lab-detail">J’ai réuni ici quelques-unes de ces implémentations pour illustrer ce que j’entends par une solution guidée par la sémantique.</p></div>
+<img alt="En haut, un programme et sa traduction. En bas, leurs dénotations respectives. Les deux chemins donnent le même résultat." class="plate" height="274" src="/lab/figures/semantics.svg" width="424"/>
+</header>
+<section class="projects-list"><h2 class="rubric">Implémentations</h2>
 <ol>
-<li><a class="project" href="/fr/lab/v-klei/about/index.html">
-<span aria-hidden="true" class="serial">01</span>
-<img alt="" class="mini" height="82" src="/lab/figures/v.svg" width="128"/>
-<div class="project-name"><h3 translate="no">V-KLEI</h3><small>Espaces vectoriels</small></div>
+<li><a class="project topic" href="/fr/lab/backpropagation/index.html">
+<span aria-hidden="true" class="serial">01</span><img alt="" class="mini" height="106" src="/lab/figures/backwards.svg" width="160"/>
+<div class="project-name"><h3>Rétropropagation</h3></div>
 <p>On peut rétropropager des dérivées. Que peut-on rétropropager d’autre ?</p>
-<span class="read">Résumé <svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></span>
+<span class="read"><svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></span>
 </a></li>
-<li><a class="project" href="/fr/lab/p-klei/about/index.html">
-<span aria-hidden="true" class="serial">02</span>
-<img alt="" class="mini" height="82" src="/lab/figures/p.svg" width="128"/>
-<div class="project-name"><h3 translate="no">P-KLEI</h3><small>Ensembles pointés</small></div>
-<p>Un écran m’affiche une mesure. Puis-je lui demander quel capteur je viens d’interroger ?</p>
-<span class="read">Résumé <svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></span>
-</a></li>
-<li><a class="project" href="/fr/lab/klei-ad/about/index.html">
-<span aria-hidden="true" class="serial">03</span>
-<img alt="" class="mini" height="82" src="/lab/figures/a.svg" width="128"/>
-<div class="project-name"><h3 translate="no">KarCHAD</h3><small>Différentiation automatique</small></div>
-<p>Que doit faire une transformation en mode inverse de la branche du programme qui n’a pas été empruntée ?</p>
-<span class="read">Résumé <svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></span>
+<li><a class="project topic" href="/fr/lab/transformations/index.html">
+<span aria-hidden="true" class="serial">02</span><img alt="" class="mini" height="106" src="/lab/figures/transformation.svg" width="160"/>
+<div class="project-name"><h3>Transformations de programmes</h3></div>
+<p>Comment passer d’une construction sur les dénotations des programmes à une transformation des programmes eux-mêmes ?</p>
+<span class="read"><svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></span>
 </a></li>
 </ol></section>
-<section class="lab-reference">
-<h2>Point de départ</h2>
-<div><p>Ces expériences ont pour point de départ un travail que j’ai mené avec Diogo Simm et Matthijs Vákár sur la différentiation automatique en mode inverse en présence de types variants.</p>
-<a class="paper-title" href="https://arxiv.org/abs/2607.14453" lang="en" translate="no">Simply Typed Reverse-Mode AD with Variants: Denotational Correctness via Idempotent Completion</a></div>
-</section>
 </main>
 <p class="translation-origin"><a href="/lab/index.html" hreflang="en">Lire la version originale en anglais</a></p><footer class="footer">
 <div class="footer-inner">

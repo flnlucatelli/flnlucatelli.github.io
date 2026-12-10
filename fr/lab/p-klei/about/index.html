@@ -5,13 +5,14 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>P-KLEI · Lab · Fernando Lucatelli Nunes</title>
-<meta content="Un écran m’affiche une mesure. Puis-je lui demander quel capteur je viens d’interroger ?" name="description"/>
+<meta content="Pour obtenir cette mesure, ai-je interrogé un capteur et, si oui, lequel ?" name="description"/>
 <meta content="#152f43" name="theme-color"/>
 <link href="/favicon.svg" rel="icon"/>
 <link href="/home.css" rel="stylesheet"/>
 <link href="/icons.css" rel="stylesheet"/>
 <link href="/lab/lab.css" rel="stylesheet"/>
-<script defer="" src="/lab/return.js"></script><link href="/languages.css" rel="stylesheet"/><script src="/languages.js"></script><link href="https://flnlucatelli.github.io/lab/p-klei/about/index.html" rel="canonical"/><link href="https://flnlucatelli.github.io/lab/p-klei/about/index.html" hreflang="en" rel="alternate"/><link href="https://flnlucatelli.github.io/nl/lab/p-klei/about/index.html" hreflang="nl" rel="alternate"/><link href="https://flnlucatelli.github.io/fr/lab/p-klei/about/index.html" hreflang="fr" rel="alternate"/><link href="https://flnlucatelli.github.io/de/lab/p-klei/about/index.html" hreflang="de" rel="alternate"/><link href="https://flnlucatelli.github.io/it/lab/p-klei/about/index.html" hreflang="it" rel="alternate"/><link href="https://flnlucatelli.github.io/pt/lab/p-klei/about/index.html" hreflang="pt" rel="alternate"/><link href="https://flnlucatelli.github.io/lab/p-klei/about/index.html" hreflang="x-default" rel="alternate"/></head>
+<script defer="" src="/lab/return.js"></script>
+<link href="/languages.css" rel="stylesheet"/><script src="/languages.js"></script><link href="https://flnlucatelli.github.io/lab/p-klei/about/index.html" rel="canonical"/><link href="https://flnlucatelli.github.io/lab/p-klei/about/index.html" hreflang="en" rel="alternate"/><link href="https://flnlucatelli.github.io/nl/lab/p-klei/about/index.html" hreflang="nl" rel="alternate"/><link href="https://flnlucatelli.github.io/fr/lab/p-klei/about/index.html" hreflang="fr" rel="alternate"/><link href="https://flnlucatelli.github.io/de/lab/p-klei/about/index.html" hreflang="de" rel="alternate"/><link href="https://flnlucatelli.github.io/it/lab/p-klei/about/index.html" hreflang="it" rel="alternate"/><link href="https://flnlucatelli.github.io/pt/lab/p-klei/about/index.html" hreflang="pt" rel="alternate"/><link href="https://flnlucatelli.github.io/lab/p-klei/about/index.html" hreflang="x-default" rel="alternate"/></head>
 <body class="lab-page">
 <a class="skip-link" href="#content">Aller au contenu principal</a>
 <header class="topbar">
@@ -32,24 +33,25 @@
 </div>
 </header><div class="language-tools"><details class="language-menu"><summary><svg aria-hidden="true" height="13" viewbox="0 0 20 20" width="13"><circle cx="10" cy="10" fill="none" r="7.4" stroke="currentColor"></circle><ellipse cx="10" cy="10" fill="none" rx="3.3" ry="7.4" stroke="currentColor"></ellipse><path d="M3 7h14M3 13h14" fill="none" stroke="currentColor"></path></svg>Langues · Français</summary><ul class="language-options"><li><a data-language="en" href="/lab/p-klei/about/index.html" hreflang="en" lang="en">English</a></li><li><a data-language="nl" href="/nl/lab/p-klei/about/index.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a aria-current="true" data-language="fr" href="/fr/lab/p-klei/about/index.html" hreflang="fr" lang="fr">Français</a></li><li><a data-language="de" href="/de/lab/p-klei/about/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a data-language="it" href="/it/lab/p-klei/about/index.html" hreflang="it" lang="it">Italiano</a></li><li><a data-language="pt" href="/pt/lab/p-klei/about/index.html" hreflang="pt" lang="pt">Português</a></li></ul></details></div>
 <main class="lab-content" id="content">
-<a class="all-projects" href="/fr/lab/index.html"><svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg>Toutes les implémentations</a>
-<article class="abstract">
+<nav aria-label="Parcours dans le Lab" class="lab-path"><ol><li><a href="/fr/lab/index.html">Lab</a></li><li><a href="/fr/lab/backpropagation/index.html">Rétropropagation</a></li></ol></nav><article class="abstract">
 <header class="abstract-heading">
 <div>
+<p class="rubric">Le cas cartésien</p>
 <h1 translate="no">P-KLEI</h1>
-<p class="lab-lead">Un écran m’affiche une mesure. Puis-je lui demander quel capteur je viens d’interroger ?</p>
+<p class="lab-lead">Pour obtenir cette mesure, ai-je interrogé un capteur et, si oui, lequel ?</p>
 </div>
-<img alt="" class="emblem" height="164" src="/lab/figures/p.svg" width="256"/>
-</header>
-<section class="abstract-text">
+<img alt="" class="emblem" height="168" src="/lab/figures/p.svg" width="256"/>
+</header><section class="abstract-text">
 <h2 class="rubric">Résumé</h2>
-<div><p>Supposons que j’obtienne deux fois de suite exactement la même mesure. La première fois, j’interroge un capteur. La seconde, je me contente de lire la valeur en mémoire cache. Quel capteur ai-je interrogé la seconde fois ?</p><p>Dans P-KLEI, je remplace les espaces vectoriels de V-KLEI par des ensembles pointés. Je peux alors faire remonter une question. Le point distingué me permet tout naturellement de dire que, cette fois-ci, je n’ai interrogé aucun capteur.</p><p>L’exemple est peut-être plus intéressant si l’on regarde la flèche proposée. C’est tout à fait délibérément que j’ai inscrit le même capteur sur les deux lignes. C’est l’idempotent qui figure dans le type des mesures qui fait la distinction.</p>
+<div><p>En P-KLEI, je remplace les espaces vectoriels par des ensembles pointés. Une flèche envoie un point dans un sens et fait remonter une requête dans l’autre, en préservant le point distingué.</p>
+<p>Je peux obtenir exactement la même mesure en interrogeant un capteur ou en lisant une valeur en mémoire cache. Dans ce dernier cas, la réponse à ma question est le point distingué. Cette fois-ci, je n’ai interrogé aucun capteur. <a class="citation" href="/fr/lab/references/index.html#vina">[2]</a></p>
+<div class="lab-actions">
 <a class="enter" href="/lab/p-klei/studio/" hreflang="en">Ouvrir le studio<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
-</div></section>
-<section class="calculation">
-<div><h2>Deux fois la même mesure</h2>
-<p>Les deux appels renvoient le point « shown ». En remontant, la question « origin » donne « sensor » dans le premier cas et le point distingué « * » dans le second.</p>
-<div class="try"><a class="run" href="/lab/p-klei/studio/point/#program=type+Reading+%3D+%5Bfresh%2C+cached%5D+%2A+%5Bsensor%5D+split+%7B%0A++fresh++-%3E+fresh++%5Bsensor%5D%3B%0A++cached+-%3E+cached+%5B%2A%5D%3B%0A%7D%3B%0Atype+Display+%3D+%5Bshown%5D+%2A+%5Borigin%5D%3B%0A%0Aarrow+display+%3A+Reading+-%3E+Display+%3D+project+%7B%0A++fresh++-%3E+shown+%5Bsensor%5D%3B%0A++cached+-%3E+shown+%5Bsensor%5D%3B%0A%7D%3B%0A%0Arun+display%28fresh%3B+origin%29%3B%0Arun+display%28cached%3B+origin%29%3B%0A" hreflang="en">Exécuter l’exemple<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a></div>
+<a class="more" href="https://github.com/flnlucatelli/POINT">Code source sur GitHub<svg aria-hidden="true" class="go" height="16" viewbox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+<a class="more" href="/fr/lab/references/index.html">Références</a>
+</div></div></section><section class="calculation">
+<div><h2>Deux fois la même mesure</h2><p>J’ai délibérément inscrit le même capteur sur les deux lignes. C’est l’idempotent qui figure dans le type des mesures qui envoie la requête « origin » sur * lorsque la mesure provient du cache.</p>
+<a class="run" href="/lab/p-klei/studio/point/#program=type+Reading+%3D+%5Bfresh%2C+cached%5D+%2A+%5Bsensor%5D+split+%7B%0A++fresh++-%3E+fresh++%5Bsensor%5D%3B%0A++cached+-%3E+cached+%5B%2A%5D%3B%0A%7D%3B%0Atype+Display+%3D+%5Bshown%5D+%2A+%5Borigin%5D%3B%0A%0Aarrow+display+%3A+Reading+-%3E+Display+%3D+project+%7B%0A++fresh++-%3E+shown+%5Bsensor%5D%3B%0A++cached+-%3E+shown+%5Bsensor%5D%3B%0A%7D%3B%0A%0Arun+display%28fresh%3B+origin%29%3B%0Arun+display%28cached%3B+origin%29%3B%0A" hreflang="en">Exécuter l’exemple<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
 <small>Les studios et leur documentation sont en anglais.</small></div>
 <pre dir="ltr" tabindex="0" translate="no"><code>type Reading = [fresh, cached] * [sensor] split {
   fresh  -&gt; fresh  [sensor];
@@ -64,13 +66,7 @@ arrow display : Reading -&gt; Display = project {
 
 run display(fresh; origin);
 run display(cached; origin);</code></pre>
-</section>
-</article>
-<section class="lab-reference">
-<h2>Point de départ</h2>
-<div><p>Ces expériences ont pour point de départ un travail que j’ai mené avec Diogo Simm et Matthijs Vákár sur la différentiation automatique en mode inverse en présence de types variants.</p>
-<a class="paper-title" href="https://arxiv.org/abs/2607.14453" lang="en" translate="no">Simply Typed Reverse-Mode AD with Variants: Denotational Correctness via Idempotent Completion</a></div>
-</section>
+</section></article>
 </main>
 <p class="translation-origin"><a href="/lab/p-klei/about/index.html" hreflang="en">Lire la version originale en anglais</a></p><footer class="footer">
 <div class="footer-inner">

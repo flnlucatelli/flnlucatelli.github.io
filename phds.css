@@ -21,8 +21,7 @@
 .doctoral-facts { display: grid; gap: 4px; margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2e5df; }
 .doctoral-facts p { display: grid; grid-template-columns: minmax(89px, 22%) minmax(0, 1fr); gap: 14px; margin: 0; color: #54656e; font: 13px/1.56 var(--sans); }
 .doctoral-fact-label { color: #556a74; }
-.doctoral-epigraph { margin: 18px 0; color: #47665f; font: italic 19px/1.4 var(--serif); max-width: 560px; }
-.doctoral-link { display: flex; align-items: center; gap: 9px; margin-top: auto; color: var(--teal); font: 650 13px/1.6 var(--sans); }
+.doctoral-link { display: flex; align-items: center; gap: 9px; margin-top: auto; padding-top: 16px; color: var(--teal); font: 650 13px/1.6 var(--sans); }
 .doctoral-link > span { font-size: 18px; transition: transform .2s ease; }
 .doctoral-card:hover .doctoral-link > span { transform: translate(2px,-2px); }
 .doctoral-genealogy { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; margin: 31px 0 0; color: var(--muted); font: 13px/1.6 var(--sans); }
@@ -42,7 +41,6 @@
   .doctoral-copy { padding: 21px; }
   .doctoral-page .doctoral-card h3 { font-size: 27px !important; }
   .doctoral-facts p { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 10px; }
-  .doctoral-epigraph { font-size: 18px; }
   .doctoral-genealogy { justify-content: flex-start; }
 }
 @media (max-width: 380px) {

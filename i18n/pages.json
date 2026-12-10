@@ -12,5 +12,8 @@
   "lab/index.html",
   "lab/v-klei/about/index.html",
   "lab/p-klei/about/index.html",
-  "lab/klei-ad/about/index.html"
+  "lab/klei-ad/about/index.html",
+  "lab/backpropagation/index.html",
+  "lab/transformations/index.html",
+  "lab/references/index.html"
 ]

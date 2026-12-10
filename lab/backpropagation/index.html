@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Backpropagation · Lab · Fernando Lucatelli Nunes</title>
+<meta content="One can backpropagate derivatives. What else can one backpropagate?" name="description"/>
+<meta content="#152f43" name="theme-color"/>
+<link href="/favicon.svg" rel="icon"/>
+<link href="/home.css" rel="stylesheet"/>
+<link href="/icons.css" rel="stylesheet"/>
+<link href="/lab/lab.css" rel="stylesheet"/>
+<script defer="" src="/lab/return.js"></script>
+<link href="https://flnlucatelli.github.io/lab/backpropagation/index.html" rel="canonical"/><link href="https://flnlucatelli.github.io/lab/backpropagation/index.html" hreflang="en" rel="alternate"/><link href="https://flnlucatelli.github.io/nl/lab/backpropagation/index.html" hreflang="nl" rel="alternate"/><link href="https://flnlucatelli.github.io/fr/lab/backpropagation/index.html" hreflang="fr" rel="alternate"/><link href="https://flnlucatelli.github.io/de/lab/backpropagation/index.html" hreflang="de" rel="alternate"/><link href="https://flnlucatelli.github.io/it/lab/backpropagation/index.html" hreflang="it" rel="alternate"/><link href="https://flnlucatelli.github.io/pt/lab/backpropagation/index.html" hreflang="pt" rel="alternate"/><link href="https://flnlucatelli.github.io/lab/backpropagation/index.html" hreflang="x-default" rel="alternate"/><link href="/languages.css" rel="stylesheet"/><script src="/languages.js"></script></head>
+<body class="lab-page">
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="topbar">
+<div class="topbar-inner">
+<a aria-label="Fernando Lucatelli Nunes, home" class="brand" href="/index.html">
+<span class="brand-mark">FLN</span>
+<span>Fernando Lucatelli Nunes</span>
+</a>
+<nav aria-label="Primary navigation" class="primary-nav">
+<a href="/Research.html"><svg aria-hidden="true" class="link-icon" focusable="false" height="15" width="15"><use href="/icons.svg#book"></use></svg>Research</a>
+<a href="/Some_projects.html"><svg aria-hidden="true" class="link-icon" focusable="false" height="15" width="15"><use href="/icons.svg#network"></use></svg>Projects</a>
+<a aria-current="page" href="/lab/index.html"><svg aria-hidden="true" class="link-icon" focusable="false" height="15" width="15"><use href="/icons.svg#lab"></use></svg>Lab</a>
+<a href="/students.html"><svg aria-hidden="true" class="link-icon" focusable="false" height="15" width="15"><use href="/icons.svg#cap"></use></svg>Ph.D. students</a>
+<a href="/Talks.html"><svg aria-hidden="true" class="link-icon" focusable="false" height="15" width="15"><use href="/icons.svg#presentation"></use></svg>Talks</a>
+<a href="/Academic_Positions.html"><svg aria-hidden="true" class="link-icon" focusable="false" height="15" width="15"><use href="/icons.svg#institution"></use></svg>Positions</a>
+<a class="contact-link protected-email" data-domain="gmail.com" data-local="fernandolucatellinunes" href="/Further_Information.html#contact"><svg aria-hidden="true" class="link-icon" focusable="false" height="15" width="15"><use href="/icons.svg#mail"></use></svg>Contact</a>
+</nav>
+</div>
+</header><div class="language-tools"><details class="language-menu"><summary><svg aria-hidden="true" height="13" viewbox="0 0 20 20" width="13"><circle cx="10" cy="10" fill="none" r="7.4" stroke="currentColor"></circle><ellipse cx="10" cy="10" fill="none" rx="3.3" ry="7.4" stroke="currentColor"></ellipse><path d="M3 7h14M3 13h14" fill="none" stroke="currentColor"></path></svg>Languages · English</summary><ul class="language-options"><li><a aria-current="true" data-language="en" href="/lab/backpropagation/index.html" hreflang="en" lang="en">English</a></li><li><a data-language="nl" href="/nl/lab/backpropagation/index.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a data-language="fr" href="/fr/lab/backpropagation/index.html" hreflang="fr" lang="fr">Français</a></li><li><a data-language="de" href="/de/lab/backpropagation/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a data-language="it" href="/it/lab/backpropagation/index.html" hreflang="it" lang="it">Italiano</a></li><li><a data-language="pt" href="/pt/lab/backpropagation/index.html" hreflang="pt" lang="pt">Português</a></li></ul></details></div>
+<main class="lab-content" id="content">
+<nav aria-label="Path through the Lab" class="lab-path"><ol><li><a href="/lab/index.html">Lab</a></li></ol></nav><header class="branch-intro">
+<h1>Backpropagation</h1>
+<div><p class="lab-lead">One can backpropagate derivatives. What else can one backpropagate?</p>
+<p class="lab-detail">Which part of the input gave rise to a given output? This question, for instance, can itself be propagated backwards. <a class="citation" href="/lab/references/index.html#vina">[2]</a></p>
+<p class="lab-detail">Here are two prototypes of target languages for this sort of calculation. In both, an idempotent is part of the type. What varies is the structure I require of the maps going backwards. <a class="citation" href="/lab/references/index.html#variants">[1]</a></p></div>
+</header><section class="projects-list"><h2 class="rubric">Target languages</h2>
+<ol>
+<li><a class="project" href="/lab/v-klei/about/index.html">
+<img alt="" class="mini" height="106" src="/lab/figures/v.svg" width="160"/>
+<div class="project-name"><h3><span translate="no">V-KLEI</span></h3><small>The linear case</small></div>
+<p>I send a vector back by a linear map. The map may depend on the input.</p>
+<span class="read"><svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></span>
+</a></li>
+<li><a class="project" href="/lab/p-klei/about/index.html">
+<img alt="" class="mini" height="106" src="/lab/figures/p.svg" width="160"/>
+<div class="project-name"><h3><span translate="no">P-KLEI</span></h3><small>The cartesian case</small></div>
+<p>I send a query back by a map of pointed sets. The distinguished point allows for an empty answer.</p>
+<span class="read"><svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></span>
+</a></li>
+</ol></section>
+</main>
+<footer class="footer">
+<div class="footer-inner">
+<div><strong>Fernando Lucatelli Nunes</strong></div>
+<nav aria-label="Footer navigation">
+<a href="/Research.html">Research</a>
+<a href="/Further_Information.html">Further information</a>
+<a class="protected-email" data-domain="gmail.com" data-local="fernandolucatellinunes" href="/Further_Information.html#contact">Contact</a>
+</nav>
+</div>
+</footer>
+<script>
+  document.querySelectorAll(".protected-email").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+          event.preventDefault();
+          window.location.href = "mailto:" + link.dataset.local + "@" + link.dataset.domain;
+      });
+  });
+  </script>
+</body>
+</html>
+

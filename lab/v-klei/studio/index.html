@@ -187,12 +187,14 @@ main > .direction {margin-top:.6rem}
   .ref-article .ref-sample pre { white-space:pre-wrap; overflow-wrap:anywhere }
 }
 .ref-article .ref-action { margin: -.1rem 0 1rem; font-size:.94rem; font-weight:600 }
-</style><script defer src="/lab/return.js"></script></head>
+.studio-figure{display:none}
+@media(min-width:1060px){.studio-figure{display:block;float:right;width:clamp(148px,15vw,218px);height:auto;margin:0 3% 1rem 2rem}}
+</style><script defer src="/lab/return.js"></script><link rel="license" href="./runtime/NOTICE.txt"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="headerwrap"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true">k</span>V-KLEI studio</a><a class="repo" href="klei/">V-KLEI playground</a></div></header>
 <div class="shell"><div class="sidebar"><details class="studio-menu" open><summary>Studio navigation</summary><nav aria-label="Studio pages"><a href="/lab/v-klei/about/index.html" class="lab-return">← Lab</a><a href="./index.html" aria-current="page">Studio overview</a><h2>Languages</h2><a href="./klei/index.html">V-KLEI</a><a href="./base/index.html">VBase</a><a href="./fam/index.html">VFam</a><h2>Equivalence</h2><a href="./fam/from-klei/index.html">V-KLEI → VFam</a><a href="./klei/from-fam/index.html">VFam → V-KLEI</a><h2>Ambient maps</h2><a href="./base/from-klei/index.html">V-KLEI → VBase</a><a href="./fam/from-base/index.html">VBase → VFam</a><h2>Syntax and semantics</h2><a href="./reference/klei/index.html">V-KLEI reference</a><a href="./reference/base/index.html">VBase reference</a><a href="./reference/fam/index.html">VFam reference</a><h2>Background</h2><a href="./background/index.html">Idempotents as types</a><a href="./klei/guide/index.html">Haskell implementation</a></nav></details></div>
-<main id="main"><h1>V-KLEI</h1><p class="intro lead">Vectorial Karoubi Language with Explicit Idempotents</p>
-<p class="project-lead">I wanted to see what happens if an idempotent can be written down as part of a type. This is the vectorial half of KLEI, a small project I built for the pleasure of trying the idea out. Its starting point is my work with Diogo Simm and Matthijs Vákár on reverse-mode AD with variants.</p>
+<main id="main"><img class="studio-figure" src="/lab/figures/v.svg" alt="" width="160" height="106"/><h1>V-KLEI</h1><p class="intro lead">Vectorial Karoubi Language with Explicit Idempotents</p>
+<p class="project-lead">I wanted to see what happens if an idempotent can be written down as part of a type. The construction arose in my work with Diogo Simm and Matthijs Vákár on reverse-mode AD with variants <a class="lab-reference-link" href="/lab/references/index.html#variants">[1]</a>.</p>
 <div class="page-actions"><a class="doc-link" href="./klei/index.html">Open V-KLEI</a><a class="doc-link" href="./reference/klei/index.html">Syntax and semantics</a></div>
 <section class="language-section" aria-label="Language playgrounds"><div class="language-grid"><section class="language-card"><h3>V-KLEI</h3><span class="category">Kar(Copow(<i>Vect</i><sub>ℚ</sub><sup>op</sup>))</span>
 <p>A type chooses its points, a vector space and an idempotent. At each fixed point, the projector selects a subspace.</p><div class="card-links"><a href="./klei/index.html" aria-label="V-KLEI playground">Playground</a>
@@ -201,7 +203,8 @@ main > .direction {margin-top:.6rem}
 <a href="./reference/base/index.html" aria-label="VBase syntax and semantics">Syntax and semantics</a></div></section><section class="language-card"><h3>VFam</h3><span class="category">Fam(<i>Vect</i><sub>ℚ</sub><sup>op</sup>)</span>
 <p>A type assigns a vector space to each index. Different indices may have fibres of different dimensions.</p><div class="card-links"><a href="./fam/index.html" aria-label="VFam playground">Playground</a>
 <a href="./reference/fam/index.html" aria-label="VFam syntax and semantics">Syntax and semantics</a></div></section></div></section>
-<section class="background"><h2>What travels backwards?</h2><p>Suppose two accounts issue identical receipts. A receipt records only that a transaction took place. Its backwards action sends a charge to the account that issued it. Both branches have the same forward value, yet the linear maps differ.</p>
+<section class="background"><h2>What travels backwards?</h2><p>Two accounts issue identical receipts. To which account should I credit the amount? The forward value is the same in both cases. The two linear maps distinguish them.</p>
+<p>The more general question of what one can propagate backwards is explored in VINA <a class="lab-reference-link" href="/lab/references/index.html#vina">[2]</a>.</p>
 <div class="page-actions"><a class="doc-link" href="./klei/index.html#edit=type+Ledger+%3D+%28Bool%2C+Q%5B2%5D%2C+id%29%3B%0Atype+Receipt+%3D+%28Unit%2C+Q%2C+id%29%3B%0A%0Aarrow+book%28b+%3A+Ledger%29+%3A+Receipt+%3D%0A++%28%29+%7C+w+%3D%3E+if+b+then+%28w%2Czero%29+else+%28zero%2Cw%29%3B%0A%0Abook%28true%3B+7%29%3B%0Abook%28false%3B+7%29%3B%0A&amp;mode=klei">Run the receipt example</a><a class="doc-link" href="./background/index.html">The model behind the languages</a></div></section>
 <section class="project-section"><h2>Program transformations</h2><p>Splitting the idempotents of a V-KLEI program gives a VFam program. Going the other way chooses a common host. Each translation opens its result in the receiving language.</p>
 <div class="transform-groups"><div><h3>Equivalence</h3><ul class="transform-list"><li><a href="./fam/from-klei/index.html"><span class="direction">V-KLEI → VFam</span>
@@ -210,8 +213,6 @@ main > .direction {margin-top:.6rem}
 <div><h3>Ambient maps</h3><ul class="transform-list"><li><a href="./base/from-klei/index.html"><span class="direction">V-KLEI → VBase</span>
 <strong>Project to the base</strong><span class="explain">Expose an arrow in ambient coordinates. The identity of a retract becomes its projector.</span></a></li><li><a href="./fam/from-base/index.html"><span class="direction">VBase → VFam</span>
 <strong>Include a copower</strong><span class="explain">Use the same space as the fibre at every index.</span></a></li></ul></div></div></section>
-<section class="project-section"><h2>Automatic differentiation</h2><p>The linear rule for the receipt was a choice I made. KarCHAD makes such choices systematically from a Sprig program and a table of rules for its primitives. For the square at 3 with a seed of 2, the two uses of the same input contribute 6 each. Its translation runs here as an ordinary V-KLEI arrow. <a href="../../klei-ad/studio/to-v/">Translate a Sprig program in KarCHAD</a>.</p></section>
-<p><a href="https://arxiv.org/abs/2607.14453">The paper with Diogo Simm and Matthijs Vákár</a></p>
-<footer class="project-links"><a href="../../klei-ad/studio/">KarCHAD</a><a href="./runtime/NOTICE.txt">Runtime licences and relinking</a></footer></main></div>
+<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a href="https://github.com/flnlucatelli/KLEI">V-KLEI on GitHub</a></footer></main></div>
 <script>(()=>{const menu=document.querySelector('.studio-menu');const narrow=window.matchMedia('(max-width: 760px)');const size=()=>{menu.open=!narrow.matches};size();narrow.addEventListener('change',size)})()</script>
 </body></html>

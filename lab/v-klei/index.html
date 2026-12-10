@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8f9fc"><meta name="description" content="A playground for the vectorial Karoubi language with explicit idempotents."><title>V-KLEI · KLEI</title><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="license" href="runtime/NOTICE.txt"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css"><script type="module" src="app.js"></script></head><body><a class="skip" href="#editor">Skip to the editor</a><header class="masthead"><div class="wrap masthead-inner"><div class="signature"><img src="mark.svg" width="30" height="30" alt=""><span>KLEI</span></div><nav class="project-menu" aria-label="Project"><a class="guide-link" href="syntax/">Syntax</a><a class="guide-link" href="studio/">Studio</a></nav></div></header><main class="wrap"><section class="intro" aria-labelledby="title"><div class="intro-copy"><h1 id="title">V-KLEI</h1><p class="expansion">Vectorial Karoubi Language with Explicit Idempotents</p><p class="intro-blurb">What happens if I make an idempotent part of a type? Here I send points forwards and vectors backwards. I get to choose the space of vectors and what to do with them.</p></div>      <figure class="map-figure" aria-label="An arrow from (X,V) to (Y,W) sends points from X to Y by f, and at x sends vectors from W to V by L sub x.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8f9fc"><meta name="description" content="A playground for the vectorial Karoubi language with explicit idempotents."><title>V-KLEI · KLEI</title><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="license" href="runtime/NOTICE.txt"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css"><script type="module" src="app.js"></script><script defer src="/lab/return.js"></script></head><body><a class="skip" href="#editor">Skip to the editor</a><header class="masthead"><div class="wrap masthead-inner"><div class="signature"><img src="mark.svg" width="30" height="30" alt=""><span>KLEI</span></div><nav class="project-menu" aria-label="Project"><a class="guide-link" href="syntax/">Syntax</a><a class="guide-link" href="studio/">Studio</a></nav></div></header><main class="wrap"><section class="intro" aria-labelledby="title"><div class="intro-copy"><h1 id="title">V-KLEI</h1><p class="expansion">Vectorial Karoubi Language with Explicit Idempotents</p><p class="intro-blurb">What happens if I make an idempotent part of a type? Here I send points forwards and vectors backwards. I get to choose the space of vectors and what to do with them.</p></div>      <figure class="map-figure" aria-label="An arrow from (X,V) to (Y,W) sends points from X to Y by f, and at x sends vectors from W to V by L sub x.">
         <div class="diagram" aria-hidden="true">
           <span class="diagram-caption">Points</span><i>X</i><span class="edge"><b>f</b></span><i>Y</i>
           <span class="diagram-caption">Linear spaces</span><i>V</i><span class="edge reversed"><b>L<sub>x</sub></b></span><i>W</i>
@@ -69,11 +69,10 @@
   <a href="#embedMap"><code>embedMap</code> and <code>projectMap</code></a>
 </nav>
 <section id="background" class="background">
-  <h2>Why I wrote V-KLEI</h2>
-  <p>In our paper with Diogo Simm and Matthijs Vákár we use idempotent completion to give a simply typed interpretation of reverse-mode automatic differentiation with variants. At some point I asked myself a rather literal question. Why couldn’t I simply write the idempotent as part of the type?</p>
-  <p>I wrote V-KLEI for the fun of trying this out. One consequence I particularly like is that I can say what I want to propagate backwards even when differentiating the point computation would make very little sense. The <a data-example="mix" href="?example=mix#playground-title">two-channel example</a> is a small instance of this.</p>
-  <p><a href="https://arxiv.org/abs/2607.14453">Simply Typed Reverse-Mode AD with Variants: Denotational Correctness via Idempotent Completion</a></p>
-  <p>The <a href="studio/">V-KLEI studio</a> also has VBase, VFam and the translations. In <a href="../p-klei/">P-KLEI</a> I replace rational vector spaces by pointed sets. In <a href="../klei-ad/">KarCHAD</a> I start with a program in Sprig and construct the backwards action from the rules for the primitives.</p>
+  <h2>Why an idempotent?</h2>
+  <p>In a variant, the space of admissible vectors may depend on the summand. An idempotent lets me express this dependence in a simply typed language <a class="lab-reference-link" href="/lab/references/index.html#variants">[1]</a>.</p>
+  <p>I can then choose what to propagate backwards. In the <a data-example="mix" href="?example=mix#playground-title">two-channel example</a> I count the second channel twice. See also VINA <a class="lab-reference-link" href="/lab/references/index.html#vina">[2]</a>.</p>
+  <p>The <a href="studio/">V-KLEI studio</a> includes VBase, VFam and the translations between them. In <a href="../p-klei/">P-KLEI</a> I use pointed sets in place of vector spaces.</p>
 </section>
 <section id="reference" class="reference" aria-labelledby="reference-title">
   <h2 id="reference-title">Syntax and semantics</h2>
@@ -204,5 +203,5 @@ i(8; (3,4));</code></pre>
     </div>
   </div>
 </section>
-<footer class="studio-related"><a href="studio/">V-KLEI studio</a><a href="../p-klei/">P-KLEI</a><a href="../klei-ad/">KarCHAD</a></footer>
+<footer class="studio-related"><a href="studio/">V-KLEI studio</a><a class="lab-reference-link" href="/lab/references/index.html">References</a><a href="https://github.com/flnlucatelli/KLEI">V-KLEI on GitHub</a></footer>
 </main></body></html>

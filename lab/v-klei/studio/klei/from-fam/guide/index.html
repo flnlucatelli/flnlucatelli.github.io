@@ -187,7 +187,7 @@ main > .direction {margin-top:.6rem}
   .ref-article .ref-sample pre { white-space:pre-wrap; overflow-wrap:anywhere }
 }
 .ref-article .ref-action { margin: -.1rem 0 1rem; font-size:.94rem; font-weight:600 }
-</style></head>
+</style><link rel="license" href="../../../runtime/NOTICE.txt"><script defer src="/lab/return.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="headerwrap"><a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">k</span>V-KLEI studio</a><a class="repo" href="../../">V-KLEI playground</a></div></header>
 <div class="shell"><div class="sidebar"><details class="studio-menu" open><summary>Studio navigation</summary><nav aria-label="Studio pages"><a href="../../../index.html">Studio overview</a><h2>Languages</h2><a href="../../../klei/index.html">V-KLEI</a><a href="../../../base/index.html">VBase</a><a href="../../../fam/index.html">VFam</a><h2>Equivalence</h2><a href="../../../fam/from-klei/index.html">V-KLEI → VFam</a><a href="../../../klei/from-fam/index.html">VFam → V-KLEI</a><h2>Ambient maps</h2><a href="../../../base/from-klei/index.html">V-KLEI → VBase</a><a href="../../../fam/from-base/index.html">VBase → VFam</a><h2>Syntax and semantics</h2><a href="../../../reference/klei/index.html">V-KLEI reference</a><a href="../../../reference/base/index.html">VBase reference</a><a href="../../../reference/fam/index.html">VFam reference</a><h2>Background</h2><a href="../../../background/index.html">Idempotents as types</a><a href="../../../klei/guide/index.html">Haskell implementation</a></nav></details></div>
@@ -216,6 +216,6 @@ cabal run -v0 exe:kar-target -- signal.tgt</code></pre>
 <p>The module uses <code>GADTs</code> to package a value with its fibre type and <code>TypeOperators</code> for typed equality and arrows. <code>RankNTypes</code> gives each split a fresh type and lets the family operations accept every fibre; <code>ScopedTypeVariables</code> keeps the local host witness at the same index. <code>TypeFamilies</code> and <code>FlexibleContexts</code> express the vector-space requirement on V-KLEI’s direction type. The textual converters use Haskell 2010. The finite one writes the same insertion, restriction and matrix operations into V-KLEI syntax. The rational one chooses a smaller common host and writes the point-dependent line projector directly. Both use the independent VFam checkers before translation.</p>
 <p>Run <code>cabal test equivalence-laws</code> here to check heterogeneous direct sums, identities, composition, the moving-point round trip, empty families, non-coordinate names, and the finite and rational text pipelines.</p>
 </section></article>
-<footer class="project-links"><a href="../../../../../klei-ad/studio/">KarCHAD</a><a href="../../../runtime/NOTICE.txt">Runtime licences and relinking</a></footer></main></div>
+<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a href="https://github.com/flnlucatelli/KLEI">V-KLEI on GitHub</a></footer></main></div>
 <script>(()=>{const menu=document.querySelector('.studio-menu');const narrow=window.matchMedia('(max-width: 760px)');const size=()=>{menu.open=!narrow.matches};size();narrow.addEventListener('change',size)})()</script>
 </body></html>

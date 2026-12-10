@@ -5,13 +5,14 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>KarCHAD · Lab · Fernando Lucatelli Nunes</title>
-<meta content="Wat moet een transformatie voor achterwaartse differentiatie doen met de tak van een programma die nooit is uitgevoerd?" name="description"/>
+<meta content="Hier implementeer ik automatische differentiatie in achterwaartse modus als een programmatransformatie." name="description"/>
 <meta content="#152f43" name="theme-color"/>
 <link href="/favicon.svg" rel="icon"/>
 <link href="/home.css" rel="stylesheet"/>
 <link href="/icons.css" rel="stylesheet"/>
 <link href="/lab/lab.css" rel="stylesheet"/>
-<script defer="" src="/lab/return.js"></script><link href="/languages.css" rel="stylesheet"/><script src="/languages.js"></script><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" rel="canonical"/><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" hreflang="en" rel="alternate"/><link href="https://flnlucatelli.github.io/nl/lab/klei-ad/about/index.html" hreflang="nl" rel="alternate"/><link href="https://flnlucatelli.github.io/fr/lab/klei-ad/about/index.html" hreflang="fr" rel="alternate"/><link href="https://flnlucatelli.github.io/de/lab/klei-ad/about/index.html" hreflang="de" rel="alternate"/><link href="https://flnlucatelli.github.io/it/lab/klei-ad/about/index.html" hreflang="it" rel="alternate"/><link href="https://flnlucatelli.github.io/pt/lab/klei-ad/about/index.html" hreflang="pt" rel="alternate"/><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" hreflang="x-default" rel="alternate"/></head>
+<script defer="" src="/lab/return.js"></script>
+<link href="/languages.css" rel="stylesheet"/><script src="/languages.js"></script><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" rel="canonical"/><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" hreflang="en" rel="alternate"/><link href="https://flnlucatelli.github.io/nl/lab/klei-ad/about/index.html" hreflang="nl" rel="alternate"/><link href="https://flnlucatelli.github.io/fr/lab/klei-ad/about/index.html" hreflang="fr" rel="alternate"/><link href="https://flnlucatelli.github.io/de/lab/klei-ad/about/index.html" hreflang="de" rel="alternate"/><link href="https://flnlucatelli.github.io/it/lab/klei-ad/about/index.html" hreflang="it" rel="alternate"/><link href="https://flnlucatelli.github.io/pt/lab/klei-ad/about/index.html" hreflang="pt" rel="alternate"/><link href="https://flnlucatelli.github.io/lab/klei-ad/about/index.html" hreflang="x-default" rel="alternate"/></head>
 <body class="lab-page">
 <a class="skip-link" href="#content">Naar de hoofdinhoud</a>
 <header class="topbar">
@@ -32,24 +33,31 @@
 </div>
 </header><div class="language-tools"><details class="language-menu"><summary><svg aria-hidden="true" height="13" viewbox="0 0 20 20" width="13"><circle cx="10" cy="10" fill="none" r="7.4" stroke="currentColor"></circle><ellipse cx="10" cy="10" fill="none" rx="3.3" ry="7.4" stroke="currentColor"></ellipse><path d="M3 7h14M3 13h14" fill="none" stroke="currentColor"></path></svg>Talen · Nederlands</summary><ul class="language-options"><li><a data-language="en" href="/lab/klei-ad/about/index.html" hreflang="en" lang="en">English</a></li><li><a aria-current="true" data-language="nl" href="/nl/lab/klei-ad/about/index.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a data-language="fr" href="/fr/lab/klei-ad/about/index.html" hreflang="fr" lang="fr">Français</a></li><li><a data-language="de" href="/de/lab/klei-ad/about/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a data-language="it" href="/it/lab/klei-ad/about/index.html" hreflang="it" lang="it">Italiano</a></li><li><a data-language="pt" href="/pt/lab/klei-ad/about/index.html" hreflang="pt" lang="pt">Português</a></li></ul></details></div>
 <main class="lab-content" id="content">
-<a class="all-projects" href="/nl/lab/index.html"><svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg>Alle implementaties</a>
-<article class="abstract">
+<nav aria-label="Pad door het Lab" class="lab-path"><ol><li><a href="/nl/lab/index.html">Lab</a></li><li><a href="/nl/lab/transformations/index.html">Programma­transformaties</a></li></ol></nav><article class="abstract">
 <header class="abstract-heading">
 <div>
+<p class="rubric">AD in achterwaartse modus</p>
 <h1 translate="no">KarCHAD</h1>
-<p class="lab-lead">Wat moet een transformatie voor achterwaartse differentiatie doen met de tak van een programma die nooit is uitgevoerd?</p>
+<p class="lab-lead">Hier implementeer ik automatische differentiatie in achterwaartse modus als een programmatransformatie.</p>
 </div>
-<img alt="" class="emblem" height="164" src="/lab/figures/a.svg" width="256"/>
-</header>
-<section class="abstract-text">
+<img alt="" class="emblem" height="168" src="/lab/figures/a.svg" width="256"/>
+</header><section class="abstract-text">
 <h2 class="rubric">Samenvatting</h2>
-<div><p>Neem een functie die een getal kwadrateert als ze een getal als invoer krijgt, en twee getallen met elkaar vermenigvuldigt als ze een paar krijgt. Van welk type is dan het resultaat als we een afgeleide terugsturen?</p><p>Om wat met deze vraag te kunnen spelen, heb ik Sprig geschreven, een kleine, eenvoudig getypeerde taal met producten, varianttypen en functies. KarCHAD vertaalt een Sprig-programma naar een programma in V-KLEI of P-KLEI dat je kunt bekijken, wijzigen en uitvoeren.</p><p>Eén detail verdient hier wat extra aandacht. Als een variabele tweemaal voorkomt, moeten we mogelijk twee bijdragen optellen. Die optelling voeren we uit in vectorruimten. Pas daarna vatten we voor P-KLEI de resulterende lineaire afbeelding op als een afbeelding die het basispunt bewaart. Als basispunt kiezen we de nulvector.</p>
+<div><p>De brontaal Sprig heeft producten, varianttypen en functietypen. KarCHAD geeft twee vertalingen van hetzelfde programma, één naar elk van de twee KLEI-talen. <a class="citation" href="/nl/lab/references/index.html#variants">[1]</a> <a class="citation" href="/nl/lab/references/index.html#chad">[3]</a></p>
+<p>Bij de tweede vertaling is een klein detail van belang. Komt een variabele tweemaal voor, dan tellen we de twee bijdragen op in de vectorruimte. Pas daarna vatten we de resulterende lineaire afbeelding op als een afbeelding van gepunte verzamelingen.</p>
+<div class="lab-actions">
 <a class="enter" href="/lab/klei-ad/studio/" hreflang="en">Open de studio<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
-</div></section>
-<section class="calculation">
-<div><h2>Een getal of een paar</h2>
-<p>Voor het paar (4, 5) is het resultaat 20. Sturen we 1 terug, dan krijgen we (5, 4) in de actieve summand. In de gemeenschappelijke vectorruimte is het antwoord (0, (5, 4)). De eerste nul hoort bij de tak die we niet hebben genomen.</p>
-<div class="try"><a class="run" href="/lab/klei-ad/studio/to-v/" hreflang="en">Probeer de vertaling naar V-KLEI<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a><a class="run" href="/lab/klei-ad/studio/to-p/" hreflang="en">Probeer de vertaling naar P-KLEI<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a></div>
+<a class="more" href="https://github.com/flnlucatelli/Kar-AD">Broncode op GitHub<svg aria-hidden="true" class="go" height="16" viewbox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+<a class="more" href="/nl/lab/references/index.html">Literatuur</a>
+</div></div></section><section class="target-options">
+<h2 class="rubric">Vertaal het voorbeeld</h2>
+<div class="targets">
+<a class="run target" href="/lab/klei-ad/studio/to-v/" hreflang="en"><strong>Van Sprig naar V-KLEI</strong><span>De afbeelding op de terugweg is lineair.</span><svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
+<a class="run target" href="/lab/klei-ad/studio/to-p/" hreflang="en"><strong>Van Sprig naar P-KLEI</strong><span>Dezelfde afbeelding bewaart het basispunt, de nulvector.</span><svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
+</div>
+</section><section class="calculation">
+<div><h2>Een getal of een paar</h2><p>Voor het paar (4, 5) geeft het programma 20. Sturen we 1 terug, dan krijgen we (0, (5, 4)). De nul hoort bij de tak die we niet hebben genomen.</p>
+<a class="run" href="/lab/klei-ad/studio/source/" hreflang="en">Voer het bronprogramma uit<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
 <small>De studio’s en de bijbehorende documentatie zijn in het Engels.</small></div>
 <pre dir="ltr" tabindex="0" translate="no"><code>type Reading = Q + (Q * Q);
 def cost(v : Reading) : Q =
@@ -59,13 +67,7 @@ def cost(v : Reading) : Q =
 
 eval cost(left(3));
 eval cost(right((4,5)));</code></pre>
-</section>
-</article>
-<section class="lab-reference">
-<h2>Achtergrond</h2>
-<div><p>Het uitgangspunt voor deze experimenten is mijn werk met Diogo Simm en Matthijs Vákár over automatische differentiatie in achterwaartse modus voor talen met varianttypen.</p>
-<a class="paper-title" href="https://arxiv.org/abs/2607.14453" lang="en" translate="no">Simply Typed Reverse-Mode AD with Variants: Denotational Correctness via Idempotent Completion</a></div>
-</section>
+</section></article>
 </main>
 <p class="translation-origin"><a href="/lab/klei-ad/about/index.html" hreflang="en">Lees de oorspronkelijke Engelse versie</a></p><footer class="footer">
 <div class="footer-inner">

@@ -13,7 +13,10 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Skip to main content": [
     "index.html",
@@ -29,14 +32,20 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "FLN": [
     "index.html",
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Research": [
     "index.html",
@@ -52,7 +61,10 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Projects": [
     "index.html",
@@ -68,7 +80,10 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Lab": [
     "index.html",
@@ -84,7 +99,10 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Ph.D. students": [
     "index.html",
@@ -100,7 +118,10 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Talks": [
     "index.html",
@@ -116,7 +137,10 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Positions": [
     "index.html",
@@ -132,7 +156,10 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Contact": [
     "index.html",
@@ -140,7 +167,10 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Ph.D. in Mathematics": [
     "index.html",
@@ -178,7 +208,7 @@
   "Independent research programme, fellowships, funded projects, and collaborations.": [
     "index.html"
   ],
-  "Small implementations of ideas in programming language semantics and automatic differentiation.": [
+  "Small implementations illustrating what I mean by a semantics-driven solution.": [
     "index.html",
     "lab/index.html"
   ],
@@ -241,7 +271,10 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "External profiles, selected links, and contact.": [
     "index.html"
@@ -264,14 +297,20 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Primary navigation": [
     "index.html",
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Portrait of Fernando Lucatelli Nunes": [
     "index.html"
@@ -287,7 +326,10 @@
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
   ],
   "Fernando Lucatelli Nunes | Research": [
     "Research.html"
@@ -661,9 +703,6 @@
     "Some_projects.html"
   ],
   "Research Leadership and Collaborative Contributions": [
-    "Some_projects.html"
-  ],
-  "My research activity combines an independently directed programme with substantial contributions to externally funded collaborations. The sections below distinguish research leadership from participation in projects led by others, while stating my role and contribution in each case.": [
     "Some_projects.html"
   ],
   "Research leadership": [
@@ -1283,6 +1322,10 @@
   "View course materials": [
     "Further_Information.html"
   ],
+  "Implementations": [
+    "Further_Information.html",
+    "lab/index.html"
+  ],
   "Contact by email": [
     "Further_Information.html"
   ],
@@ -1446,8 +1489,7 @@
     "PhD_in_Computer_Science.html"
   ],
   "Automatic differentiation": [
-    "PhD_in_Computer_Science.html",
-    "lab/index.html"
+    "PhD_in_Computer_Science.html"
   ],
   "CHAD": [
     "PhD_in_Computer_Science.html"
@@ -1459,7 +1501,10 @@
     "PhD_in_Computer_Science.html"
   ],
   "Program transformations": [
-    "PhD_in_Computer_Science.html"
+    "PhD_in_Computer_Science.html",
+    "lab/index.html",
+    "lab/klei-ad/about/index.html",
+    "lab/transformations/index.html"
   ],
   "Recursion and iteration": [
     "PhD_in_Computer_Science.html"
@@ -1552,9 +1597,6 @@
   "Summa cum laude": [
     "PhDs.html"
   ],
-  "“Categorical structures through the lens of one- and two-dimensional monad theory.”": [
-    "PhDs.html"
-  ],
   "Explore the doctorate": [
     "PhDs.html"
   ],
@@ -1565,9 +1607,6 @@
     "PhDs.html"
   ],
   "Gabriele Keller and Matthijs Vákár": [
-    "PhDs.html"
-  ],
-  "“Theory and practice in computer science should inform one another.”": [
     "PhDs.html"
   ],
   "Explore my mathematical genealogy": [
@@ -1583,9 +1622,6 @@
     "PhDs.html"
   ],
   "Mathematical Genealogy | Fernando Lucatelli Nunes": [
-    "Genealogy.html"
-  ],
-  "My academic genealogy, tracing paths of doctoral supervision through mathematics and computer science.": [
     "Genealogy.html"
   ],
   "Mathematics Genealogy Project": [
@@ -1604,9 +1640,6 @@
     "Genealogy.html"
   ],
   "Text transcription": [
-    "Genealogy.html"
-  ],
-  "Doctoral supervision": [
     "Genealogy.html"
   ],
   "Computer science": [
@@ -1651,66 +1684,48 @@
   "Lab · Fernando Lucatelli Nunes": [
     "lab/index.html"
   ],
-  "From time to time, I implement something for the fun of it. More often than not, it is something I thought I had understood quite well on paper.": [
+  "From time to time, I implement something for the fun of it.": [
     "lab/index.html"
   ],
-  "The languages below are deliberately small. I wanted to see how much of the semantics one could put directly into the type system, and what one would gain by doing so in a richer language.": [
+  "I have put a few of these implementations here to illustrate what I mean by a semantics-driven solution.": [
     "lab/index.html"
   ],
-  "Implementations": [
-    "lab/index.html"
-  ],
-  "Vector spaces": [
-    "lab/index.html"
+  "Backpropagation": [
+    "lab/index.html",
+    "lab/v-klei/about/index.html",
+    "lab/p-klei/about/index.html",
+    "lab/backpropagation/index.html"
   ],
   "One can backpropagate derivatives. What else can one backpropagate?": [
     "lab/index.html",
-    "lab/v-klei/about/index.html"
+    "lab/backpropagation/index.html"
   ],
-  "Abstract": [
+  "Given a construction on the denotations of programs, how does one turn it into a transformation of the programs themselves?": [
     "lab/index.html",
-    "lab/v-klei/about/index.html",
-    "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/transformations/index.html"
   ],
-  "Pointed sets": [
+  "A program and its translation above, their denotations below. The two paths give the same result.": [
     "lab/index.html"
-  ],
-  "A display gives me a reading. Can I ask it which sensor I have just consulted?": [
-    "lab/index.html",
-    "lab/p-klei/about/index.html"
-  ],
-  "What should a reverse-mode transformation do with the branch of a program that was never taken?": [
-    "lab/index.html",
-    "lab/klei-ad/about/index.html"
-  ],
-  "Background": [
-    "lab/index.html",
-    "lab/v-klei/about/index.html",
-    "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
-  ],
-  "The starting point for these experiments is my joint work with Diogo Simm and Matthijs Vákár on reverse-mode automatic differentiation with variants.": [
-    "lab/index.html",
-    "lab/v-klei/about/index.html",
-    "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
   ],
   "V-KLEI · Lab · Fernando Lucatelli Nunes": [
     "lab/v-klei/about/index.html"
   ],
-  "All implementations": [
+  "The linear case": [
+    "lab/v-klei/about/index.html",
+    "lab/backpropagation/index.html"
+  ],
+  "To which account should I credit the amount on a receipt?": [
+    "lab/v-klei/about/index.html"
+  ],
+  "Abstract": [
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
     "lab/klei-ad/about/index.html"
   ],
-  "Suppose I issue a receipt for a payment into one of two accounts. To which account should I credit the amount on the receipt? There is very little calculus involved in this.": [
+  "In V-KLEI, I give a type of points, a vector space and an idempotent on the pair. This allows me, in particular, to vary the space of admissible vectors with the point.": [
     "lab/v-klei/about/index.html"
   ],
-  "In V-KLEI, I specify a type of points, a vector space and an idempotent on the resulting pair. An arrow takes a point forwards and, depending on that point, takes a vector backwards by a linear map. I can choose this map quite independently of any differentiation procedure.": [
-    "lab/v-klei/about/index.html"
-  ],
-  "What interests me here is that the idempotent is part of the type. In particular, one can vary the space of admissible vectors with the point, while still writing a simply typed program.": [
+  "In the example, both accounts issue the same receipt. What distinguishes them is the linear map that sends the amount back. I specify this map when I write the arrow.": [
     "lab/v-klei/about/index.html"
   ],
   "Open the studio": [
@@ -1718,10 +1733,21 @@
     "lab/p-klei/about/index.html",
     "lab/klei-ad/about/index.html"
   ],
+  "Source on GitHub": [
+    "lab/v-klei/about/index.html",
+    "lab/p-klei/about/index.html",
+    "lab/klei-ad/about/index.html"
+  ],
+  "References": [
+    "lab/v-klei/about/index.html",
+    "lab/p-klei/about/index.html",
+    "lab/klei-ad/about/index.html",
+    "lab/references/index.html"
+  ],
   "Two accounts, one receipt": [
     "lab/v-klei/about/index.html"
   ],
-  "I use a Boolean to distinguish the accounts. In either case the receipt is the unique point of the unit type. Sending 7 back gives (7, 0) in one case and (0, 7) in the other.": [
+  "The Boolean selects the account. The forward value is () in either case. Sending 7 back gives (7, 0) or (0, 7).": [
     "lab/v-klei/about/index.html"
   ],
   "Run the example": [
@@ -1733,47 +1759,134 @@
     "lab/p-klei/about/index.html",
     "lab/klei-ad/about/index.html"
   ],
+  "Path through the Lab": [
+    "lab/v-klei/about/index.html",
+    "lab/p-klei/about/index.html",
+    "lab/klei-ad/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/transformations/index.html",
+    "lab/references/index.html"
+  ],
   "P-KLEI · Lab · Fernando Lucatelli Nunes": [
     "lab/p-klei/about/index.html"
   ],
-  "Suppose that, on two successive occasions, I obtain precisely the same reading. The first time I consult a sensor. The second time I simply recover the value from a cache. Which sensor did I consult the second time?": [
+  "The cartesian case": [
+    "lab/p-klei/about/index.html",
+    "lab/backpropagation/index.html"
+  ],
+  "Which sensor, if any, did I consult to obtain this reading?": [
     "lab/p-klei/about/index.html"
   ],
-  "In P-KLEI, I replace the vector spaces of V-KLEI by pointed sets. I can now send a question backwards. The distinguished point gives me a perfectly good way of saying that no sensor was consulted on this occasion.": [
+  "In P-KLEI, I replace vector spaces by pointed sets. An arrow takes a point forwards and a query backwards, preserving the distinguished point.": [
     "lab/p-klei/about/index.html"
   ],
-  "The example is perhaps more interesting if one looks at the proposed arrow. I have quite deliberately put the same sensor in both rows. It is the idempotent in the type of readings that makes the distinction.": [
+  "I may obtain precisely the same reading from a sensor or from a cache. In the latter case, the answer to my question is the distinguished point. I consulted no sensor on this occasion.": [
     "lab/p-klei/about/index.html"
   ],
   "The same reading twice": [
     "lab/p-klei/about/index.html"
   ],
-  "Both calls return the point “shown”. The question “origin” goes back to “sensor” in the first case and to the distinguished point * in the second.": [
+  "I deliberately put the same sensor in both rows. It is the idempotent in the type of readings that sends the query “origin” to * in the cached case.": [
     "lab/p-klei/about/index.html"
   ],
   "KarCHAD · Lab · Fernando Lucatelli Nunes": [
     "lab/klei-ad/about/index.html"
   ],
-  "Consider a function which squares a number if it is given a number, and multiplies two numbers if it is given a pair. What, then, is the type of the result of propagating a derivative backwards?": [
+  "Reverse-mode AD": [
     "lab/klei-ad/about/index.html"
   ],
-  "I wrote Sprig, a small simply typed language with products, variants and functions, to play with this question. KarCHAD translates a Sprig program into a program which one can inspect, modify and run in either V-KLEI or P-KLEI.": [
+  "Here I implement reverse-mode automatic differentiation as a program transformation.": [
     "lab/klei-ad/about/index.html"
   ],
-  "There is a small point here which is worth stressing. If a variable occurs twice, we may have to add two contributions. We do the addition in vector spaces. Only then, for P-KLEI, do we regard the resulting linear map as a pointed map, with zero as distinguished point.": [
+  "The source language, Sprig, has products, variants and function types. KarCHAD gives two translations of the same program, one into each of the two KLEI languages.": [
+    "lab/klei-ad/about/index.html"
+  ],
+  "There is a small but important point about the second translation. If a variable occurs twice, we add its two contributions in the vector space before regarding the resulting linear map as a map of pointed sets.": [
+    "lab/klei-ad/about/index.html"
+  ],
+  "Translate the example": [
+    "lab/klei-ad/about/index.html"
+  ],
+  "Sprig to V-KLEI": [
+    "lab/klei-ad/about/index.html"
+  ],
+  "The backwards map is linear.": [
+    "lab/klei-ad/about/index.html"
+  ],
+  "Sprig to P-KLEI": [
+    "lab/klei-ad/about/index.html"
+  ],
+  "The same map preserves the distinguished point, zero.": [
     "lab/klei-ad/about/index.html"
   ],
   "A number or a pair": [
     "lab/klei-ad/about/index.html"
   ],
-  "On the pair (4, 5) the result is 20. Propagating 1 backwards gives (5, 4) in the active summand. In the common vector space the answer is (0, (5, 4)). The first zero belongs to the branch we did not take.": [
+  "On the pair (4, 5), the program returns 20. Propagating 1 backwards gives (0, (5, 4)). The zero belongs to the branch we did not take.": [
     "lab/klei-ad/about/index.html"
   ],
-  "Try the vectorial translation": [
+  "Run the source program": [
     "lab/klei-ad/about/index.html"
   ],
-  "Try the pointed translation": [
-    "lab/klei-ad/about/index.html"
+  "Backpropagation · Lab · Fernando Lucatelli Nunes": [
+    "lab/backpropagation/index.html"
+  ],
+  "Which part of the input gave rise to a given output? This question, for instance, can itself be propagated backwards.": [
+    "lab/backpropagation/index.html"
+  ],
+  "Here are two prototypes of target languages for this sort of calculation. In both, an idempotent is part of the type. What varies is the structure I require of the maps going backwards.": [
+    "lab/backpropagation/index.html"
+  ],
+  "Target languages": [
+    "lab/backpropagation/index.html"
+  ],
+  "I send a vector back by a linear map. The map may depend on the input.": [
+    "lab/backpropagation/index.html"
+  ],
+  "I send a query back by a map of pointed sets. The distinguished point allows for an empty answer.": [
+    "lab/backpropagation/index.html"
+  ],
+  "Program transformations · Lab · Fernando Lucatelli Nunes": [
+    "lab/transformations/index.html"
+  ],
+  "What I particularly like about this way of proceeding is that the semantics often tells us both how to write the transformation and how to prove it correct.": [
+    "lab/transformations/index.html"
+  ],
+  "Macros": [
+    "lab/transformations/index.html"
+  ],
+  "Reverse-mode automatic differentiation": [
+    "lab/transformations/index.html"
+  ],
+  "KarCHAD translates a simply typed program with variants into a program that computes a value and propagates a derivative backwards.": [
+    "lab/transformations/index.html"
+  ],
+  "References · Lab · Fernando Lucatelli Nunes": [
+    "lab/references/index.html"
+  ],
+  "For the syntax, I would start with the examples in the language guides. The references below give the semantic constructions behind them.": [
+    "lab/references/index.html"
+  ],
+  "Syntax guides": [
+    "lab/references/index.html"
+  ],
+  "The use of explicit idempotents to account for variants in a simply typed target language.": [
+    "lab/references/index.html"
+  ],
+  "· To appear.": [
+    "lab/references/index.html"
+  ],
+  "The more general question of what one can propagate backwards, including the origin of a result.": [
+    "lab/references/index.html"
+  ],
+  "The reverse-mode transformation for higher-order functions and more general types.": [
+    "lab/references/index.html"
+  ],
+  "The original formulation of CHAD as a compositional program transformation.": [
+    "lab/references/index.html"
+  ],
+  "The correctness argument by logical relations for languages with recursion.": [
+    "lab/references/index.html"
   ],
   "Languages": [
     "shared interface"

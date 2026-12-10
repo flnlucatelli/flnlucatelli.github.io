@@ -35,13 +35,7 @@ based on their browser language. The language menu works without JavaScript.
   cover, without its typography, and incorporates Utrecht University's Academiegebouw.
   The architecture reference is the photograph on the university's
   [visitor information page](https://www.uu.nl/en/organisation/utrecht-university-hall/visitor-information).
-  Its epigraph
-  comes from the introduction to *Freely Generated Categorical Structures and
-  Automatic Differentiation*: “theory and practice in computer science should
-  inform one another” (initial capitalization adjusted for display).
-- The mathematics epigraph is an editorial adaptation of the author's requested
-  wording, not a verbatim quotation from *Pseudomonads and Descent*. The artwork
-  returns to the original Portuguese azulejo composition, with architectural
+- The mathematics artwork uses Portuguese azulejos, with architectural
   references to Coimbra and Porto. Unlabelled triangle and coherence-square
   diagrams are drawn separately as SVG in the clear central area. The illustration
   contains no equations or letter labels.
@@ -55,10 +49,6 @@ based on their browser language. The language menu works without JavaScript.
   degree information; all ancestral entries and supervision connections
   are retained. These shared chart assets remain in English.
 
-The epigraphs are displayed as independent reflections alongside each doctorate;
-they are not intended as exhaustive descriptions of either thesis.
-
-
 The doctoral overview is labelled “Doctorates” in English, with corresponding
 labels in all five translations. Its existing `PhDs.html` URL is retained.
 The overview is linked from its existing card in the homepage directory,
@@ -69,8 +59,8 @@ link below the publication sections, independent of the publication filters.
 There is no standalone overview link beneath the homepage degree information.
 These links and their wording are maintained in all five translation catalogs.
 
-The Lab index and the three abstracts follow the same language selection as the
-homepage. The studios and their technical references remain in English. When
+The Lab index, its two sections, the project abstracts and the shared references
+follow the language of the homepage. The editors and syntax guides are in English. When
 adding a project, register the English abstract in `pages.json` and use paths
 from the site root for links and assets. Mark program text and bibliographic
 titles with `translate="no"` so that they survive the build verbatim.

@@ -9,7 +9,7 @@
   <title>Adding a primitive · KarCHAD</title>
   <link rel="stylesheet" href="../assets/style.css">
   
-</head>
+<link rel="license" href="../runtime/NOTICE.txt"><script defer src="/lab/return.js"></script></head>
 <body data-page="primitives" data-target-url="">
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar"><div class="wrap">
@@ -27,6 +27,6 @@
 eval volume(-2);</code></pre><p>The value at −2 is −8. A unit seed returns 12 in either numerical target. Doubling the seed doubles the backwards result.</p></section><section class="section"><h2>Where to add a primitive</h2><ol><li>Extend <code>Primitive</code> and its signature in <code>Source.Primitive</code>. State the admissible argument type and the result type. Here <code>PCube</code> uses the scalar signature.</li><li>Add its value calculation to <code>Source.Eval</code>. The typechecker looks up primitives through the signature table.</li><li>Add the point expression and linear expression to <code>Macro.Primitives</code>. The two transformations receive the same <code>RuleBook</code>. Change a single rule locally with <code>compileSourceWith</code> or <code>compilePointedWith</code>.</li><li>Check the direct source value and the target with a zero and a nonzero seed. For a derivative rule, verify the numerical identity mathematically. Linearity in the seed alone does not establish that identity.</li></ol></section><section class="section"><h2>Arithmetic and numerical conventions</h2><p>Addition and multiplication of rational literals are exact. Transcendental primitives use the numerical approximations documented with the source evaluator. At a branch or a nonsmooth primitive the chosen rule matters. The supplied rule for <code>relu</code> gives zero at the origin. A different convention can be supplied through the rule book.</p></section><p><a href="../implementation/">How Sprig evaluation and the reverse rules work</a></p>
     </main>
   </div>
-  <footer class="wrap"><a href="../runtime/NOTICE.txt">Runtime licences and relinking</a></footer>
+  <footer class="wrap actions"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a href="https://github.com/flnlucatelli/Kar-AD">KarCHAD on GitHub</a></footer>
 </body>
 </html>
