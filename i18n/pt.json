@@ -554,7 +554,6 @@
   "The more general question of what one can propagate backwards, including the origin of a result.": "A questão mais geral de saber o que se pode retropropagar, incluindo a origem de um resultado.",
   "The reverse-mode transformation for higher-order functions and more general types.": "A transformação em modo inverso para funções de ordem superior e tipos mais gerais.",
   "The original formulation of CHAD as a compositional program transformation.": "A formulação original de CHAD como transformação composicional de programas.",
-  "The correctness argument by logical relations for languages with recursion.": "A demonstração de correção por relações lógicas para linguagens com recursão.",
   "Which part of the input gave rise to a given output? This question, for instance, can itself be propagated backwards.": "Que parte dos dados de entrada deu origem a um dado resultado? Esta pergunta, por exemplo, pode ela própria ser retropropagada.",
   "Programming languages": "Linguagens",
   "Languages · Lab · Fernando Lucatelli Nunes": "Linguagens · Lab · Fernando Lucatelli Nunes",
