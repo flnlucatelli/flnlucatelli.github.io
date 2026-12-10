@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantics · Sprig</title>
+<meta name="description" content="The set-theoretic interpretation of Sprig and its call-by-value evaluator.">
+<link rel="canonical" href="https://flnlucatelli.github.io/lab/sprig/studio/semantics/">
+<link rel="icon" href="/lab/figures/sprig.svg">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/lab/sprig/studio/sprig.css">
+<link rel="license" href="/lab/klei-ad/studio/runtime/NOTICE.txt">
+<script defer src="/lab/return.js"></script>
+
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="mast"><div class="wrap bar">
+<a aria-label="Sprig overview" class="brand-sprig" href="/lab/sprig/studio/"><img width="54" height="36" src="/lab/figures/sprig.svg" alt="">Sprig</a>
+<nav aria-label="Sprig"><a href="/lab/sprig/studio/">Overview</a><a href="/lab/sprig/studio/playground/">Playground</a><a href="/lab/sprig/studio/syntax/">Syntax</a><a href="/lab/sprig/studio/primitives/">Primitives</a><a href="/lab/sprig/studio/semantics/" aria-current="page">Semantics</a></nav>
+<a class="lab-return" href="/lab/languages/index.html">← Languages</a>
+</div></header>
+<main id="content" class="wrap semantics">
+<header class="intro"><h1>Semantics</h1><p>A term of type <i>B</i> in a context <i>x : A</i> denotes a function from the interpretation of <i>A</i> to that of <i>B</i>.</p></header>
+<section class="chapter"><h2>Types</h2><div><p>I interpret <code>Q</code> by the set of rational numbers, <code>Bool</code> by a two-element set, <code>Unit</code> by a singleton and <code>Void</code> by the empty set.</p>
+<p>Products, coproducts and function types are interpreted by cartesian products, disjoint unions and sets of functions, respectively. A type declaration gives a name to its right-hand side.</p>
+<p>The example of the square uses the following function.</p>
+<div class="equation" role="math" aria-label="The area function from the disjoint union of the rationals and pairs of rationals to the rationals"><i>area</i> &nbsp;∶&nbsp; ℚ + (ℚ × ℚ) &nbsp;⟶&nbsp; ℚ</div>
+<p>Its restrictions to the summands are squaring and multiplication. In other words, <i>area</i> is the copairing of these two functions. The type allows negative arguments as well.</p><a class="inline" href="/lab/sprig/studio/playground/#example=area">Evaluate the copairing<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section>
+<section class="chapter"><h2>Evaluation</h2><div><p>Evaluation is by value. In an application I evaluate the function and its argument before entering the body. I evaluate both entries of a pair and the argument of an injection. A <code>let</code> evaluates its bound expression once.</p>
+<p>The typechecker checks both clauses of a <code>case</code>. The interpreter evaluates the scrutinee and then only the clause selected by its tag. Likewise, only the selected branch of an <code>if</code> is evaluated.</p></div></section>
+<section class="chapter" id="scope"><h2>Which x?</h2><div><p>A function retains the environment in which it was defined. It is particularly easy to see why this matters when one uses the same name twice.</p><figure class="demo">
+<pre><code>eval let x = 1 in
+     let add = fun y : Q =&gt; x+y in
+     let x = 100 in add(2);</code></pre>
+<figcaption><samp>3</samp><a class="inline" href="/lab/sprig/studio/playground/#example=closure">Run this example<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></figcaption>
+</figure><p>At the point where I define <code>add</code>, the value of <code>x</code> is 1. The later binding of <code>x</code> does not change the function.</p></div></section>
+<section class="chapter"><h2>Implementation</h2><div><p>Sprig is deeply embedded in Haskell. The parser constructs a syntax tree. <code>Source.Check</code> checks the written declarations and elaborates the expressions into the terms of <code>Source.Core</code>. <code>Source.Eval</code> evaluates these terms.</p>
+<p>The grammar uses Haskell 2010. The numerical evaluator uses <code>BangPatterns</code>. A pattern such as <code>!s</code> forces the accumulator to weak head normal form at each step of a series calculation.</p>
+<p>The same Haskell interpreter runs in the browser, compiled to WebAssembly. Each run starts with a fresh environment. The computations take place locally.</p></div></section>
+
+</main>
+<footer class="wrap"><a class="lab-return" href="/lab/sprig/about/index.html">About Sprig</a><a class="lab-return" href="/lab/index.html">Lab</a></footer>
+</body>
+</html>

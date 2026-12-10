@@ -64,3 +64,9 @@ follow the language of the homepage. The editors and syntax guides are in Englis
 adding a project, register the English abstract in `pages.json` and use paths
 from the site root for links and assets. Mark program text and bibliographic
 titles with `translate="no"` so that they survive the build verbatim.
+
+The Languages index groups Sprig with the two backpropagation languages. Its
+heading and navigation links use `data-i18n="Programming languages"` to distinguish
+this sense of “Languages” from the language selector, e.g. “Linguagens” and
+“Idiomas” in Portuguese. The original backpropagation URL still opens the
+introduction to V-KLEI and P-KLEI.

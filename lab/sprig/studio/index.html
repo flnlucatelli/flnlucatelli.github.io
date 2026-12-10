@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprig · A simply typed language</title>
+<meta name="description" content="Sprig is a simply typed language with tuples, variants and function types.">
+<link rel="canonical" href="https://flnlucatelli.github.io/lab/sprig/studio/">
+<link rel="icon" href="/lab/figures/sprig.svg">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/lab/sprig/studio/sprig.css">
+<link rel="license" href="/lab/klei-ad/studio/runtime/NOTICE.txt">
+<script defer src="/lab/return.js"></script>
+
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="mast"><div class="wrap bar">
+<a aria-label="Sprig overview" class="brand-sprig" href="/lab/sprig/studio/"><img width="54" height="36" src="/lab/figures/sprig.svg" alt="">Sprig</a>
+<nav aria-label="Sprig"><a href="/lab/sprig/studio/" aria-current="page">Overview</a><a href="/lab/sprig/studio/playground/">Playground</a><a href="/lab/sprig/studio/syntax/">Syntax</a><a href="/lab/sprig/studio/primitives/">Primitives</a><a href="/lab/sprig/studio/semantics/">Semantics</a></nav>
+<a class="lab-return" href="/lab/languages/index.html">← Languages</a>
+</div></header>
+<main id="content" class="wrap overview">
+
+<section class="opening"><div>
+<h1>Sprig</h1>
+<p class="lead">A simply typed language with tuples, variants and function types.</p>
+<p>What is the type of a function which takes a function and applies it twice?</p>
+<p>In Sprig I can write down the definition and ask for its type. In particular, I can apply <code>twice</code> to <code>square</code>, obtaining the fourth power.</p>
+<a class="primary" href="/lab/sprig/studio/playground/">Open the playground<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</div><figure class="demo">
+<pre><code>def twice(f : Q -&gt; Q) : Q -&gt; Q =
+  fun x : Q =&gt; f(f(x));
+
+def inc(x : Q) : Q = x+1;
+
+typeof twice;
+eval twice(inc)(5);
+eval twice(square)(2);</code></pre>
+<figcaption><samp>(Q -&gt; Q) -&gt; Q -&gt; Q
+7
+16</samp><a class="inline" href="/lab/sprig/studio/playground/#example=twice">Run this example<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></figcaption>
+</figure></section>
+<div class="routes">
+<a class="route" href="/lab/sprig/studio/syntax/"><strong>Syntax</strong><span>Declarations, terms and types. How do I write a case distinction?</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<a class="route" href="/lab/sprig/studio/primitives/"><strong>Primitives</strong><span>Rational arithmetic and operations on tuples of rationals.</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<a class="route" href="/lab/sprig/studio/semantics/"><strong>Semantics</strong><span>Interpretation in sets, evaluation by value and the Haskell implementation.</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</div>
+</main>
+<footer class="wrap"><a class="lab-return" href="/lab/sprig/about/index.html">About Sprig</a><a class="lab-return" href="/lab/index.html">Lab</a></footer>
+</body>
+</html>

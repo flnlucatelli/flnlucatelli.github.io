@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syntax · Sprig</title>
+<meta name="description" content="The syntax of Sprig, from type declarations to functions of higher type.">
+<link rel="canonical" href="https://flnlucatelli.github.io/lab/sprig/studio/syntax/">
+<link rel="icon" href="/lab/figures/sprig.svg">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/lab/sprig/studio/sprig.css">
+<link rel="license" href="/lab/klei-ad/studio/runtime/NOTICE.txt">
+<script defer src="/lab/return.js"></script>
+
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="mast"><div class="wrap bar">
+<a aria-label="Sprig overview" class="brand-sprig" href="/lab/sprig/studio/"><img width="54" height="36" src="/lab/figures/sprig.svg" alt="">Sprig</a>
+<nav aria-label="Sprig"><a href="/lab/sprig/studio/">Overview</a><a href="/lab/sprig/studio/playground/">Playground</a><a href="/lab/sprig/studio/syntax/" aria-current="page">Syntax</a><a href="/lab/sprig/studio/primitives/">Primitives</a><a href="/lab/sprig/studio/semantics/">Semantics</a></nav>
+<a class="lab-return" href="/lab/languages/index.html">← Languages</a>
+</div></header>
+<main id="content" class="wrap syntax">
+<header class="intro"><h1>Syntax</h1><p>I use <code>type</code> to name a type and <code>def</code> to name a term. The two questions I can ask of a term are <code>typeof</code> and <code>eval</code>.</p></header>
+<section class="chapter" id="declarations"><h2>Declarations</h2><div><p>A declaration ends with a semicolon. It can use the preceding declarations. There is no recursion. A comment beginning with <code>--</code> extends to the end of the line.</p>
+<p>The ground types are <code>Q</code> for rational numbers, <code>Bool</code> for truth values, <code>Unit</code> for a singleton and <code>Void</code> for the empty type. I write <code>()</code> for the unique element of <code>Unit</code>.</p>
+<p>A definition such as <code>def n : Q = 3;</code> introduces a constant. In <code>def inc(x : Q) : Q = x+1;</code>, the last <code>Q</code> is the type of the result.</p></div></section>
+<section class="chapter" id="products"><h2>Products</h2><div><p>An element of <code>A * B</code> is a pair <code>(a,b)</code>. I write <code>fst</code> and <code>snd</code> for the two projections.</p><figure class="demo">
+<pre><code>def swap(p : Q * Bool) : Bool * Q =
+  (snd(p), fst(p));
+
+typeof swap;
+eval swap((2/3, true));</code></pre>
+<figcaption><samp>Q * Bool -&gt; Bool * Q
+(true, 2/3)</samp><a class="inline" href="/lab/sprig/studio/playground/#example=pairs">Run this example<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></figcaption>
+</figure><p>I abbreviate a tuple of <i>n</i> rationals to <code>Q[n]</code>. Thus <code>Q[3]</code> is <code>Q * (Q * Q)</code>, with <code>(a,b,c)</code> standing for <code>(a,(b,c))</code>. In particular, <code>Q[1]</code> is <code>Q</code> and <code>Q[0]</code> is <code>Unit</code>.</p></div></section>
+<section class="chapter" id="variants"><h2>Variants</h2><div><p>An element of <code>A + B</code> is either <code>left(a)</code> or <code>right(b)</code>. The tag is part of the value. In a <code>case</code> expression I give one clause for each alternative. The two clauses must have the same result type.</p><figure class="demo">
+<pre><code>type Shape = Q + Q[2];
+
+def area(s : Shape) : Q =
+  case s of
+    left(a)  =&gt; a*a
+  | right(p) =&gt; fst(p)*snd(p);
+
+eval area(left(3));
+eval area(right((3,3)));</code></pre>
+<figcaption><samp>9
+9</samp><a class="inline" href="/lab/sprig/studio/playground/#example=area">Run this example<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></figcaption>
+</figure><p>Here the domain of <code>area</code> determines both summands. In isolation, <code>left(3)</code> tells me nothing about the second one. I can supply it by writing <code>(left(3) : Q + Bool)</code>.</p><a class="inline" href="/lab/sprig/studio/playground/#example=injection">Try a type annotation<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section>
+<section class="chapter" id="functions"><h2>Functions</h2><div><p>I write <code>A -&gt; B</code> for a function type, <code>fun x : A =&gt; e</code> for an abstraction and <code>f(x)</code> for application. The type <code>A -&gt; B -&gt; C</code> means <code>A -&gt; (B -&gt; C)</code>.</p><figure class="demo">
+<pre><code>def twice(f : Q -&gt; Q) : Q -&gt; Q =
+  fun x : Q =&gt; f(f(x));
+
+def inc(x : Q) : Q = x+1;
+
+typeof twice;
+eval twice(inc)(5);
+eval twice(square)(2);</code></pre>
+<figcaption><samp>(Q -&gt; Q) -&gt; Q -&gt; Q
+7
+16</samp><a class="inline" href="/lab/sprig/studio/playground/#example=twice">Run this example<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></figcaption>
+</figure><p>There is a small distinction worth making. In <code>f(a)(b)</code> I apply the function obtained from <code>f(a)</code> to <code>b</code>. In <code>f((a,b))</code> I give <code>f</code> a single pair.</p></div></section>
+<section class="chapter" id="local"><h2>Local definitions</h2><div><p>In <code>let x = t in e</code>, the name <code>x</code> denotes the value of <code>t</code> within <code>e</code>. In <code>if b then t else u</code>, the guard must have type <code>Bool</code>. Both branches must have the same type.</p><a class="inline" href="/lab/sprig/studio/semantics/#scope">Which binding of x is used?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section>
+<section class="chapter" id="void"><h2>The empty type</h2><div><p>What should I put in the left clause of a case distinction on <code>Void + Q</code>? Given <code>x</code> of type <code>Void</code>, the expression <code>absurd(x)</code> has whatever result type is required.</p><figure class="demo">
+<pre><code>def get(c : Void + Q) : Q =
+  case c of
+    left(x)  =&gt; absurd(x)
+  | right(y) =&gt; y;
+
+eval get(right(8));</code></pre>
+<figcaption><samp>8</samp><a class="inline" href="/lab/sprig/studio/playground/#example=empty">Run this example<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></figcaption>
+</figure></div></section>
+
+</main>
+<footer class="wrap"><a class="lab-return" href="/lab/sprig/about/index.html">About Sprig</a><a class="lab-return" href="/lab/index.html">Lab</a></footer>
+</body>
+</html>

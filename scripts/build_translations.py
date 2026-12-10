@@ -13,9 +13,12 @@ PAGES = json.loads((ROOT/'i18n/pages.json').read_text())
 def norm(text): return ' '.join(str(text).split())
 def eligible(node):
     return not (isinstance(node,(Comment,Doctype)) or node.find_parent(attrs={"translate":"no"}) or node.find_parent(['script','style','svg']) or node.parent.name in ('script','style','svg') or node.find_parent(class_=['pub-title-line','pub-authors','authors']) or (node.parent.name=='em' and node.find_parent(class_='venue')))
+def translation_key(node):
+    # A short label can have distinct meanings, e.g. spoken and programming languages.
+    return node.parent.get('data-i18n', norm(node))
 def strings(soup):
     for node in soup.find_all(string=True):
-        value=norm(node)
+        value=translation_key(node)
         if eligible(node) and value and re.search('[a-zA-ZÀ-ž]',value): yield value
     for el in soup.find_all(True):
         for a in ('aria-label','alt','title','placeholder','label'):
@@ -53,7 +56,7 @@ def localize(name,locale,catalog):
     for el in soup.select('.language-tools,.translation-origin'):el.decompose()
     soup.html['lang']='pt-PT' if locale=='pt' else locale
     for node in list(soup.find_all(string=True)):
-        key=norm(node)
+        key=translation_key(node)
         if eligible(node) and key in catalog:
             original=str(node); lead=original[:len(original)-len(original.lstrip())]; tail=original[len(original.rstrip()):]
             if catalog[key].endswith(('’', "'")): tail=''

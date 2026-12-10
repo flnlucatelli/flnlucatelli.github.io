@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 106" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M73 14 C73 35 28 36 28 57" stroke="#176b68" stroke-width="1.8"/>
+<path d="M73 14 C73 35 106 32 106 53" stroke="#176b68" stroke-width="1.8"/>
+<path d="M106 53 C106 74 80 70 80 91" stroke="#a24e2d" stroke-width="1.8"/>
+<path d="M106 53 C106 74 133 70 133 91" stroke="#a24e2d" stroke-width="1.8"/>
+<circle cx="28" cy="57" r="12" fill="#eff7f4" stroke="#176b68" stroke-width="1.6"/>
+<text x="28" y="62" text-anchor="middle" fill="#176b68" font-size="15.5" font-style="italic" font-family="Georgia, Times New Roman, serif">Q</text>
+<circle cx="80" cy="91" r="12" fill="#eff7f4" stroke="#176b68" stroke-width="1.6"/>
+<text x="80" y="96" text-anchor="middle" fill="#176b68" font-size="15.5" font-style="italic" font-family="Georgia, Times New Roman, serif">Q</text>
+<circle cx="133" cy="91" r="12" fill="#eff7f4" stroke="#176b68" stroke-width="1.6"/>
+<text x="133" y="96" text-anchor="middle" fill="#176b68" font-size="15.5" font-style="italic" font-family="Georgia, Times New Roman, serif">Q</text>
+<circle cx="73" cy="14" r="12" fill="#18384f" stroke="#18384f" stroke-width="1.6"/>
+<path d="M68 14L78 14" stroke="white" stroke-width="1.8"/>
+<path d="M73 9L73 19" stroke="white" stroke-width="1.8"/>
+<circle cx="106" cy="53" r="12" fill="#a24e2d" stroke="#a24e2d" stroke-width="1.6"/>
+<path d="M102 49L110 57" stroke="white" stroke-width="1.8"/>
+<path d="M102 57L110 49" stroke="white" stroke-width="1.8"/>
+</svg>

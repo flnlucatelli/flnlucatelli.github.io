@@ -16,7 +16,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Skip to main content": [
     "index.html",
@@ -35,7 +37,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "FLN": [
     "index.html",
@@ -45,7 +49,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Research": [
     "index.html",
@@ -64,7 +70,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Projects": [
     "index.html",
@@ -83,7 +91,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Lab": [
     "index.html",
@@ -102,7 +112,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Ph.D. students": [
     "index.html",
@@ -121,7 +133,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Talks": [
     "index.html",
@@ -140,7 +154,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Positions": [
     "index.html",
@@ -159,7 +175,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Contact": [
     "index.html",
@@ -170,7 +188,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Ph.D. in Mathematics": [
     "index.html",
@@ -274,7 +294,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "External profiles, selected links, and contact.": [
     "index.html"
@@ -300,7 +322,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Primary navigation": [
     "index.html",
@@ -310,7 +334,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Portrait of Fernando Lucatelli Nunes": [
     "index.html"
@@ -329,7 +355,9 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Fernando Lucatelli Nunes | Research": [
     "Research.html"
@@ -1690,15 +1718,17 @@
   "I have put a few of these implementations here to illustrate what I mean by a semantics-driven solution.": [
     "lab/index.html"
   ],
-  "Backpropagation": [
+  "Programming languages": [
     "lab/index.html",
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/backpropagation/index.html"
+    "lab/backpropagation/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
-  "One can backpropagate derivatives. What else can one backpropagate?": [
+  "What can I express in a programming language by making a little more of its semantics explicit in the types?": [
     "lab/index.html",
-    "lab/backpropagation/index.html"
+    "lab/languages/index.html"
   ],
   "Given a construction on the denotations of programs, how does one turn it into a transformation of the programs themselves?": [
     "lab/index.html",
@@ -1710,9 +1740,16 @@
   "V-KLEI · Lab · Fernando Lucatelli Nunes": [
     "lab/v-klei/about/index.html"
   ],
+  "Backpropagation languages": [
+    "lab/v-klei/about/index.html",
+    "lab/p-klei/about/index.html",
+    "lab/backpropagation/index.html",
+    "lab/languages/index.html"
+  ],
   "The linear case": [
     "lab/v-klei/about/index.html",
-    "lab/backpropagation/index.html"
+    "lab/backpropagation/index.html",
+    "lab/languages/index.html"
   ],
   "To which account should I credit the amount on a receipt?": [
     "lab/v-klei/about/index.html"
@@ -1720,7 +1757,8 @@
   "Abstract": [
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/sprig/about/index.html"
   ],
   "In V-KLEI, I give a type of points, a vector space and an idempotent on the pair. This allows me, in particular, to vary the space of admissible vectors with the point.": [
     "lab/v-klei/about/index.html"
@@ -1731,7 +1769,8 @@
   "Open the studio": [
     "lab/v-klei/about/index.html",
     "lab/p-klei/about/index.html",
-    "lab/klei-ad/about/index.html"
+    "lab/klei-ad/about/index.html",
+    "lab/sprig/about/index.html"
   ],
   "Source on GitHub": [
     "lab/v-klei/about/index.html",
@@ -1752,7 +1791,8 @@
   ],
   "Run the example": [
     "lab/v-klei/about/index.html",
-    "lab/p-klei/about/index.html"
+    "lab/p-klei/about/index.html",
+    "lab/sprig/about/index.html"
   ],
   "The studios and their documentation are in English.": [
     "lab/v-klei/about/index.html",
@@ -1765,14 +1805,17 @@
     "lab/klei-ad/about/index.html",
     "lab/backpropagation/index.html",
     "lab/transformations/index.html",
-    "lab/references/index.html"
+    "lab/references/index.html",
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
   ],
   "P-KLEI · Lab · Fernando Lucatelli Nunes": [
     "lab/p-klei/about/index.html"
   ],
   "The cartesian case": [
     "lab/p-klei/about/index.html",
-    "lab/backpropagation/index.html"
+    "lab/backpropagation/index.html",
+    "lab/languages/index.html"
   ],
   "Which sensor, if any, did I consult to obtain this reading?": [
     "lab/p-klei/about/index.html"
@@ -1828,7 +1871,10 @@
   "Run the source program": [
     "lab/klei-ad/about/index.html"
   ],
-  "Backpropagation · Lab · Fernando Lucatelli Nunes": [
+  "Backpropagation languages · Lab · Fernando Lucatelli Nunes": [
+    "lab/backpropagation/index.html"
+  ],
+  "One can backpropagate derivatives. What else can one backpropagate?": [
     "lab/backpropagation/index.html"
   ],
   "Which part of the input gave rise to a given output? This question, for instance, can itself be propagated backwards.": [
@@ -1841,10 +1887,12 @@
     "lab/backpropagation/index.html"
   ],
   "I send a vector back by a linear map. The map may depend on the input.": [
-    "lab/backpropagation/index.html"
+    "lab/backpropagation/index.html",
+    "lab/languages/index.html"
   ],
   "I send a query back by a map of pointed sets. The distinguished point allows for an empty answer.": [
-    "lab/backpropagation/index.html"
+    "lab/backpropagation/index.html",
+    "lab/languages/index.html"
   ],
   "Program transformations · Lab · Fernando Lucatelli Nunes": [
     "lab/transformations/index.html"
@@ -1887,6 +1935,44 @@
   ],
   "The correctness argument by logical relations for languages with recursion.": [
     "lab/references/index.html"
+  ],
+  "Languages · Lab · Fernando Lucatelli Nunes": [
+    "lab/languages/index.html"
+  ],
+  "Simply typed language": [
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
+  ],
+  "A simply typed language with tuples, variants and function types.": [
+    "lab/languages/index.html",
+    "lab/sprig/about/index.html"
+  ],
+  "Sprig · Lab · Fernando Lucatelli Nunes": [
+    "lab/sprig/about/index.html"
+  ],
+  "A square is, of course, a rectangle. Why distinguish the two?": [
+    "lab/sprig/about/index.html"
+  ],
+  "I may specify a square by giving the length of one side. I may also regard it as a rectangle and give the same length twice.": [
+    "lab/sprig/about/index.html"
+  ],
+  "In Sprig I can retain this distinction by taking a variant type. The function which computes the area happens to forget it.": [
+    "lab/sprig/about/index.html"
+  ],
+  "Open the playground": [
+    "lab/sprig/about/index.html"
+  ],
+  "Syntax and examples": [
+    "lab/sprig/about/index.html"
+  ],
+  "Two descriptions of the same square": [
+    "lab/sprig/about/index.html"
+  ],
+  "The two arguments are distinct. Both evaluations give 9. Replacing the second 3 in the pair by 4, I obtain 12.": [
+    "lab/sprig/about/index.html"
+  ],
+  "The Sprig studio is in English.": [
+    "lab/sprig/about/index.html"
   ],
   "Languages": [
     "shared interface"

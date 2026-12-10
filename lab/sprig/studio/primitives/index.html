@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primitives · Sprig</title>
+<meta name="description" content="The primitive operations of Sprig, their types and numerical interpretation.">
+<link rel="canonical" href="https://flnlucatelli.github.io/lab/sprig/studio/primitives/">
+<link rel="icon" href="/lab/figures/sprig.svg">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/lab/sprig/studio/sprig.css">
+<link rel="license" href="/lab/klei-ad/studio/runtime/NOTICE.txt">
+<script defer src="/lab/return.js"></script>
+
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="mast"><div class="wrap bar">
+<a aria-label="Sprig overview" class="brand-sprig" href="/lab/sprig/studio/"><img width="54" height="36" src="/lab/figures/sprig.svg" alt="">Sprig</a>
+<nav aria-label="Sprig"><a href="/lab/sprig/studio/">Overview</a><a href="/lab/sprig/studio/playground/">Playground</a><a href="/lab/sprig/studio/syntax/">Syntax</a><a href="/lab/sprig/studio/primitives/" aria-current="page">Primitives</a><a href="/lab/sprig/studio/semantics/">Semantics</a></nav>
+<a class="lab-return" href="/lab/languages/index.html">← Languages</a>
+</div></header>
+<main id="content" class="wrap primitives">
+<header class="intro"><h1>Primitives</h1><p>I use <code>Q</code> for the rationals. A decimal literal such as <code>1.25</code> denotes exactly <code>5/4</code>.</p></header>
+<section class="chapter"><h2>Scalars</h2><div><dl class="ops"><dt><code>+ &nbsp; - &nbsp; *</code></dt><dd>Addition, subtraction and multiplication. I write <code>-x</code> for the additive inverse. The slash in <code>2/3</code> is part of the rational literal.</dd><dt><code>lt(x,y)</code></dt><dd>The Boolean value of <i>x &lt; y</i>.</dd><dt><code>abs &nbsp; square &nbsp; cube</code></dt><dd>Absolute value, square and cube. Each has type <code>Q -&gt; Q</code>.</dd><dt><code>relu(x)</code></dt><dd>The maximum of 0 and <i>x</i>.</dd><dt><code>sin &nbsp; cos &nbsp; tanh</code></dt><dd>Sine, cosine and hyperbolic tangent.</dd><dt><code>sigmoid &nbsp; softplus</code></dt><dd>The functions 1/(1 + exp(−<i>x</i>)) and log(1 + exp(<i>x</i>)), respectively.</dd></dl><p>The last five operations return rational approximations. The exactness of rational arithmetic does not make the sine of a rational number rational.</p><figure class="demo">
+<pre><code>eval 1/2 + 1/3;
+eval 1.25 * 2/5;
+eval if lt(2,3) then cube(2) else 0;</code></pre>
+<figcaption><samp>5/6
+1/2
+8</samp><a class="inline" href="/lab/sprig/studio/playground/#example=numeric">Run this example<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></figcaption>
+</figure></div></section>
+<section class="chapter"><h2>Tuples</h2><div><p>Let <code>u</code> and <code>v</code> have type <code>Q[n]</code> and <code>a</code> have type <code>Q</code>.</p><dl class="ops"><dt><code>vadd(u,v) &nbsp; vsub(u,v)</code></dt><dd>Componentwise addition and subtraction.</dd><dt><code>vscale(a,u)</code></dt><dd>Multiplication of every entry by the scalar <code>a</code>.</dd><dt><code>dot(u,v)</code></dt><dd>The sum of the products of corresponding entries.</dd><dt><code>sum(u) &nbsp; mean(u)</code></dt><dd>The sum and arithmetic mean of the entries.</dd><dt><code>mse(u,v)</code></dt><dd>The mean of the squares of the componentwise differences.</dd><dt><code>softmax(u)</code></dt><dd>Exponentiate each entry and divide by the sum of the exponentials, using rational approximations.</dd></dl><p>The operations <code>mean</code>, <code>mse</code> and <code>softmax</code> require a nonempty tuple. If I pass <code>sum</code> as a function, I may have to specify its dimension.</p><figure class="demo">
+<pre><code>def u : Q[3] = (1,2,3);
+def v : Q[3] = (3,2,1);
+
+typeof (sum : Q[3] -&gt; Q);
+eval vadd(u,v);
+eval dot(u,v);
+eval mean(u);</code></pre>
+<figcaption><samp>Q * Q * Q -&gt; Q
+(4, (4, 4))
+10
+2</samp><a class="inline" href="/lab/sprig/studio/playground/#example=vector">Run this example<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></figcaption>
+</figure></div></section>
+<section class="chapter"><h2>In Haskell</h2><div><p>To add a primitive, I give its constructor and signature in <code>Source.Primitive</code> and its interpretation in <code>Source.Eval</code>. For instance, <code>PCube</code> has scalar argument and result, and its interpretation sends <i>x</i> to <i>x³</i>.</p><a class="inline" href="/lab/sprig/studio/semantics/">How evaluation works<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section>
+
+</main>
+<footer class="wrap"><a class="lab-return" href="/lab/sprig/about/index.html">About Sprig</a><a class="lab-return" href="/lab/index.html">Lab</a></footer>
+</body>
+</html>

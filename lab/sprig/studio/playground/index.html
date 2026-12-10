@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground · Sprig</title>
+<meta name="description" content="Write, typecheck and evaluate a Sprig program in the browser.">
+<link rel="canonical" href="https://flnlucatelli.github.io/lab/sprig/studio/playground/">
+<link rel="icon" href="/lab/figures/sprig.svg">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/lab/sprig/studio/sprig.css">
+<link rel="license" href="/lab/klei-ad/studio/runtime/NOTICE.txt">
+<script defer src="/lab/return.js"></script>
+<script defer src="/lab/sprig/studio/playground.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="mast"><div class="wrap bar">
+<a aria-label="Sprig overview" class="brand-sprig" href="/lab/sprig/studio/"><img width="54" height="36" src="/lab/figures/sprig.svg" alt="">Sprig</a>
+<nav aria-label="Sprig"><a href="/lab/sprig/studio/">Overview</a><a href="/lab/sprig/studio/playground/" aria-current="page">Playground</a><a href="/lab/sprig/studio/syntax/">Syntax</a><a href="/lab/sprig/studio/primitives/">Primitives</a><a href="/lab/sprig/studio/semantics/">Semantics</a></nav>
+<a class="lab-return" href="/lab/languages/index.html">← Languages</a>
+</div></header>
+<main id="content" class="wrap playground">
+
+<header class="play-heading"><h1>Playground</h1>
+<p>Use <code>typeof</code> for a type and <code>eval</code> for a value.</p></header>
+<div class="workbench">
+<div class="toolbar">
+<label class="choice" for="examples">Example <select id="examples"><option value="area">A square or a rectangle</option><option value="pairs">Pairs and projections</option><option value="twice">A function as an argument</option><option value="closure">Which x?</option><option value="empty">The empty type</option><option value="vector">Tuples of rationals</option><option value="numeric">Rational arithmetic</option><option value="injection">The other summand</option><option value="custom" disabled>Edited program</option></select></label>
+<button type="button" class="quiet" id="reset">Reset</button>
+<label class="tick"><input type="checkbox" checked id="live"> Live evaluation</label>
+<button type="button" id="run" class="primary">Run</button></div>
+<div class="panes"><div class="panel">
+<div class="cap"><label for="source">Program</label><button type="button" class="quiet" id="copy">Copy link</button></div>
+<div class="editor"><pre id="numbers" aria-hidden="true"></pre><textarea id="source" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-describedby="hint">type Shape = Q + Q[2];
+
+def area(s : Shape) : Q =
+  case s of
+    left(a)  =&gt; a*a
+  | right(p) =&gt; fst(p)*snd(p);
+
+eval area(left(3));
+eval area(right((3,3)));</textarea></div>
+</div><section class="panel result">
+<div class="cap"><h2>Result</h2><span id="status" role="status">Loading…</span></div>
+<pre id="output" aria-live="polite" tabindex="0"></pre>
+<button id="locate" type="button" hidden>Go to error</button>
+</section></div></div>
+<div class="explain"><p id="hint"></p><span><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> to run</span></div>
+<p id="confirmation" role="status"></p>
+<noscript>Enable JavaScript to run the interpreter.</noscript>
+<script type="application/json" id="programs">{"area": {"code": "type Shape = Q + Q[2];\n\ndef area(s : Shape) : Q =\n  case s of\n    left(a)  => a*a\n  | right(p) => fst(p)*snd(p);\n\neval area(left(3));\neval area(right((3,3)));", "note": "Replace the second 3 in the pair by 4. To inspect the type, append “typeof area;”."}, "pairs": {"code": "def swap(p : Q * Bool) : Bool * Q =\n  (snd(p), fst(p));\n\ntypeof swap;\neval swap((2/3, true));", "note": "The two projections have different types. Interchanging them changes the type of the pair."}, "twice": {"code": "def twice(f : Q -> Q) : Q -> Q =\n  fun x : Q => f(f(x));\n\ndef inc(x : Q) : Q = x+1;\n\ntypeof twice;\neval twice(inc)(5);\neval twice(square)(2);", "note": "Applying twice to inc gives a function. I can apply the resulting function to 5."}, "closure": {"code": "eval let x = 1 in\n     let add = fun y : Q => x+y in\n     let x = 100 in add(2);", "note": "The function was defined where x was 1. The inner binding of x has no effect on that definition."}, "empty": {"code": "def get(c : Void + Q) : Q =\n  case c of\n    left(x)  => absurd(x)\n  | right(y) => y;\n\neval get(right(8));", "note": "There is no value of type Void. The left branch consequently has no argument on which to run."}, "vector": {"code": "def u : Q[3] = (1,2,3);\ndef v : Q[3] = (3,2,1);\n\ntypeof (sum : Q[3] -> Q);\neval vadd(u,v);\neval dot(u,v);\neval mean(u);", "note": "A triple is represented by a pair whose second entry is a pair."}, "numeric": {"code": "eval 1/2 + 1/3;\neval 1.25 * 2/5;\neval if lt(2,3) then cube(2) else 0;", "note": "The decimal 1.25 is read as a rational number."}, "injection": {"code": "typeof (left(3) : Q + Bool);\neval (left(3) : Q + Bool);\neval (right(false) : Q + Bool);", "note": "Without an expected sum type, left(3) alone leaves the second summand unspecified."}}</script>
+</main>
+<footer class="wrap"><a class="lab-return" href="/lab/sprig/about/index.html">About Sprig</a><a class="lab-return" href="/lab/index.html">Lab</a></footer>
+</body>
+</html>
