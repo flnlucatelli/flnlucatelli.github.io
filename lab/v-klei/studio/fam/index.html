@@ -570,7 +570,7 @@ self.onmessage = async ({data}) => {
         message('Interpreter could not start. ' + reason, 'error');
       };
       worker.onerror = event => failed(event.message || 'Browser worker unavailable.');
-      fetch('../runtime/interpreter-04bc5f1332d1.wasm').then(response => {
+      fetch('../runtime/interpreter-f62366906b4c.wasm').then(response => {
         if (!response.ok) throw new Error('Cannot load the interpreter (HTTP ' + response.status + ').');
         return response.arrayBuffer();
       }).then(bytes => {

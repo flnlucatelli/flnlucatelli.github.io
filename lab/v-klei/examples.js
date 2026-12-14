@@ -15,6 +15,19 @@ eval sq(3);
 sq(3; 2);`
   },
   {
+    id: "walk",
+    title: "A walk on the integers",
+    file: "walk.tgt",
+    note: "The count and the position are discrete. I have chosen a rational space at the position. What happens to the 7?",
+    source: `type Count = (Nat, Zero, id);
+type Site = (Int, Q, id);
+
+arrow step(p : Count * Site) : Count * Site =
+  (fst(p)+1, snd(p)-1) | w => (zero, snd(w));
+
+step((4,0); ((),7));`
+  },
+  {
     id: "coproduct",
     title: "A coproduct",
     file: "coproduct.tgt",

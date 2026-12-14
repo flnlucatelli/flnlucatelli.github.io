@@ -246,17 +246,20 @@ m_forget(p_true; [7]);</code></pre>
 <td>Independent symbolic <code>.famq</code> text, including varying ranks and nontrivial base projectors.</td>
 </tr>
 <tr class="odd">
-<td><code>run FILE EXPR P-KLEI SEED</code></td>
+<td><code>run FILE EXPR POINT SEED</code></td>
 <td>A compiled map, an input representative, a vector representative</td>
 <td>The destination point and linear result in the fibre of the fixed input.</td>
 </tr>
 <tr class="even">
-<td><code>run-source FILE EXPR P-KLEI SEED</code></td>
+<td><code>run-source FILE EXPR POINT SEED</code></td>
 <td>The same input</td>
 <td>The linear result transported back to its original ambient source representative.</td>
 </tr>
 </tbody>
 </table>
+<p>For instance, in <a href="https://github.com/flnlucatelli/KLEI/blob/main/to-family/examples/walk.tgt">a walk on the integers</a> the family has index set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℕ</mi><mo>×</mo><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">\mathbb N\times\mathbb Z</annotation></semantics></math>. The fibre at each pair is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>⊕</mo><mi>ℚ</mi></mrow><annotation encoding="application/x-tex">0\oplus\mathbb Q</annotation></semantics></math>. I can ask what happens to a particular weight by running</p>
+<pre class="sh"><code>cabal run -v0 kar-to-fam -- run examples/walk.tgt step &#39;(4,0)&#39; &#39;((),7)&#39;</code></pre>
+<p>I obtain <code>value = (5, -1); linear = ((), 7)</code>. Both indices of the map are computed on demand. A finite table would require infinitely many rows, and the symbolic rational syntax has a different index set.</p>
 <p><code>emit</code> exports mathematical objects and arrows. Queries in its input are checked as part of the source module. The observations to perform on the output are written in the destination syntax. Finite output names separate object, map and point namespaces with <code>F_</code>, <code>m_</code>, and <code>p_</code>. The unit point is <code>pUnit</code>. Punctuation and underscores in an original name are encoded by their hexadecimal character codes.</p>
 <p>The in-memory compiler works for rational point indices, function closures and infinite direct sums as well. Its output can be applied by the destination interpreter after compilation. Serialization to <code>.fam</code> currently requires finite tables. For a scalar rational-indexed module use <code>emit-q</code>; the standalone <code>famq</code> interpreter reads its output. For instance <code>cabal run -v0 kar-to-fam -- emit-q examples/rational.tgt --arrow square</code> emits the point expression <code>x*x</code> and the coefficient <code>2*x</code>, which apply at every rational input. The full symbolic grammar and its limits are explained in the tutorial. An assumed source projector carries its original mathematical obligation throughout the translation.</p>
 <p>The <a href="../../../fam/from-klei/guide/index.html#chapter-1">implementation tutorial</a> gives the functoriality proof, the relation between the two observers, and the construction of coordinates.</p>

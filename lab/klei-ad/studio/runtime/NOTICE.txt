@@ -1,5 +1,5 @@
 KarCHAD studio — browser runtime
-SHA-256: bab10800dd7dec03e7bb87d98fc3d36707d24599bfaf98f5eece5031b53e3f15
+SHA-256: 815b7b1edc9f868d02201cbe2f41c9eb46f21e48e9675b3ed671ef69f82d46c4
 
 This interpreter was compiled with the GHC/WASI toolchain. It statically links GNU MP 6.3.0 under the GNU Lesser General Public License, version 3 or later.
 

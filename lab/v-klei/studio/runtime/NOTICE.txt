@@ -1,5 +1,5 @@
 V-KLEI studio — browser runtime
-SHA-256: 04bc5f1332d19e1123812a2f48a5ea56669e26e5e665b12384602813185d0ed5
+SHA-256: f62366906b4c164fd25c938e681a34e956c8da47c21d0b2a16bb8ab230bea6bf
 
 This interpreter was compiled with the GHC/WASI toolchain. It statically links GNU MP 6.3.0 under the GNU Lesser General Public License, version 3 or later.
 

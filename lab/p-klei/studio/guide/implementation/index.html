@@ -110,12 +110,46 @@ summary{cursor:pointer}
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="head"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">p</span> P-KLEI studio</a><a class="source-link" href="../../point/">P-KLEI playground</a></div></header>
 <div class="shell"><nav class="rail" aria-label="Studio navigation"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html" aria-current="page">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav><main id="main"><details class="nav-mobile"><summary>Studio pages</summary><nav aria-label="Browse studio"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html" aria-current="page">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav></details><p class="category">Notes</p><h1>Implementing the pointed languages</h1><article>
-<p>I use a deep embedding because I want to inspect a declaration before
-deciding whether it denotes an object or an arrow. A finite list of rows
-can propose a projector, supply a primitive, or describe a program after
-translation. Its meaning depends on its type and on the constructor that
-introduced it.</p>
+<p>How do I represent a map of pointed sets in Haskell? For the square
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+I can give the backwards map simply by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>↦</mo><mn>2</mn><mi>x</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">w \mapsto 2xw</annotation></semantics></math>.
+I could hardly expect the interpreter to tabulate its values. On the
+other hand, when I give a map by a finite table, I want the interpreter
+to inspect every row. I use a deep embedding so that I can inspect these
+declarations before interpreting them.</p>
 <h2 id="from-text-to-an-arrow">From text to an arrow</h2>
+<p><code>PKlei.run</code> reads an ordinary declaration such as</p>
+<pre class="text"><code>arrow square(x : Q) : Q = x*x | w =&gt; 2*x*w;
+run square(3; 1);</code></pre>
+<p>Here <code>Q</code> specifies rational points and rational directions
+with zero as distinguished element. For <code>Bool</code> the point is
+Boolean and the only direction is the basepoint. For <code>Nat</code>
+and <code>Int</code> I use the same singleton of directions as for
+<code>Bool</code>, with distinct witnesses for the point carriers. All
+four are available from the beginning of a program. The interpreter
+checks the types and verifies linearity in <code>w</code> with
+<code>x</code> fixed. It then reads the linear map as a pointed
+function. At 3 it computes 9 and the function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>↦</mo><mn>6</mn><mi>w</mi></mrow><annotation encoding="application/x-tex">w \mapsto 6w</annotation></semantics></math>.
+Applying this function to 1 gives 6.</p>
+<p>Why keep a separate representation of the pointed arrow? The
+operation <code>positive[Q]</code> sends a rational direction to its
+nonnegative part. This preserves zero and fails to preserve addition.
+Once I have the pointed action of <code>square</code>, I can compose it
+with this operation. The interpreter evaluates both functions at the
+supplied arguments.</p>
+<h2 id="when-i-give-a-table">When I give a table</h2>
+<p>A <code>finite { … }</code> block introduces a local calculation. In
+<code>set Level = {low, high};</code>, the order in which I list the
+elements is significant if I subsequently use <code>Level</code> to
+index the columns of a table. Elaboration replaces a set name by its
+list of elements, so the transformations on checked tables need no extra
+case for a named set. In particular, <code>Fin[3]</code> and
+<code>{0,1,2}</code> elaborate to the same list. A transformation with
+target P-KLEI prints the resulting declarations inside a new
+<code>finite</code> block.</p>
 <p><code>Pointed.Syntax</code> parses declarations with
 <code>ReadP</code> from <code>base</code>. A table in an
 <code>arrow</code> declaration, an explicit <code>project</code> term
@@ -191,25 +225,13 @@ selects its tagged direction in the function component. PFam records
 these possibilities one fibre at a time. P-KLEI uses a common host with
 a projector. PBase can represent the result when all the required fibres
 fit one uniform pointed set.</p>
-<h2 id="symbolic-numerical-observations">Symbolic numerical
-observations</h2>
-<p>A program beginning with <code>numeric {</code> takes another path in
-the P-KLEI interpreter. The block elaborates the vector syntax,
-including its type and linearity checks. A numerical pointed observation
-keeps the forward computation and supplies a basepoint-preserving
-backwards function. For an arrow introduced with <code>forget</code>
-this function is the existing linear action. A pointed primitive such as
-<code>positive[R]</code> can instead use a nonlinear function fixing
-zero. This representation evaluates at the supplied point and seed, so
-the interpreter can work over an infinite rational carrier without
-materialising a table.</p>
-<h3 id="language-extensions-in-the-numerical-kernel">Language extensions
-in the numerical kernel</h3>
-<p>The numerical block reuses the typed Haskell kernel of V-KLEI. In
-<code>Pointed.Numeric</code>, <code>GADTs</code> keep an arrow together
-with witnesses for its endpoints, and <code>TypeFamilies</code> give the
-types of its points and directions. The underlying kernel uses these and
-several further GHC extensions.</p>
+<h2 id="language-extensions-in-the-interpreter">Language extensions in
+the interpreter</h2>
+<p>For the ordinary declarations I reuse the typed Haskell kernel of
+V-KLEI. In <code>Pointed.Ordinary</code>, <code>GADTs</code> keep an
+arrow together with witnesses for its endpoints, and
+<code>TypeFamilies</code> give the types of its points and directions.
+The underlying kernel uses these and several further GHC extensions.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -271,10 +293,12 @@ additions.</td>
 <p>The adapter in <code>riet-web/Main.hs</code> runs the same
 interpreter and compilers as the native executables. GHC compiles them
 to WebAssembly using WASI. A worker supplies the program on standard
-input and returns the output and diagnostics to the page. Stopping a run
-terminates that worker. The studio allows fifteen seconds and 512 KiB of
-output per run, which matters when a function type has many finite
-inhabitants.</p>
+input and returns the output and diagnostics to the page. In the P-KLEI
+editor I send the additional observation separately. The parser can then
+interpret it in the final finite block if there is one at the end of the
+program. Stopping a run terminates that worker. The studio allows
+fifteen seconds and 512 KiB of output per run, which matters when a
+function type has many finite inhabitants.</p>
 <p>For the concrete grammar, Haskell representation and tests, see the
 <a href="../../guide/kernel/index.html">core implementation notes</a>.</p>
 <p>The browser interpreter uses GNU MP. Its <a href="../../runtime/NOTICE.txt">licences and relinking instructions</a> accompany the <a href="../../runtime/relink.zip">object files and sources</a>.</p>

@@ -50,22 +50,27 @@
 <a class="more" href="https://github.com/flnlucatelli/POINT">Quellcode auf GitHub<svg aria-hidden="true" class="go" height="16" viewbox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
 <a class="more" href="/de/lab/references/index.html">Literatur</a>
 </div></div></section><section class="calculation">
-<div><h2>Zweimal derselbe Messwert</h2><p>Ich habe bewusst in beide Zeilen denselben Sensor eingetragen. Es ist der idempotente Endomorphismus im Typ der Messwerte, der die Anfrage „origin“ bei einem zwischengespeicherten Wert auf * abbildet.</p>
-<a class="run" href="/lab/p-klei/studio/point/#program=type+Reading+%3D+%5Bfresh%2C+cached%5D+%2A+%5Bsensor%5D+split+%7B%0A++fresh++-%3E+fresh++%5Bsensor%5D%3B%0A++cached+-%3E+cached+%5B%2A%5D%3B%0A%7D%3B%0Atype+Display+%3D+%5Bshown%5D+%2A+%5Borigin%5D%3B%0A%0Aarrow+display+%3A+Reading+-%3E+Display+%3D+project+%7B%0A++fresh++-%3E+shown+%5Bsensor%5D%3B%0A++cached+-%3E+shown+%5Bsensor%5D%3B%0A%7D%3B%0A%0Arun+display%28fresh%3B+origin%29%3B%0Arun+display%28cached%3B+origin%29%3B%0A" hreflang="en">Beispiel ausführen<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
+<div><h2>Zweimal derselbe Messwert</h2><p>Hier zähle ich in einem finite-Block alle Möglichkeiten auf. Ich habe bewusst in beide Zeilen denselben Sensor eingetragen. Es ist der idempotente Endomorphismus im Typ der Messwerte, der die Anfrage „origin“ bei einem zwischengespeicherten Wert auf * abbildet.</p>
+<a class="run" href="/lab/p-klei/studio/point/#program=finite+%7B%0A++set+Source+%3D+%7Bfresh%2C+cached%7D%3B%0A++set+Queries+%3D+%7Bsensor%7D%3B%0A%0A++type+Reading+%3D+Source+%2A+Queries+split+%7B%0A++++fresh++-%3E+fresh++%5Bsensor%5D%3B%0A++++cached+-%3E+cached+%5B%2A%5D%3B%0A++%7D%3B%0A++type+Display+%3D+%5Bshown%5D+%2A+%5Borigin%5D%3B%0A%0A++arrow+display+%3A+Reading+-%3E+Display+%3D+project+%7B%0A++++fresh++-%3E+shown+%5Bsensor%5D%3B%0A++++cached+-%3E+shown+%5Bsensor%5D%3B%0A++%7D%3B%0A%0A++run+display%28fresh%3B+origin%29%3B%0A++run+display%28cached%3B+origin%29%3B%0A%7D%0A" hreflang="en">Beispiel ausführen<svg aria-hidden="true" class="go" height="21" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
 <small>Die Studios und die zugehörige Dokumentation sind auf Englisch.</small></div>
-<pre dir="ltr" tabindex="0" translate="no"><code>type Reading = [fresh, cached] * [sensor] split {
-  fresh  -&gt; fresh  [sensor];
-  cached -&gt; cached [*];
-};
-type Display = [shown] * [origin];
+<pre dir="ltr" tabindex="0" translate="no"><code>finite {
+  set Source = {fresh, cached};
+  set Queries = {sensor};
 
-arrow display : Reading -&gt; Display = project {
-  fresh  -&gt; shown [sensor];
-  cached -&gt; shown [sensor];
-};
+  type Reading = Source * Queries split {
+    fresh  -&gt; fresh  [sensor];
+    cached -&gt; cached [*];
+  };
+  type Display = [shown] * [origin];
 
-run display(fresh; origin);
-run display(cached; origin);</code></pre>
+  arrow display : Reading -&gt; Display = project {
+    fresh  -&gt; shown [sensor];
+    cached -&gt; shown [sensor];
+  };
+
+  run display(fresh; origin);
+  run display(cached; origin);
+}</code></pre>
 </section></article>
 </main>
 <p class="translation-origin"><a href="/lab/p-klei/about/index.html" hreflang="en">Englische Originalversion lesen</a></p><footer class="footer">

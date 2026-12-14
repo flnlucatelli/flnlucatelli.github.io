@@ -60,7 +60,7 @@
       openTarget.setAttribute('aria-disabled', 'true');
       return;
     }
-    const fragment = target === 'v' ? {edit: targetProgram(), mode: 'klei'} : {program: targetProgram()};
+    const fragment = target === 'v' ? {edit: targetProgram(), mode: 'klei'} : {program: generated.value, observe: query.value.trim()};
     const address = new URL(destination, location.href);
     address.hash = new URLSearchParams(fragment).toString();
     openTarget.href = address.href;
@@ -128,7 +128,8 @@
       worker.onerror = event => {
         if (active?.id === id) failure(event.message || 'The interpreter could not be loaded.');
       };
-      worker.postMessage({id, operation, source: program});
+      worker.postMessage({id, operation, source: program,
+        observation: operation === 'p' ? query.value.trim() : ''});
     } catch (error) {
       failure(error.message || String(error));
     }
@@ -136,7 +137,7 @@
 
   function probe() {
     if (!generated.value.trim()) return;
-    execute(target, targetProgram(), text => {
+    execute(target, target === 'p' ? generated.value : targetProgram(), text => {
       showResult(text.trimEnd());
       message(text.trim() ? 'Evaluation complete.' : 'The target declarations checked.', 'ok');
     });

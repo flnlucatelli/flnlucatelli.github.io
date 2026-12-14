@@ -11,7 +11,8 @@ self.onmessage = async ({data}) => {
       throw error;
     });
     const module = await moduleReady;
-    const result = self.runStudio(module, data.source, [data.operation]);
+    const args = data.observation ? [data.operation, '-', data.observation] : [data.operation];
+    const result = self.runStudio(module, data.source, args);
     self.postMessage({...result, id: data.id});
   } catch (error) {
     self.postMessage({id: data.id, ok: false, stderr: String(error.message || error)});

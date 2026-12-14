@@ -1829,7 +1829,7 @@
   "The same reading twice": [
     "lab/p-klei/about/index.html"
   ],
-  "I deliberately put the same sensor in both rows. It is the idempotent in the type of readings that sends the query “origin” to * in the cached case.": [
+  "I use a finite block here to list all the possibilities. I deliberately put the same sensor in both rows. It is the idempotent in the type of readings that sends the query “origin” to * in the cached case.": [
     "lab/p-klei/about/index.html"
   ],
   "KarCHAD · Lab · Fernando Lucatelli Nunes": [

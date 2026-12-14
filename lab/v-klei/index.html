@@ -175,7 +175,7 @@ i(true; 3);
 (i . i)(false; 3);</code></pre>
         <p>At <code>false</code> we double the vector. Doubling is certainly not idempotent. But the new point is <code>true</code>, where the linear action is the identity. That is why the first and last calls both give <code>6</code>. The middle one gives <code>3</code>.</p>
         <p class="run-example"><a data-example="flag" href="?example=flag#playground-title">Run the moving-point example</a></p>
-        <p>For a programmed projector the interpreter enumerates the points when it can and compares the linear maps on a finite basis when available. It cannot enumerate <code>Q</code>. The distinguished <code>id</code> works over any carrier. For a different projector over <code>Q</code> I can prove the equation separately and record my assumption explicitly.</p>
+        <p>For a programmed projector the interpreter enumerates the points when it can and compares the linear maps on a finite basis when available. It cannot enumerate <code>Q</code>, <code>Nat</code> or <code>Int</code>. The distinguished <code>id</code> works over any carrier. For a different projector over <code>Q</code> I can prove the equation separately and record my assumption explicitly.</p>
         <pre class="sample" tabindex="0"><code>type T = (Q, Q[2],
   assume x =&gt; x | w =&gt; (fst(w) + snd(w), zero));
 
@@ -188,6 +188,7 @@ i(8; (3,4));</code></pre>
       <section id="type-formers">
         <h3>Products, coproducts and functions</h3>
         <dl class="syntax-list">
+          <div><dt><code>Nat</code>, <code>Int</code></dt><dd>I use natural numbers for counts and integers for positions on a line. Each can be the first entry of a triple. I can give the counter the zero space and the position a rational space. In <code>type Site = (Int, Q, id);</code> I have done precisely the latter. <a data-example="walk" href="?example=walk#playground-title">Take a step on the line</a>.</dd></div>
           <div><dt><code>Q[n]</code></dt><dd>A tuple of <i>n</i> rationals. I can use it in either of the first two slots of a triple. Taking it for the points imposes no choice on the space. <a data-example="loss" href="?example=loss#playground-title">Mean squared error on Q[2]</a>.</dd></div>
           <div><dt><code>A * B</code></dt><dd>Pair the points, take the direct sum of the spaces and apply the two idempotents componentwise.</dd></div>
           <div><dt><code>A + B</code></dt><dd>Tag a point with <code>left</code> or <code>right</code>. In the same ambient direct sum, the tag selects the idempotent of the corresponding summand and sets the other vector component to zero. <a data-example="coproduct" href="?example=coproduct#playground-title">Compare the two injections</a>.</dd></div>

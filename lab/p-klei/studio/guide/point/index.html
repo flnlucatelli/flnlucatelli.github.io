@@ -110,29 +110,262 @@ summary{cursor:pointer}
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="head"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">p</span> P-KLEI studio</a><a class="source-link" href="../../point/">P-KLEI playground</a></div></header>
 <div class="shell"><nav class="rail" aria-label="Studio navigation"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav><main id="main"><details class="nav-mobile"><summary>Studio pages</summary><nav aria-label="Browse studio"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav></details><p class="category">Language guide</p><h1>P-KLEI language guide</h1><p class="reference-actions"><a href="../../point/index.html">Open P-KLEI playground</a> · <a href="../../reference/point/index.html">Syntax and semantics</a></p><article>
-<p>Can the identity of a type move a point? This is one of the first
-things I wanted to be able to write down in P-KLEI. An object of
+<p>What is a direction at a rational number? For the purposes of
+differentiation I take it to be another rational number. On the other
+hand, if I am interested in the provenance of a reading, I might take a
+direction to be a question about the sensor which supplied it. In both
+cases I want a distinguished direction.</p>
+<p>An object of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mrow><mi>𝐒</mi><mi>𝐞</mi><mi>𝐭</mi></mrow><mo>*</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Kar}(\mathrm{Copow}(\mathbf{Set}_*^{\mathrm{op}}))</annotation></semantics></math>
 consists of a set of positions, a single ambient pointed set of
 directions and an idempotent on this pair. It is the idempotent that
 plays the role of the identity. It might very well move an ambient
 point.</p>
-<p>I use tables for finite sets. A program whose first declaration is a
-<code>numeric</code> block uses a separate syntax for symbolic
-calculations, including calculations over the rationals. <a
+<p><a
 href="../../point/">Open the
 playground</a> · <a
 href="../../reference/point/">Syntax
 and runnable examples</a></p>
-<h2 id="choose-a-type-and-run-its-identity">Choose a type and run its
-identity</h2>
-<pre class="text"><code>type Flag = [low, high] * [pulse] split {
-  low  -&gt; high [*];
-  high -&gt; high [pulse];
-};
-arrow keep : Flag -&gt; Flag = identity[Flag];
-run keep(low; pulse);
-run keep(high; pulse);</code></pre>
+<h2 id="writing-an-arrow">Writing an arrow</h2>
+<pre class="text"><code>arrow square(x : Q) : Q = x*x | w =&gt; 2*x*w;
+
+run square(3; 1);
+run square(3/2; 2);
+run square(3; *);</code></pre>
+<p>I have given two functions. The first takes <code>x</code> to
+<code>x*x</code>. For each such <code>x</code>, the second sends a
+direction <code>w</code> at the square back to <code>2*x*w</code> at
+<code>x</code>. Hence the semicolon in <code>run square(3/2; 2);</code>.
+I supply the <strong>point of the domain</strong> before it and the
+<strong>direction of the codomain</strong> after it. I obtain
+<code>point = 9/4, direction = 6</code>. I can omit the direction if I
+only want the point, or supply <code>*</code> for the distinguished
+direction.</p>
+<p>The checker verifies linearity in <code>w</code>. That this
+particular linear map is the transpose of the derivative of the first
+function is a further assertion. I could have written <code>3*x*w</code>
+instead. It would have passed the very same check.</p>
+<h3 id="how-do-i-declare-a-type">How do I declare a type?</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Declaration</th>
+<th>What I have specified</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>type Scalar = Q;</code></td>
+<td>A second name for the rational line. Both points and directions are
+rational numbers. The distinguished direction is 0.</td>
+</tr>
+<tr class="even">
+<td><code>type Plane = Q[2];</code></td>
+<td>Two rational coordinates, with direction <code>(0,0)</code> as
+basepoint. I can use <code>Q[n]</code> in any of the supported
+dimensions, including 0.</td>
+</tr>
+<tr class="odd">
+<td><code>type Index = Nat;</code></td>
+<td>A natural number, including 0. The only direction is
+<code>()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>type Offset = Int;</code></td>
+<td>An integer of either sign or zero, again with a single
+direction.</td>
+</tr>
+<tr class="odd">
+<td><code>type Switch = Bool;</code></td>
+<td>The two positions <code>false</code> and <code>true</code>, with
+just one direction, printed as <code>()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>type Start = Unit;</code></td>
+<td>One position <code>()</code> and one direction. <code>Void</code>
+has no positions.</td>
+</tr>
+<tr class="odd">
+<td><code>type Gate = (Bool, Q, id);</code></td>
+<td>Boolean positions again, this time with rational directions. The
+projector is the identity.</td>
+</tr>
+<tr class="even">
+<td><code>type Reading = Q + Q * Q;</code></td>
+<td>A rational number or a pair of rational numbers. The product binds
+more tightly than the sum.</td>
+</tr>
+</tbody>
+</table>
+<p>A declaration such as <code>type Scalar = Q;</code> is an alias. With
+<code>type Line = (Q, Q, id);</code> I declare a new object, making the
+same choices of points, directions and projector. The checker
+distinguishes independently declared triples by name. This matters when
+composing arrows. The first entry in a triple specifies a set. The
+second specifies a space of directions pointed at zero. In particular
+<code>Zero</code> is the one-element space.</p>
+<pre class="text"><code>type Switch = Bool;
+arrow bit(on : Switch) : Q =
+  if on then 1 else 0
+  | w =&gt; zero;
+
+run bit(true; 7);
+run bit(false; 7);</code></pre>
+<p>I may choose any rational direction at the result of
+<code>bit</code>. What can I send back to a Boolean? Necessarily the
+unique direction. I write <code>zero</code> for it in the backwards
+clause. Although the set of Booleans is finite, I do not have to
+enumerate it to use <code>Bool</code>.</p>
+<h3 id="what-goes-back-to-a-natural-number">What goes back to a natural
+number?</h3>
+<p>Suppose that, for each natural number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+I have a polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>n</mi></msub><annotation encoding="application/x-tex">p_n</annotation></semantics></math>
+in one variable. I would like to regard the whole family as one map on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℕ</mi><mo>×</mo><mi>ℚ</mi></mrow><annotation encoding="application/x-tex">\mathbb N\times\mathbb Q</annotation></semantics></math>.
+Do I then have to differentiate with respect to the index? Here is a
+deliberately small example, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">p_n(x)=x</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n&lt;3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p_n(x)=x^2</annotation></semantics></math>
+otherwise.</p>
+<pre class="text"><code>arrow next(n : Nat) : Nat = n + 1 | w =&gt; zero;
+arrow offset(i : Int) : Int = 2*i - 1 | w =&gt; zero;
+
+arrow price(p : Nat * Q) : Q =
+  if lt(fst(p),3) then snd(p) else snd(p)*snd(p)
+  | w =&gt; (zero, if lt(fst(p),3) then w else 2*snd(p)*w);
+
+run next(4; *);
+run offset(-3; *);
+run price((2,5); 1);
+run price((4,5); 1);</code></pre>
+<p>For the last two calls the points are 5 and 25. What comes back is
+<code>((), 1)</code> in the first case and <code>((), 10)</code> in the
+second. The first coordinate has precisely one possible value. The index
+determines which polynomial I differentiate. It has no direction of
+variation of its own.</p>
+<p>I use <code>Nat</code> for the nonnegative integers and
+<code>Int</code> for the integers. Both have arbitrary precision. I can
+add, multiply and compare two elements of the same type with
+<code>+</code>, <code>*</code> and <code>lt</code>. On <code>Int</code>
+I also have negation and subtraction. Subtraction is not a total
+operation on the natural numbers with its usual meaning, so I have left
+it out there.</p>
+<p>An unqualified numeral such as <code>3</code> has type <code>Q</code>
+in the absence of an expected type. In <code>next(3)</code> the domain
+determines its type. I can make the choice explicit by writing
+<code>(3 : Nat)</code> or <code>(-3 : Int)</code>. An integer variable
+and a rational variable cannot be silently multiplied. As with
+<code>Bool</code>, I can choose a different space of directions in a
+triple. For instance, <code>type Account = (Nat, Q, id);</code> lets me
+send a rational amount back to a numbered account.</p>
+<h3 id="a-variant">A variant</h3>
+<pre class="text"><code>type Reading = Q + Q * Q;
+arrow cost(v : Reading) : Q =
+  case v of
+    left(x)  =&gt; x*x
+  | right(p) =&gt; fst(p)*snd(p)
+  | w =&gt; case v of
+      left(x)  =&gt; (2*x*w, zero)
+    | right(p) =&gt; (zero, (snd(p)*w, fst(p)*w));
+
+run cost(left(3); 1);
+run cost(right((4,5)); 1);</code></pre>
+<p>There are three bars here. The first separates the two branches of
+the case distinction on points. The second, followed by
+<code>w =&gt;</code>, introduces the backwards action of the arrow. The
+third separates the branches of the case distinction in that action.</p>
+<p>At <code>left(3)</code> the answer is
+<code>point = 9, direction = (6, (0, 0))</code>. At
+<code>right((4,5))</code> I obtain
+<code>point = 20, direction = (0, (5, 4))</code>. The ambient space is
+the same in both cases. The projector at the tag of the input selects
+the summand which receives the contribution.</p>
+<p>I can use <code>A * B</code>, <code>A + B</code> and
+<code>A -&gt; B</code> in the ordinary syntax. The constructions here
+are formed in the linear interpretation before passing to pointed sets.
+In particular I can supply both coordinates of a pair of directions at
+once. The categorical product of two finite pointed presentations,
+discussed below, uses a wedge. These two constructions have different
+universal properties.</p>
+<h3 id="a-backwards-action-which-is-only-pointed">A backwards action
+which is only pointed</h3>
+<p>After the declaration of <code>square</code> I can write</p>
+<pre class="text"><code>arrow gate = positive[Q];
+arrow gated = gate . square;
+run square(3; -1);
+run gated(3; -1);</code></pre>
+<p>Both calls give 9. In the composite the direction goes through
+<code>gate</code> first. The positive part of −1 is 0, so I get 0 in
+place of −6. This operation preserves zero and fails to preserve
+addition. More on the distinction and
+the translation from Sprig</p>
+<h2 id="what-am-i-assuming">What am I assuming?</h2>
+<p>Consider the endomorphism that sends every rational point to zero and
+leaves the direction alone. Applying it a second time still gives zero
+on points and the identity on directions. The proof is immediate. The
+interpreter, however, cannot check it by enumerating the rational
+numbers.</p>
+<pre class="text"><code>type Line = (Q, Q, id);
+arrow p(x : Line) : Line = 0 | w =&gt; w;
+type Origin = assume split p;
+arrow i : Origin -&gt; Line = embedMap[Origin];
+arrow r : Line -&gt; Origin = projectMap[Origin];
+arrow roundTrip = i . r;
+
+run roundTrip(7; 3);
+eval embed(project[Origin](7));</code></pre>
+<p>In <code>type Origin = assume split p;</code> I take responsibility
+for the idempotence equation. The checker still verifies the types,
+linearity and any part of the equation it can test. It rejects a
+counterexample even when I have written <code>assume</code>.</p>
+<p>Here <code>embedMap[Origin]</code> and
+<code>projectMap[Origin]</code> give the section and retraction as
+arrows. Hence <code>run roundTrip(7; 3);</code> returns
+<code>point = 0, direction = 3</code>. In the last observation I use
+<code>project[Origin]</code> and <code>embed</code> on points alone and
+get <code>0</code>.</p>
+<h2 id="finite-sets-and-tables">Finite sets and tables</h2>
+<p>Suppose now that I want to give every value of a function, including
+its action on each available question. I enclose this calculation in
+<code>finite { … }</code>. A declaration such as
+<code>set Level = {low, high};</code> names a set. To make an object I
+still have to say what the directions are and choose an idempotent.</p>
+<h3 id="choose-a-type-and-run-its-identity">Choose a type and run its
+identity</h3>
+<pre class="text"><code>finite {
+  -- A retract may move a position and act differently there.
+  set Level = {low, high};
+  set Pulse = {pulse};
+  type Flag = Level * Pulse split {
+    low  -&gt; high [*];
+    high -&gt; high [pulse];
+  };
+  arrow keep : Flag -&gt; Flag = identity[Flag];
+  run keep(low; pulse);
+  run keep(high; pulse);
+}</code></pre>
+<p>In <code>Level * Pulse</code> the first set gives the positions. I
+use the elements of the second to name the non-base directions and
+adjoin <code>*</code>. Thus <code>Pulse</code> is a singleton, whereas
+the pointed set of directions has two elements. I can use the names
+again or write either enumeration in place, as in
+<code>Level * [pulse]</code> or <code>[low, high] * [pulse]</code>. The
+empty set <code>set E = {};</code> gives no positions in
+<code>E * Pulse</code> and just the distinguished direction in
+<code>Level * E</code>.</p>
+<p>Declarations belong to their block. I put the observations of a table
+inside the same braces. After the closing brace I can continue an
+ordinary calculation, with precisely the names I had before entering the
+block. Each of the examples below is a complete program.</p>
 <p>The two results are <code>point = high, direction = *</code> and
 <code>point = high, direction = pulse</code>. The first argument of
 <code>run</code> is an ambient source position. The second is a
@@ -155,9 +388,15 @@ differ from the row at its image. Omitting <code>split { ... }</code>
 supplies the identity projector. Two type names can refer to the same
 checked presentation.</p>
 <h2 id="declare-a-morphism">Declare a morphism</h2>
-<pre class="text"><code>arrow h : Flag -&gt; Flag = {low -&gt; high [*]; high -&gt; high [pulse];};
-arrow normalized : Flag -&gt; Flag = project {low -&gt; low [pulse]; high -&gt; high [pulse];};
-equal h, normalized;</code></pre>
+<pre class="text"><code>finite {
+  type Flag = [low, high] * [pulse] split {
+    low  -&gt; high [*];
+    high -&gt; high [pulse];
+  };
+  arrow h : Flag -&gt; Flag = {low -&gt; high [*]; high -&gt; high [pulse];};
+  arrow normalized : Flag -&gt; Flag = project {low -&gt; low [pulse]; high -&gt; high [pulse];};
+  equal h, normalized;
+}</code></pre>
 <p>A table gives exactly one row per source position. The target
 direction list fixes the order of its entries. Each entry names a source
 direction or the basepoint. A pointed map must preserve the basepoint,
@@ -178,21 +417,26 @@ from a well-typed ambient table. It supplies a genuine Karoubi arrow.
 Every equation here is decidable by finite enumeration.</p>
 <h2 id="which-way-does-a-composite-go">Which way does a composite
 go?</h2>
-<pre class="text"><code>type Reading = [fresh, cached] * [sensor] split {
-  fresh  -&gt; fresh  [sensor];
-  cached -&gt; cached [*];
-};
-type Display = [shown] * [origin, colour];
-type Log = [entry] * [source];
-arrow display : Reading -&gt; Display = project {
-  fresh  -&gt; shown [sensor, *];
-  cached -&gt; shown [sensor, *];
-};
-arrow record : Display -&gt; Log = { shown -&gt; entry [origin]; };
-arrow trace : Reading -&gt; Log = record . display;
-run display(fresh; colour);
-run trace(fresh; source);
-run trace(cached; source);</code></pre>
+<pre class="text"><code>finite {
+  set Source = {fresh, cached};
+  set Queries = {sensor};
+
+  type Reading = Source * Queries split {
+    fresh  -&gt; fresh  [sensor];
+    cached -&gt; cached [*];
+  };
+  type Display = [shown] * [origin, colour];
+  type Log = [entry] * [source];
+  arrow display : Reading -&gt; Display = project {
+    fresh  -&gt; shown [sensor, *];
+    cached -&gt; shown [sensor, *];
+  };
+  arrow record : Display -&gt; Log = { shown -&gt; entry [origin]; };
+  arrow trace : Reading -&gt; Log = record . display;
+  run display(fresh; colour);
+  run trace(fresh; source);
+  run trace(cached; source);
+}</code></pre>
 <p>The table for <code>display</code> has two columns because the target
 has two named directions. In the first row, <code>origin</code> gives
 <code>sensor</code> and <code>colour</code> gives <code>*</code>. The
@@ -212,99 +456,61 @@ back through the rows of <code>h</code>, <code>g</code>, then
 intermediate types, including their idempotents. Once the arrows are
 checked, inserting the intermediate identity leaves the table
 unchanged.</p>
+<h3 id="an-initial-segment">An initial segment</h3>
+<p>I often want to distinguish three elements without giving them names.
+In a finite presentation I write <code>Fin[3]</code> for the ordered
+list of labels <code>0, 1, 2</code>. Here I permute the ports of a
+device, leaving the signals alone.</p>
+<pre class="text"><code>finite {
+  set Port = Fin[3];
+  set Query = {signal};
+  type Input = Port * Query;
+  arrow rotate : Input -&gt; Input = {
+    0 -&gt; 1 [signal];
+    1 -&gt; 2 [signal];
+    2 -&gt; 0 [signal];
+  };
+  run rotate(2; signal);
+}</code></pre>
+<p>The answer is <code>point = 0, direction = signal</code>. If I ask
+for port 3 the interpreter rejects the observation. In contrast with the
+argument of <code>next</code> above, the input here is a label in a
+table. There is no arithmetic on the labels. I could have written
+<code>type Input = Fin[3] * [signal];</code>. On the right of
+<code>*</code>, <code>Fin[3]</code> would give three named directions
+and the additional basepoint. <code>Fin[0]</code> denotes the empty
+list. I allow at most 4096 elements in one such abbreviation.</p>
 <span id="split-an-idempotent-on-a-riet-object" aria-hidden="true"></span><span id="split-an-idempotent-on-a-point-object" aria-hidden="true"></span><h2 id="split-an-idempotent-on-a-p-klei-object">Split an idempotent on a
 P-KLEI object</h2>
-<pre class="text"><code>type S = [x] * [a,b];
-arrow p : S -&gt; S = {x -&gt; x [a,*];};
-type A = split(p);
-arrow i : A -&gt; S = section(p);
-arrow r : S -&gt; A = retraction(p);
-arrow ri : A -&gt; A = r . i;
-arrow ir : S -&gt; S = i . r;
-arrow idA : A -&gt; A = identity[A];
-equal ri, idA;
-equal ir, p;</code></pre>
-<p>Here <code>p</code> is an endomorphism in <strong>P-KLEI</strong>.
-The declaration <code>split(p)</code> checks idempotence and installs
-its underlying ambient arrow as the new type’s projector. Thus the same
-construction applies when <code>S</code> already has a nontrivial
-projector. Both equations evaluate to <code>true</code>.</p>
-<p>Which map is the embedding? The section <code>i</code> goes from the
-image <code>A</code> to <code>S</code>. The retraction <code>r</code>
-goes from <code>S</code> to its image. If I add <code>show i;</code> and
-<code>show r;</code> to the example I get the very same rows with
-different types. That is all the interpreter needs to implement the
-splitting. In particular, <code>section</code> and
-<code>retraction</code> take the name of the idempotent arrow. The
-numerical notation below uses the name of the split type instead.</p>
-<h2 id="symbolic-numerical-arrows">Symbolic numerical arrows</h2>
-<p>A program beginning with <code>numeric {</code> interprets rational
-positions and zero-pointed numerical spaces without enumerating them.
-The block elaborates a V-KLEI program. Its <code>assume</code> form
-records an outstanding proof of idempotence when the vector checker
-cannot decide it. In the pointed declarations following the block,
-<code>forget</code> regards a checked linear backwards map as a pointed
-map, since a linear map preserves zero. A P-KLEI primitive can use that
-distinguished element without being linear.</p>
-<pre class="text"><code>numeric {
-  type Line = (Q, Q, id);
-  arrow sq(x : Line) : Line = x*x | w =&gt; 2*x*w;
-}
-type R = pointed(Line);
-arrow square = forget(sq);
-arrow gate = positive[R];
-
-run square(3; 1);
-run gate(3; -2);</code></pre>
-<p>The two observations return <code>point = 9, direction = 6</code> and
-<code>point = 3, direction = 0</code>. The positivity operation leaves
-the point alone and sends a seed to its nonnegative part. That function
-of the seed preserves zero and fails to preserve addition. Higher-order
-numerical terms are formed in the vector block. Applying
-<code>forget</code> to a closure retains its vector-kernel point and
-receives weighted calls in the corresponding vector direction space. The
-pointed function type in the finite table language has its own
-construction, described below. The four table compilers operate on
-finite presentations.</p>
-<h2 id="what-am-i-assuming">What am I assuming?</h2>
-<p>Consider the endomorphism that sends every rational point to zero and
-leaves the direction alone. Applying it a second time still gives zero
-on points and the identity on directions. The proof is immediate. The
-interpreter, however, cannot check it by enumerating the rational
-numbers.</p>
-<pre class="text"><code>numeric {
-  type Line = (Q, Q, id);
-  arrow p(x : Line) : Line = 0 | w =&gt; w;
-  type Origin = assume split p;
-  arrow i : Origin -&gt; Line = embedMap[Origin];
-  arrow r : Line -&gt; Origin = projectMap[Origin];
-}
-type A = pointed(Line);
-type B = pointed(Origin);
-arrow include : B -&gt; A = forget(i);
-arrow restrict : A -&gt; B = forget(r);
-arrow roundTrip = include . restrict;
-run roundTrip(7; 3);
-eval point(embed(project[Origin](7)));</code></pre>
-<p>In <code>type Origin = assume split p;</code> I take responsibility
-for the idempotence equation. The checker still verifies the types,
-linearity and any part of the equation it can test. It rejects a
-counterexample even when I have written <code>assume</code>. The finite
-table syntax has no need for this keyword.</p>
-<p>Inside the vector block, <code>embedMap[Origin]</code> and
-<code>projectMap[Origin]</code> give the section and retraction as
-arrows. Outside it, <code>forget</code> keeps their actions and takes
-zero as the distinguished direction. Hence
-<code>run roundTrip(7; 3);</code> returns
-<code>point = 0, direction = 3</code>. In the last observation I use
-<code>project[Origin]</code> and <code>embed</code> on points alone and
-get <code>0</code>.</p>
-<p>There are three operations here worth keeping apart. The numerical
-<code>project[Origin]</code> takes a point to the split type. In the
-finite language, <code>project { … }</code> composes a table with the
-two idempotents. The <a href="../../guide/maps/index.html">translation to
-PBase</a> takes a complete finite program to its ambient
-presentation.</p>
+<pre class="text"><code>finite {
+  type S = [x] * [a, b];
+  arrow discard : S -&gt; S = {x -&gt; x [a, *];};
+  type A = split(discard);
+  arrow insert : A -&gt; S = section(discard);
+  arrow shrink : S -&gt; A = retraction(discard);
+  arrow ab : S -&gt; S = insert . shrink;
+  arrow ba : A -&gt; A = shrink . insert;
+  arrow idA : A -&gt; A = identity[A];
+  equal ab, discard;
+  equal ba, idA;
+  run idA(x; b);
+}</code></pre>
+<p>Here <code>discard</code> is an endomorphism in
+<strong>P-KLEI</strong>. The declaration <code>split(discard)</code>
+checks idempotence and installs its underlying ambient arrow as the new
+type’s projector. Thus the same construction applies when <code>S</code>
+already has a nontrivial projector. Both equations evaluate to
+<code>true</code>. The last observation shows what happens to
+<code>b</code> under the identity of <code>A</code>.</p>
+<p>Which map is the embedding? The section <code>insert</code> goes from
+the image <code>A</code> to <code>S</code>. The retraction
+<code>shrink</code> goes from <code>S</code> to its image. If I add
+<code>show insert;</code> and <code>show shrink;</code> to the example I
+get the very same rows with different types. That is all the interpreter
+needs to implement the splitting. In particular, <code>section</code>
+and <code>retraction</code> take the name of the idempotent arrow. The
+notation for arrows given by formulae above uses the name of the split
+type instead.</p>
 <h2 id="products-sums-and-function-types">Products, sums and function
 types</h2>
 <p><code>type P = product(A,B);</code> pairs the positions and wedges
@@ -327,13 +533,16 @@ The projector at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>,</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(f,\alpha)</annotation></semantics></math>
 fixes the directions belonging to that position and sends the others to
 the basepoint.</p>
-<pre class="text"><code>type L = [x] * [a];
-type H = exp(L,L);
-type P = product(H,L);
-arrow apply : P -&gt; L = eval(L,L);
-show H;
-run apply(m0@x; a);
-run apply(m1@x; a);</code></pre>
+<pre class="text"><code>finite {
+  type L = [x] * [a];
+  type H = exp(L,L);
+  type P = product(H,L);
+  arrow apply : P -&gt; L = eval(L,L);
+  show H;
+  show apply;
+  run apply(m0@x; a);
+  run apply(m1@x; a);
+}</code></pre>
 <p>At position <code>m0</code> the zero map leaves the direction
 <code>x@a</code> to the function, so evaluation returns
 <code>"L:x@a"</code>. At <code>m1</code> the identity uses its argument,
@@ -403,9 +612,11 @@ be written as a quoted string. A line comment starts with
 <code>--</code>.</p>
 <p>From this folder,
 <code>cabal run exe:p-klei -- examples/function.riet</code> runs the
-example. The Haskell module <code>PKlei</code> exports <code>run</code>,
-<code>readProgram</code> and <code>printProgram</code>. The parser,
-elaborator and table operations are described in the <a href="../../guide/kernel/index.html">implementation notes</a>.</p>
+example. The Haskell module <code>PKlei</code> runs the whole language
+with <code>run</code>. Its <code>readProgram</code> and
+<code>printProgram</code> functions exchange a single finite
+presentation with the table compilers. The parser, elaborator and table
+operations are described in the <a href="../../guide/kernel/index.html">implementation notes</a>.</p>
 </article>
 <footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a href="https://github.com/flnlucatelli/POINT">P-KLEI on GitHub</a></footer></main></div>
 </body></html>

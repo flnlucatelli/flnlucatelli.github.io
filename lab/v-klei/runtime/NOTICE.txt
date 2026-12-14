@@ -1,5 +1,5 @@
 V-KLEI playground — browser runtime
-SHA-256: 9970048e581a87487dedcb91f78ef953f714642f9105dc610d754c081c81893e
+SHA-256: 88ba6dafb540d63068c679d2379ece5344b18b58107bd24e3abe6dd77b92def4
 
 This interpreter was compiled with the GHC/WASI toolchain. It statically links GNU MP 6.3.0 under the GNU Lesser General Public License, version 3 or later.
 

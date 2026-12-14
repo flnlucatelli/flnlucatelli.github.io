@@ -380,7 +380,7 @@ self.onmessage = async ({data}) => {
           if (pending) evaluate();
         }
       };
-      fetch('../../runtime/interpreter-cb3ba4406a1d.wasm').then(response => {
+      fetch('../../runtime/interpreter-0697a17cb40f.wasm').then(response => {
         if (!response.ok) throw new Error('Cannot load the interpreter (HTTP ' + response.status + ').');
         return response.arrayBuffer();
       }).then(bytes => {
@@ -409,11 +409,16 @@ self.onmessage = async ({data}) => {
     if (!ready || busy) {pending = true; return;}
     busy = true;
     pending = false;
-    const input = config.isLanguage && query.value.trim()
-      ? source.value.trimEnd() + '\n' + query.value.trim() + '\n' : source.value;
+    const args = [operation.value];
+    let input = source.value;
+    if (config.isLanguage && query.value.trim()) {
+      // The P-KLEI parser knows whether the last declaration is a finite block.
+      if (operation.value === 'p-klei') args.push(query.value.trim());
+      else input = input.trimEnd() + '\n' + query.value.trim() + '\n';
+    }
     run.textContent = 'Stop';
     feedback('Running…');
-    worker.postMessage({type:'run', id:revision, source:input, args:[operation.value]});
+    worker.postMessage({type:'run', id:revision, source:input, args});
     timeout = setTimeout(() => stop('Evaluation stopped after 15 seconds.'), 15000);
   }
   samples.addEventListener('change', () => {

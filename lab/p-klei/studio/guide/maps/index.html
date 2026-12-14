@@ -176,19 +176,33 @@ own.</p>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> realize examples/choice.tak <span class="op">&gt;</span> choice.riet</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> include examples/reset.wig <span class="op">&gt;</span> reset.tak</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> compare-point examples/moving.riet <span class="op">&gt;</span> comparison.riet</span></code></pre></div>
-<p>A source file is a sequence of declarations and observations. A
-compiler exports the checked declarations; an observation in the input
-is a source-language query. Append a new query in the destination. In
-the studio, <strong>Open in PBase</strong>, <strong>Open in
-PFam</strong> or <strong>Open in P-KLEI</strong> transfers the emitted
-text to its interpreter.</p>
+<p>These translations act on tables. For a P-KLEI source I supply one
+<code>finite { … }</code> block. For a P-KLEI target the compiler prints
+the block, expanding the set names. PBase and PFam take their
+declarations directly. The compiler checks source observations and
+exports just the declarations. To observe the result in P-KLEI, I insert
+my query before the closing brace. In the studio, <strong>Open in
+PBase</strong>, <strong>Open in PFam</strong> or <strong>Open in
+P-KLEI</strong> transfers the emitted text to its interpreter.</p>
+<p>I can use the same set abbreviations on all three sides. For
+instance, <code>set I = Fin[3]; set D = {hit}; type A = I * D;</code> in
+PBase gives the same family under <code>include</code> as the
+corresponding declaration in a P-KLEI block under <code>split</code>.
+Both give a copy of the two-element pointed set at each of
+<code>0</code>, <code>1</code> and <code>2</code>. In PFam I can write
+<code>set D = {hit}; type A = {0 : D; 1 : D; 2 : D;};</code> for the
+result. The translation prints each fibre explicitly. This also explains
+why an unbounded type such as <code>Nat</code> cannot be the input of a
+table compiler.</p>
 <h2 id="an-identity-with-a-moving-point">An identity with a moving
 point</h2>
-<pre class="text"><code>type Shift = [before,after] * [left,right] split {
-  before -&gt; after [right,*];
-  after  -&gt; after [left,*];
-};
-arrow stay : Shift -&gt; Shift = identity[Shift];</code></pre>
+<pre class="text"><code>finite {
+  type Shift = [before,after] * [left,right] split {
+    before -&gt; after [right,*];
+    after  -&gt; after [left,*];
+  };
+  arrow stay : Shift -&gt; Shift = identity[Shift];
+}</code></pre>
 <p>In <code>moving.wig</code>, append
 <code>run stay(before; left);</code>. The answer is <code>after</code>
 with direction <code>right</code>. In <code>moving.tak</code>, append
@@ -246,7 +260,9 @@ and pointed functions
 A table lists the images of non-base elements in order. The interpreter
 supplies the image of the basepoint. We work here with finite
 presentations, so equality of checked tables decides equality of the
-represented arrows.</p>
+represented arrows. The P-KLEI parser reads a single <code>finite</code>
+block for these operations. The checker expands the set names before
+constructing the tables.</p>
 <h2 id="from-a-retract-to-its-image">From a retract to its image</h2>
 <p>A P-KLEI object is a copower
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,D)</annotation></semantics></math>

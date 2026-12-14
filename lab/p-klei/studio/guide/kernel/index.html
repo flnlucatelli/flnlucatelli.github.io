@@ -110,11 +110,11 @@ summary{cursor:pointer}
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="head"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">p</span> P-KLEI studio</a><a class="source-link" href="../../point/">P-KLEI playground</a></div></header>
 <div class="shell"><nav class="rail" aria-label="Studio navigation"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav><main id="main"><details class="nav-mobile"><summary>Studio pages</summary><nav aria-label="Browse studio"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav></details><p class="category">Notes</p><h1>The finite table semantics</h1><article>
-<p>The syntax and semantic tables live in a Haskell library called
-<code>pointed-core</code>. The independent libraries <code>PKlei</code>,
-<code>PBase</code> and <code>PFam</code> select a particular type
-system. Each has its own executable and its own programs. The compilers
-between them are in a fourth package,
+<p>The syntax and semantics of finite tables live in a Haskell library
+called <code>pointed-core</code>. The independent libraries
+<code>PKlei</code>, <code>PBase</code> and <code>PFam</code> select a
+particular type system. Each has its own executable and its own
+programs. The compilers between them are in a fourth package,
 <code>pointed-transforms</code>.</p>
 <h2 id="syntax-tree-and-concrete-grammar">Syntax tree and concrete
 grammar</h2>
@@ -128,19 +128,25 @@ and the introduction and elimination forms. For instance,
 <code>Comp (Ref "f") (Comp (Ref "g") (Ref "h"))</code>. Source terms
 remain available for inspection before they are elaborated. This is a
 deep embedding.</p>
-<p>Here is the declaration grammar. Brackets in quotes are literal
-tokens. The question mark and the superscript star are grammar notation
-for optional and repeated phrases; the bare direction <code>*</code> in
-a program means the basepoint.</p>
-<pre class="text"><code>program     ::= statement*
-statement   ::= &quot;type&quot; name &quot;=&quot; type &quot;;&quot;
+<p>Here is the grammar for a single finite presentation. P-KLEI uses the
+first production for <code>program</code>. PBase and PFam use the
+second. For the ordinary declarations of P-KLEI see the <a href="../../guide/point/index.html">language guide</a>. Brackets in quotes are
+literal tokens. The question mark and the superscript star are grammar
+notation for optional and repeated phrases; the bare direction
+<code>*</code> in a program means the basepoint.</p>
+<pre class="text"><code>program     ::= &quot;finite&quot; &quot;{&quot; statement* &quot;}&quot;
+              | statement*
+setDecl     ::= &quot;set&quot; name &quot;=&quot; enumeration &quot;;&quot;
+enumeration ::= &quot;{&quot; (label (&quot;,&quot; label)*)? &quot;}&quot; | labels | &quot;Fin&quot; &quot;[&quot; digits &quot;]&quot;
+setExpr     ::= enumeration | name
+statement   ::= setDecl | &quot;type&quot; name &quot;=&quot; type &quot;;&quot;
               | &quot;arrow&quot; name &quot;:&quot; name &quot;-&gt;&quot; name &quot;=&quot; term &quot;;&quot;
               | &quot;show&quot; name &quot;;&quot; | &quot;typeof&quot; name &quot;;&quot;
               | &quot;equal&quot; name &quot;,&quot; name &quot;;&quot;
               | &quot;run&quot; name &quot;(&quot; label &quot;;&quot; label &quot;)&quot; &quot;;&quot;
 type        ::= name | &quot;unit&quot; | &quot;empty&quot;
-              | labels &quot;*&quot; labels (&quot;split&quot; table)?
-              | &quot;{&quot; (label &quot;:&quot; labels &quot;;&quot;)* &quot;}&quot;
+              | setExpr &quot;*&quot; setExpr (&quot;split&quot; table)?
+              | &quot;{&quot; (label &quot;:&quot; setExpr &quot;;&quot;)* &quot;}&quot;
               | &quot;product&quot; &quot;(&quot; name &quot;,&quot; name &quot;)&quot;
               | &quot;sum&quot; &quot;(&quot; name &quot;,&quot; name &quot;)&quot;
               | &quot;exp&quot; &quot;(&quot; name &quot;,&quot; name &quot;)&quot; | &quot;split&quot; &quot;(&quot; name &quot;)&quot;
@@ -152,15 +158,28 @@ term        ::= name | table | &quot;project&quot; table | &quot;identity&quot; 
               | (&quot;pair&quot;|&quot;case&quot;) &quot;(&quot; term &quot;,&quot; term &quot;)&quot;
               | (&quot;terminal&quot;|&quot;initial&quot;|&quot;section&quot;|&quot;retraction&quot;) &quot;(&quot; name &quot;)&quot;
               | (&quot;curry&quot;|&quot;uncurry&quot;) &quot;(&quot; name &quot;,&quot; name &quot;,&quot; name &quot;,&quot; term &quot;)&quot;</code></pre>
-<p>A bare name starts with a letter or underscore; later characters may
-also be digits or <code>@</code>. Any label may be quoted with Haskell
-string escaping. Quoting a reserved word permits using it as a name when
-the parser would otherwise read a type or term former. <code>--</code>
-begins a line comment. A non-base direction cannot be called
-<code>*</code>: the basepoint is always implicit. The language
-references specify the admissible formers for each mode. A literal map
-table requires its own typed map declaration. Once named, that table can
-occur in composites and other expressions.</p>
+<p>In <code>finite { set X = {a,b}; type T = X * [u]; }</code>, the set
+name <code>X</code> can occur in either slot of the host. A direction
+slot lists the elements other than the basepoint. The set names are
+local to the block. The checker expands them before constructing the
+carrier, preserving their order. A set declaration cannot repeat a label
+or use <code>*</code> as a member. PBase accepts these same two slots
+and always takes the identity projector. PFam uses the indexed form
+<code>{ i : [a,b]; … }</code>. There too I can name a fibre once and use
+it at several positions. In each of the three table languages,
+<code>Fin[n]</code> expands to the first <code>n</code> natural numbers
+starting with zero, in order. Here <code>n</code> is a decimal natural
+number at most 4096.</p>
+<p>A bare name starts with a letter or underscore and may subsequently
+include digits or <code>@</code>. A string of decimal digits is also a
+label. Any label may be quoted with Haskell string escaping. Quoting a
+reserved word permits using it as a name when the parser would otherwise
+read a type or term former. <code>--</code> begins a line comment. A
+non-base direction cannot be called <code>*</code>: the basepoint is
+always implicit. The language references specify the admissible formers
+for each mode. A literal map table requires its own typed map
+declaration. Once named, that table can occur in composites and other
+expressions.</p>
 <h2 id="finite-tables">Finite tables</h2>
 <p>In <code>src/Pointed/Core.hs</code>, <code>Uniform xs ds</code>
 stores the carrier of both PBase and P-KLEI. It records the pointed host
@@ -268,16 +287,20 @@ files or standard input and reports a result. A failed check stops the
 file at the first erroneous declaration. Printing a checked program
 yields standalone executable source with each computed object and arrow
 expanded.</p>
-<p>Each standalone API has this form (use <code>PFam</code> or
-<code>PBase</code> for the other two languages):</p>
+<p>For example, I can pass a whole block to the P-KLEI interpreter.</p>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="kw">qualified</span> <span class="dt">PKlei</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>answer <span class="ot">=</span> PKlei.run <span class="st">&quot;type L = [x] * [a]; arrow k : L -&gt; L = identity[L]; run k(x; a);&quot;</span></span></code></pre></div>
-<p>This uses Haskell 2010 without language extensions. Ordinary
-algebraic datatypes suffice for the deep embedding; finite tables carry
-their own runtime type witnesses as endpoint names checked against the
-declaration environment. <code>ReadP</code> from <code>base</code>
-supplies the parser combinators.</p>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>answer <span class="ot">=</span> PKlei.run <span class="st">&quot;finite { type L = [x] * [a]; arrow k : L -&gt; L = identity[L]; run k(x; a); }&quot;</span></span></code></pre></div>
+<p>The table compilers read one such block with
+<code>PKlei.readProgram</code> and print one with
+<code>PKlei.printProgram</code>. The latter expands named sets and
+computed arrows. The <code>show</code> command also supplies the
+declarations needed to run the displayed table on its own.</p>
+<p>The finite interpreter uses Haskell 2010 without language extensions.
+Ordinary algebraic datatypes suffice for the deep embedding; finite
+tables carry their own runtime type witnesses as endpoint names checked
+against the declaration environment. <code>ReadP</code> from
+<code>base</code> supplies the parser combinators.</p>
 <p>To add a structural term, add its constructor in
 <code>Pointed.Syntax</code>, its denotation in
 <code>Pointed.Structure</code>, and its typing clause in

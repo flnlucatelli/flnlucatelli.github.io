@@ -124,6 +124,12 @@ and one pointed function
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>→</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">T\to S</annotation></semantics></math>
 at each
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p>I can name either set. For instance,
+<code>set Port = Fin[3]; set Query = {signal}; type Input = Port * Query;</code>
+specifies three positions and two directions at each. The positions are
+labelled <code>0</code>, <code>1</code> and <code>2</code>. The two
+directions are <code>signal</code> and <code>*</code>. PBase is already
+a table language, so I write these declarations directly.</p>
 <h2 id="run-an-ambient-map">Run an ambient map</h2>
 <pre class="text"><code>type Switch = [low, high] * [pulse];
 arrow gate : Switch -&gt; Switch = {

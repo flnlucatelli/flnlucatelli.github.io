@@ -141,6 +141,13 @@ queries accept the distinguished direction <code>*</code> at
 lists only the images of the non-base target directions, in their
 declared order. The checker verifies totality on positions, pointedness
 by construction, row lengths and fibre membership.</p>
+<p>When two fibres have the same description, I can name the set of
+their non-base elements once. In
+<code>set D = {hit}; type A = {0 : D; 1 : []; 2 : D;};</code> the two
+outer fibres each have two elements, with just one at the middle
+position. I can also write <code>Fin[2]</code> for the two labels
+<code>0</code> and <code>1</code>. I make these declarations directly in
+PFam.</p>
 <h2 id="products-sums-and-function-types">Products, sums and function
 types</h2>
 <p>Form the terminal and initial objects with <code>unit</code> and

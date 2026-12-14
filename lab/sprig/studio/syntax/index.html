@@ -23,7 +23,8 @@
 <main id="content" class="wrap syntax">
 <header class="intro"><h1>Syntax</h1><p>I use <code>type</code> to name a type and <code>def</code> to name a term. The two questions I can ask of a term are <code>typeof</code> and <code>eval</code>.</p></header>
 <section class="chapter" id="declarations"><h2>Declarations</h2><div><p>A declaration ends with a semicolon. It can use the preceding declarations. There is no recursion. A comment beginning with <code>--</code> extends to the end of the line.</p>
-<p>The ground types are <code>Q</code> for rational numbers, <code>Bool</code> for truth values, <code>Unit</code> for a singleton and <code>Void</code> for the empty type. I write <code>()</code> for the unique element of <code>Unit</code>.</p>
+<p>The ground types are <code>Q</code> for rational numbers, <code>Nat</code> for natural numbers including 0, <code>Int</code> for integers, <code>Bool</code> for truth values, <code>Unit</code> for a singleton and <code>Void</code> for the empty type. I write <code>()</code> for the unique element of <code>Unit</code>.</p>
+<p>What is the type of <code>3</code>? On its own, it is <code>Q</code>. If I write <code>def n : Nat = 3;</code>, I have specified a natural number. I can make the same choice within an expression by writing <code>(3 : Nat)</code>. I can also write <code>(-3 : Int)</code>. A value already declared to have type <code>Nat</code> keeps that type. <a href="/lab/sprig/studio/primitives/#indices">Arithmetic on indices</a></p>
 <p>A definition such as <code>def n : Q = 3;</code> introduces a constant. In <code>def inc(x : Q) : Q = x+1;</code>, the last <code>Q</code> is the type of the result.</p></div></section>
 <section class="chapter" id="products"><h2>Products</h2><div><p>An element of <code>A * B</code> is a pair <code>(a,b)</code>. I write <code>fst</code> and <code>snd</code> for the two projections.</p><figure class="demo">
 <pre><code>def swap(p : Q * Bool) : Bool * Q =

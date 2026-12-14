@@ -241,8 +241,8 @@ i(true; 3);        -- value = true; linear = 3
 <tbody>
 <tr class="odd">
 <td>Point carrier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></td>
-<td><code>Q</code>, <code>Bool</code>, <code>Unit</code>, <code>Void</code>, <code>Q[n]</code>, products and sums</td>
-<td>Rationals, Booleans, singleton, empty carrier, tuples, pairs, tagged points</td>
+<td><code>Q</code>, <code>Nat</code>, <code>Int</code>, <code>Bool</code>, <code>Unit</code>, <code>Void</code>, <code>Q[n]</code>, products and sums</td>
+<td>Rationals, natural numbers, integers, Booleans, singleton, empty carrier, tuples, pairs, tagged points</td>
 </tr>
 <tr class="even">
 <td>Linear space <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></td>
@@ -263,13 +263,24 @@ i(true; 3);        -- value = true; linear = 3
 </table>
 <p>An object name in the carrier position supplies its points. We can also use <code>A -&gt; B</code> as a carrier when <code>A</code> and <code>B</code> are <strong>objects</strong>. A function point contains both its point computation and its linear map. Bare <code>Q</code> in <code>typeof 3;</code> is a point sort. To use rational points as the domain or codomain of a morphism, declare the whole triple. Two fresh triple declarations have distinct names, even if their fields have identical spellings. Use <code>type Other = A;</code> when a second name should denote the very same object.</p>
 <p><code>Q[n]</code> is available in both the carrier and space positions. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> is an integer literal between 0 and 4096. In carrier position <code>Q[0]</code> is <code>Unit</code>. In space position it is <code>Zero</code>. Each uses <code>()</code>. In either position <code>Q[1]</code> is <code>Q</code> and <code>Q[3]</code> is <code>Q * (Q * Q)</code>. Likewise <code>(1,2,3)</code> abbreviates <code>(1,(2,3))</code>. The two occurrences of <code>Q</code> in <code>(Q,Q,id)</code> make independent choices.</p>
+<h4 id="ch-0-a-walk-on-the-integers">A walk on the integers</h4>
+<p>I have taken four steps and find myself back at the origin. I take a step to the left. The number of steps belongs to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℕ</mi><annotation encoding="application/x-tex">\mathbb N</annotation></semantics></math>, which here includes zero, and my position belongs to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℤ</mi><annotation encoding="application/x-tex">\mathbb Z</annotation></semantics></math>. What should go backwards?</p>
+<pre class="text"><code>type Count = (Nat, Zero, id);
+type Site = (Int, Q, id);
+
+arrow step(p : Count * Site) : Count * Site =
+  (fst(p)+1, snd(p)-1) | w =&gt; (zero, snd(w));
+
+step((4,0); ((),7));   -- value = (5, -1); linear = ((), 7)</code></pre>
+<p>I have chosen to attach a rational weight to each site and to send that weight back unchanged. The count carries the zero space. This explains the two occurrences of <code>()</code> in the last line. I could just as well have chosen <code>(Int, Zero, id)</code> for the sites had I only wanted to compute the position.</p>
+<p>The signature tells me how to read the two literals in <code>(4,0)</code>. On its own, <code>typeof 4;</code> gives <code>Q</code>. I can specify the carrier by writing <code>(4 : Nat)</code> or <code>(-1 : Int)</code>. Both carriers admit addition, multiplication and comparison by <code>lt</code>. On <code>Int</code> I also have subtraction and negation. An expression of type <code>Nat</code> cannot be used implicitly as a rational coefficient in a linear map.</p>
 <h4 id="ch-0-checking-an-idempotent-and-giving-its-image-a-name">Checking an idempotent and giving its image a name</h4>
 <p>For a programmed projector the checker enumerates the ambient points when it can. It first compares the two point computations, then checks the linear equation on a rational basis by comparing each coordinate. Finite carriers built from <code>Bool</code>, <code>Unit</code>, <code>Void</code>, products and coproducts admit these checks. The linear basis may include finite indexed sums. An empty point domain makes both laws vacuous. The distinguished projector <code>id</code> works for every host.</p>
 <p>For instance, I can use rational points and prove by hand that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>↦</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(a,b)\mapsto(a+b,0)</annotation></semantics></math> is idempotent for every point. I record that proof obligation with <code>assume</code>. Applying the projector twice gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a+b+0,0)</annotation></semantics></math>.</p>
 <pre class="text"><code>type T = (Q, Q[2], assume x =&gt; x | w =&gt; (fst(w)+snd(w), zero));
 arrow i : T -&gt; T = identity[T];
 i(8; (3,4));       -- value = 8; linear = (7, 0)</code></pre>
-<p>Ordinary declarations require automatic verification. An assumed declaration still type-checks and fails if the checker discovers a counterexample. It accepts the outstanding obligation when full verification is beyond the implemented enumeration. In particular, points of <code>Q</code> and arbitrary function points cannot be enumerated in this way.</p>
+<p>Ordinary declarations require automatic verification. An assumed declaration still type-checks and fails if the checker discovers a counterexample. It accepts the outstanding obligation when full verification is beyond the implemented enumeration. In particular, points of <code>Q</code>, <code>Nat</code>, <code>Int</code> and arbitrary function points cannot be enumerated in this way.</p>
 <p>Now suppose an endomorphism has already been defined and one wants its image as the domain of a later map. This is precisely what <code>split</code> does.</p>
 <pre class="text"><code>type Host = (Unit, Q[2], id);
 arrow e(x : Host) : Host = x | [[1,1],[0,0]];
@@ -329,8 +340,8 @@ eval k(2);          -- 36
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>42</code>, <code>0.125</code>, <code>1/8</code>, <code>true</code>, <code>false</code>, <code>()</code></td>
-<td>Rational, Boolean and unit literals</td>
+<td><code>42</code>, <code>(42 : Nat)</code>, <code>(-2 : Int)</code>, <code>0.125</code>, <code>1/8</code>, <code>true</code>, <code>false</code>, <code>()</code></td>
+<td>Rational, natural, integer, Boolean and unit literals</td>
 </tr>
 <tr class="even">
 <td><code>(x,y)</code>, <code>fst(p)</code>, <code>snd(p)</code></td>
@@ -530,14 +541,24 @@ count(0; calls [true =&gt; 7, false =&gt; 2, true =&gt; 1]); -- value = (); line
 <td>Rational arithmetic</td>
 </tr>
 <tr class="even">
+<td><code>m+n</code>, <code>m*n</code></td>
+<td>Two naturals or two integers</td>
+<td>A point of the same carrier</td>
+</tr>
+<tr class="odd">
+<td><code>m-n</code>, <code>-m</code></td>
+<td>Integers</td>
+<td>An integer</td>
+</tr>
+<tr class="even">
 <td><code>abs(a)</code>, <code>square(a)</code></td>
 <td><code>Q</code></td>
 <td>Absolute value and square</td>
 </tr>
 <tr class="odd">
-<td><code>lt(a,b)</code></td>
-<td><code>Q * Q</code></td>
-<td>Boolean strict comparison</td>
+<td><code>lt(x,y)</code></td>
+<td><code>Q * Q</code>, <code>Nat * Nat</code> or <code>Int * Int</code></td>
+<td>Boolean strict comparison on a common carrier</td>
 </tr>
 <tr class="even">
 <td><code>sin(a)</code>, <code>cos(a)</code>, <code>tanh(a)</code></td>
@@ -789,6 +810,7 @@ renderProgram :: [Decl] -&gt; String</code></pre>
 <p>With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f:(X,V)\to(Y,W)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g:(Y,W)\to(Z,U)</annotation></semantics></math>, the argument to <code>composeL</code> on the left has type <code>Lin w v</code>, and the argument on the right has type <code>Lin u w</code>. The result has type <code>Lin u v</code>. Changing the order would make this definition ill-typed for general <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>V</mi><mo>,</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">U,V,W</annotation></semantics></math>. The example at the start of this note checks the remaining subtlety, the point at which each map is obtained.</p>
 <h3 id="ch-2-from-parsed-syntax-to-typed-terms">From parsed syntax to typed terms</h3>
 <p>How can a string determine a Haskell type? The interpreter constructs a <em>witness</em>. A value of <code>Space v</code> records which space <code>v</code> denotes. For example, <code>CQ</code> has result type <code>Space Rational</code>, and <code>TimesC</code> constructs a witness for a pair. When the result depends on the input text, <code>SomeSpace</code> packages a witness together with its hidden index. Pattern matching on <code>SomeSpace v</code> introduces that index locally. The analogous witness for an object is <code>Ty t</code>. <code>Target.Types</code></p>
+<p>In particular, I use two distinct point witnesses <code>N</code> and <code>I</code> for <code>Nat</code> and <code>Int</code>. Their Haskell carriers are <code>Natural</code> and <code>Integer</code>, respectively. The second entry of a triple is still chosen independently. The same witness <code>I</code> occurs in the elaboration of <code>(Int, Zero, id)</code> and of <code>(Int, Q, id)</code>. Both support equality of points, needed for instance to add two weights at the same integer in <code>Calls[Int,Q]</code>. Neither requires us to enumerate the integers.</p>
 <p>Consider two spaces read independently. The implementation of <code>sameSpace</code> compares their witnesses and returns <code>Maybe (u :~: v)</code>. Matching a successful result against <code>Refl</code> gives GHC evidence that the indices coincide. This lets the elaborator compose the corresponding Haskell maps using ordinary static typing. For named objects, the comparison in <code>same</code> also checks the declared name. In particular, <code>A</code> and <code>C</code> in the opening example remain distinct declarations even though one can represent their points and vectors with the same Haskell types.</p>
 <p>In the implementation, <code>makeArrow</code> in <code>Target.Engine</code> first asks <code>Target.Primal.under</code> to check the point function under the bound variable <code>x</code>. It then checks the second clause with <code>compileBack</code>. A linear local in this checker consists of an output-space witness and, for each point, a linear map from one common input space into that output. The parameter <code>w</code> begins as the identity on the vector space of the result object. A pair of expressions is elaborated with <code>pairL</code>. Addition is elaborated with <code>plusL</code>. A scalar coefficient is checked in the point context. At the end the program has constructed a map with exactly the type <code>Lin (D b) (D a)</code> required for an arrow from <code>a</code> to <code>b</code>. <code>Target.Primal</code> · <code>Target.Back</code> · <code>Target.Engine</code></p>
 <p>For a concrete error, consider a scalar line and the following declaration.</p>

@@ -27,6 +27,7 @@
 
 <nav class="actions contents" aria-label="On this page">
   <a href="#sprig">Sprig</a>
+  <a href="#discrete">Discrete arguments</a>
   <a href="#vectorial">Reading an arrow</a>
   <a href="#variant">Variants</a>
   <a href="#split">Splitting an idempotent</a>
@@ -57,6 +58,21 @@ eval power(3);</code></pre>
   <p>Evaluation is by value. Applying a function evaluates the argument before entering the body, in the environment in which the function was defined. A pair evaluates both entries. <a href="../source/index.html">Open Sprig</a> · <a href="../primitives/index.html">Primitive operations</a></p>
 </section>
 
+<section class="section" id="discrete">
+  <h2>Do I differentiate with respect to the index?</h2>
+  <p>I sometimes want to differentiate a family of functions, one for each natural number. Here I take the identity at the first three indices and the square at all the others.</p>
+  <pre class="code"><code>def offset(i : Int) : Int = 2*i - 1;
+def price(p : Nat * Q) : Q =
+  if lt(fst(p),3) then snd(p) else snd(p)*snd(p);
+
+eval offset(-3);
+eval price(2,5);
+eval price(4,5);</code></pre>
+  <p>The three values are −7, 5 and 25. Both <code>Nat</code> and <code>Int</code> admit addition, multiplication and comparison by <code>lt</code>. I can also subtract and negate integers. A numeral by itself has type <code>Q</code>. Its context can determine another type, as in <code>offset(-3)</code>. I can also specify it myself by writing <code>(-3 : Int)</code> or <code>(3 : Nat)</code>.</p>
+  <p>In V-KLEI the translation takes <code>Nat</code> to <code>(Nat, Zero, id)</code>. In P-KLEI I write simply <code>Nat</code>. The index chooses the polynomial. Its space of directions has one element. Compare <code>run price((2,5); 1);</code> with <code>run price((4,5); 1);</code>. The two answers backwards are <code>((), 1)</code> and <code>((), 10)</code>.</p>
+  <p><a href="../to-p/index.html#source=def+offset%28i+%3A+Int%29+%3A+Int+%3D+2%2Ai+-+1%3B%0Adef+price%28p+%3A+Nat+%2A+Q%29+%3A+Q+%3D%0A++if+lt%28fst%28p%29%2C3%29+then+snd%28p%29+else+snd%28p%29%2Asnd%28p%29%3B%0A%0Aeval+offset%28-3%29%3B%0Aeval+price%282%2C5%29%3B%0Aeval+price%284%2C5%29%3B&amp;query=run+price%28%284%2C5%29%3B+1%29%3B">Translate the family and change its index</a></p>
+</section>
+
 <section class="section" id="vectorial">
   <h2>What KarCHAD writes in V-KLEI</h2>
   <p>Here are the declarations for the square, leaving out the ones we shall not use.</p>
@@ -81,7 +97,7 @@ def cost(v : Reading) : Q =
     left(x)  =&gt; x*x
   | right(p) =&gt; fst(p)*snd(p);
 eval cost(right((4,5)));</code></pre>
-  <p>In the translation, <code>Reading</code> becomes <code>ADScalar + ADScalar * ADScalar</code>. The coproduct constructor supplies the idempotent. On a left point it sends <code>(u,(v,w))</code> to <code>(u,(0,0))</code>. On a right point it sends the same vector to <code>(0,(v,w))</code>. Applying either operation twice has the same effect as applying it once.</p>
+  <p>In V-KLEI, <code>Reading</code> becomes <code>ADScalar + ADScalar * ADScalar</code>. In P-KLEI I get <code>Q + Q * Q</code>. The coproduct constructor supplies the idempotent. On a left point it sends <code>(u,(v,w))</code> to <code>(u,(0,0))</code>. On a right point it sends the same vector to <code>(0,(v,w))</code>. Applying either operation twice has the same effect as applying it once.</p>
   <p>Now <code>cost(right((4,5)); 1);</code> gives 20 and <code>(0,(5,4))</code>. At <code>left(3)</code> I get 9 and <code>(6,(0,0))</code>. There is only one type of readings. The space selected by its idempotent depends on the reading.</p>
   <p>The generated <code>value</code> declarations name closed computations. For example, <code>rightMap[A,B]</code> injects into a coproduct, <code>pair(f,g)</code> pairs two arrows with the same domain and <code>const[A](3)</code> gives the constant point 3 of <code>A</code>. The final <code>eval</code> lines reproduce the source observations. The separate target observation supplies the seed.</p>
   <p><a href="../to-v/index.html">Run both cases in V-KLEI</a> · <a href="../to-p/index.html">Run both cases in P-KLEI</a></p>
@@ -117,19 +133,17 @@ t(8; (4,5));</code></pre>
 <section class="section" id="pointed">
   <h2>What changes in P-KLEI?</h2>
   <p>I first form the complete reverse arrow. I can then view any of its linear maps as a map of pointed sets, since it sends zero to zero. This order matters. In the example of the square, I still need the addition of the two contributions.</p>
-  <pre class="code"><code>numeric {
-  type ADScalar = (Q, Q, id);
-  arrow power(x : ADScalar) : ADScalar =
-    x * x | w =&gt; x * w + x * w;
-}
-type ADScalar = pointed(ADScalar);
-arrow power = forget(power);
+  <pre class="code"><code>arrow power(x : Q) : Q =
+  x * x
+  | w =&gt; x * w + x * w;
+
 run power(3; 1);
 run power(3; *);</code></pre>
-  <p>The names in the arguments of <code>pointed</code> and <code>forget</code> refer to the declarations inside <code>numeric</code>. The two declarations outside the block name the resulting pointed object and arrow. The first call gives <code>point = 9, direction = 6</code>. The second supplies the distinguished point <code>*</code> and gives direction zero.</p>
-  <p><code>forget</code> keeps the idempotent. In particular it differs from projecting a Karoubi object to its ambient presentation. In generated code <code>eval point(ad_result);</code> observes the value of a calculation inside the numerical block. To supply a direction, use <code>run</code> as above.</p>
-  <p>The finite version of P-KLEI allows one to write out a table of requests. The numerical version lets me work with the rationals. A further pointed rule need only preserve the distinguished element. For example, <code>positive[ADScalar]</code> replaces a direction <i>w</i> by max(0, <i>w</i>). That operation is decidedly nonlinear.</p>
-  <p><a href="../to-p/index.html">Open the pointed translation</a> · <a href="../../../p-klei/studio/reference/point/#numeric">Numerical P-KLEI syntax</a></p>
+  <p>In the signature, <code>Q</code> already gives me the rational line with its rational directions pointed at zero. The idempotent is retained. The first call gives <code>point = 9, direction = 6</code>. In the second I supply the distinguished direction <code>*</code> and get <code>point = 9, direction = 0</code>.</p>
+  <p>I can see the same convention at work in a variant. For an input of type <code>Q + Q * Q</code> the ambient directions have type <code>Q * (Q * Q)</code>. Only the summand selected by the input can contribute. A line such as <code>eval ad_result;</code> asks for the value alone.</p>
+  <p>What can I do now that the backwards maps are pointed? Try adding <code>arrow gate = positive[Q];</code> and <code>arrow gated = gate . power;</code>. At 3 a seed of −1 goes back to −6 under <code>power</code>. With <code>run gated(3; -1);</code> I get 0 instead. The seed first goes through <code>gate</code>, which replaces it by its positive part. This operation preserves zero and fails to preserve addition.</p>
+  <p>Even though <code>Bool</code> is finite, I need no enumeration to use it. When I do want to specify a set by listing its elements and give an arrow by a table, I use <code>finite { … }</code> in the target editor or the P-KLEI playground.</p>
+  <p><a href="../to-p/index.html#source=def+power%28x+%3A+Q%29+%3A+Q+%3D+x%2Ax%3B%0Aeval+power%283%29%3B&amp;query=run+power%283%3B+1%29%3B">Try the square in P-KLEI</a> · <a href="../../../p-klei/studio/reference/point/#run">P-KLEI syntax</a> · <a href="../../../p-klei/studio/reference/point/#finite">Finite sets and tables</a></p>
 </section>
 
     </main>
