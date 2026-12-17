@@ -116,7 +116,7 @@ summary{cursor:pointer}
 depends on its destination. PBase retains the two raw positions. PFam
 retains the single fixed position. Both descriptions can be run on their
 own.</p>
-<div style="overflow-x:auto" role="region" aria-label="Translations" tabindex="0"><table>
+<div style="overflow-x:auto" role="region" aria-label="The four translations" tabindex="0"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -142,7 +142,8 @@ own.</p>
 <td><code>realize</code></td>
 <td>PFam</td>
 <td>P-KLEI</td>
-<td>Use the wedge of the fibres as one ambient pointed set.</td>
+<td>Choose <code>Nat*</code> for list indices and the wedge of the
+fibres for tables.</td>
 </tr>
 <tr class="odd">
 <td><code>project</code></td>
@@ -170,46 +171,156 @@ own.</p>
 </tr>
 </tbody>
 </table></div>
-<p>From this package directory run, for example,</p>
+<p>From <code>pointed/transforms</code> I can run the four translations
+and the two comparisons.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> project examples/moving.riet <span class="op">&gt;</span> moving.wig</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> split examples/moving.riet <span class="op">&gt;</span> moving.tak</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> realize examples/choice.tak <span class="op">&gt;</span> choice.riet</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> include examples/reset.wig <span class="op">&gt;</span> reset.tak</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> compare-point examples/moving.riet <span class="op">&gt;</span> comparison.riet</span></code></pre></div>
-<p>These translations act on tables. For a P-KLEI source I supply one
-<code>finite { … }</code> block. For a P-KLEI target the compiler prints
-the block, expanding the set names. PBase and PFam take their
-declarations directly. The compiler checks source observations and
-exports just the declarations. To observe the result in P-KLEI, I insert
-my query before the closing brace. In the studio, <strong>Open in
-PBase</strong>, <strong>Open in PFam</strong> or <strong>Open in
-P-KLEI</strong> transfers the emitted text to its interpreter.</p>
-<p>I can use the same set abbreviations on all three sides. For
-instance, <code>set I = Fin[3]; set D = {hit}; type A = I * D;</code> in
-PBase gives the same family under <code>include</code> as the
-corresponding declaration in a P-KLEI block under <code>split</code>.
-Both give a copy of the two-element pointed set at each of
-<code>0</code>, <code>1</code> and <code>2</code>. In PFam I can write
-<code>set D = {hit}; type A = {0 : D; 1 : D; 2 : D;};</code> for the
-result. The translation prints each fibre explicitly. This also explains
-why an unbounded type such as <code>Nat</code> cannot be the input of a
-table compiler.</p>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> compare-point examples/moving.riet <span class="op">&gt;</span> comparison.riet</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> compare-fam examples/choice.tak <span class="op">&gt;</span> comparison.tak</span></code></pre></div>
+<p>For each translation I supply one of two kinds of program.</p>
+<div style="overflow-x:auto" role="region" aria-label="The four translations" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>What the compiler emits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A finite presentation, including a table of shapes such as
+<code>List[[2,5]]</code></td>
+<td>Complete tables with set names expanded.</td>
+</tr>
+<tr class="even">
+<td>A symbolic list program, for example with <code>[a]</code> or
+<code>[Q]</code></td>
+<td>Length and index rules. A finite set used as an element type keeps
+its declaration.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The P-KLEI interpreter also accepts ordinary formulae such as the
+numerical square. For translation I submit the table or list
+declarations separately. To translate the older numeric list examples I
+write <code>[Q]</code> in place of <code>List[Q]</code> and give
+<code>run</code> the actual entries. I can still supply a length to
+<code>origins</code> and <code>important</code>.</p>
+<p>The compiler checks source observations and exports declarations
+only. To observe an arrow in the result I append a query. In the studio,
+<strong>Open in PBase</strong>, <strong>Open in PFam</strong> or
+<strong>Open in P-KLEI</strong> transfers the emitted text to its
+interpreter. With an unedited example it also supplies a query in
+<strong>Additional observation</strong>.</p>
+<p>For example, declaring
+<code>set I = [[0..2]]; set D = [[hit]];</code> lets me use
+<code>type A = I * D;</code> in PBase or
+<code>type A = (I, D, id);</code> in P-KLEI. Applying
+<code>include</code> to the first program and <code>split</code> to the
+second gives the same family. Each of <code>0</code>, <code>1</code> and
+<code>2</code> has the two-element pointed set as fibre.</p>
+<h2 id="lists-at-every-length">Lists at every length</h2>
+<p>I want to know which two entries of a list I read when I reverse it
+and take the first two. I write</p>
+<pre class="text"><code>type L[a] = [a];
+arrow fused : L[a] -&gt; L[a] = take(2) . reverse;</code></pre>
+<p>The <a href="../../point/index.html#example=provenance">complete example</a>
+writes out the same type with its cotangent host and projector. I can
+translate it without first choosing a bound on the length.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> split ../riet/examples/provenance.riet <span class="op">&gt;</span> lists.tak</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> project ../riet/examples/provenance.riet <span class="op">&gt;</span> lists.wig</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> realize lists.tak <span class="op">&gt;</span> lists.riet</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">cabal</span> run <span class="at">-v0</span> pointed-transform <span class="at">--</span> include lists.wig <span class="op">&gt;</span> constant.tak</span></code></pre></div>
+<p>In each target program I can append
+<code>run fused([10,20,30,40,50]; 0);</code>. The point is
+<code>[50, 40]</code> and the direction is <code>4</code>. Where do the
+translations differ?</p>
+<div style="overflow-x:auto" role="region" aria-label="The four translations" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Directions at the output <code>[50,40]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>split</code></td>
+<td>PFam gives the fibre <code>indices(xs)*</code>. At this output I may
+supply <code>0</code>, <code>1</code> or <code>*</code>.</td>
+</tr>
+<tr class="even">
+<td><code>project</code></td>
+<td>PBase keeps the ambient <code>Nat*</code>. I can ask about index 2
+and <code>fused</code> returns <code>*</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>realize</code> after <code>split</code></td>
+<td>P-KLEI uses the inclusion of the live indices into <code>Nat*</code>
+and the projector cutting them off at the length.</td>
+</tr>
+<tr class="even">
+<td><code>include</code> after <code>project</code></td>
+<td>PFam gives the constant fibre <code>Nat*</code>. The translated
+arrow retains its backwards action on this whole host.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The distinction is visible even at an identity. The projected
+identity of the P-KLEI list fixes only live indices and <code>*</code>.
+A fresh PBase identity fixes the entire host.</p>
+<p>For the list comparisons I use <code>compare-point</code> on the
+P-KLEI source and <code>compare-fam</code> on the result of
+<code>split</code>. Try
+<code>run round_fused([10,20,30,40,50]; 1);</code> in either generated
+program. The direction is still <code>3</code>. Both comparisons use the
+canonical list projector or identity, according to the family. The
+interpreter checks user-written index rules at the lengths and indices
+requested.</p>
+<h2 id="from-list-lengths-to-a-family">From list lengths to a
+family</h2>
+<p>Suppose I reverse a list and take the first two entries. For a table
+translation I choose the possible lengths explicitly. In <a href="../../point/index.html#example=lengths">this example</a>, the choice is
+closed under both operations.</p>
+<pre class="text"><code>type A = List[[2,5]];
+arrow rev : A -&gt; A = reverse;
+arrow take2 : A -&gt; A = take(2);
+arrow fused : A -&gt; A = take2 . rev;</code></pre>
+<p>Running
+<code>cabal run -v0 pointed-transform -- split ../riet/examples/lengths.riet</code>
+gives positions <code>2</code> and <code>5</code> with two and five
+non-base directions respectively. The PFam row for length five is
+<code>5 -&gt; 2 [4, 3];</code>. Under <code>project</code>, PBase keeps
+all five ambient columns and the row reads
+<code>5 -&gt; 2 [4, 3, *, *, *];</code>. Either way,
+<code>run fused(5; 0);</code> reports length two and input position
+four.</p>
+<p>A point of <code>List[[2,5]]</code> is a length. To inspect every
+length from zero through five I write <code>List[[0..5]]</code>. For a
+point such as <code>[10,20,30,40,50]</code> I use <code>[Int]</code> or
+the polymorphic <code>[a]</code> above.</p>
 <h2 id="an-identity-with-a-moving-point">An identity with a moving
 point</h2>
-<pre class="text"><code>finite {
-  type Shift = [before,after] * [left,right] split {
-    before -&gt; after [right,*];
-    after  -&gt; after [left,*];
-  };
-  arrow stay : Shift -&gt; Shift = identity[Shift];
-}</code></pre>
+<pre class="text"><code>type Shift = ([[before,after]], [[left,right]], {
+  before -&gt; after [right,*];
+  after  -&gt; after [left,*];
+});
+arrow stay : Shift -&gt; Shift = identity[Shift];</code></pre>
 <p>In <code>moving.wig</code>, append
 <code>run stay(before; left);</code>. The answer is <code>after</code>
 with direction <code>right</code>. In <code>moving.tak</code>, append
 <code>run stay(after; left);</code>. The answer is <code>after</code>
 with direction <code>left</code>. The PFam type has only this one
 position. There its only non-base direction is <code>left</code>.</p>
-<p>After <code>project</code>, source types on the same ambient
+<p>When projecting finite tables, source types on the same ambient
 presentation have one output object, named after its first declaration.
 The new ambient identity is the usual identity on that object. The
 translation of <code>stay</code> remains the declared projector. This is
@@ -237,19 +348,19 @@ program, the original type <code>X</code> and its translated type
 <code>round_X</code> occur together. The declarations <code>to_X</code>
 and <code>from_X</code> are the isomorphisms, and each original arrow
 has a corresponding <code>round_</code> arrow. A name already present is
-disambiguated by appending underscores. Every comparison checks the two
-inverse equations on each object and naturality in both directions on
-each arrow.</p>
+disambiguated by appending underscores. For finite tables each
+comparison checks the two inverse equations on each object and
+naturality in both directions on each arrow.</p>
 <p>In <code>comparison.riet</code> try
 <code>run to_Shift(before; p0d0);</code>. The backwards action gives
 <code>right</code> at the moving representative. The comparison in the
 reverse direction, <code>run from_Shift(after; left);</code>, gives
-<code>p0d0</code>. With <code>compare-fam</code> on the family above,
+<code>p0d0</code>. In <code>comparison.tak</code>,
 <code>run to_Choice(active; p1d0);</code> gives <code>hit</code>. In
 both cases the compiler outputs ordinary tables which continue to
-execute when separated from the compiler. <a href="../../guide/maps/index.html">Implementation and equations</a></p>
+execute when separated from the compiler. <a href="../../guide/maps/index.html#implementation">Implementation and equations</a></p>
 
-<h2 id="computing-the-two-directions-of-the-equivalence">Computing the
+<span id="implementation" aria-hidden="true"></span><h2 id="computing-the-two-directions-of-the-equivalence">Computing the
 two directions of the equivalence</h2>
 <p>Write a pointed family as
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>,</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(I,(A_i)_{i\in I})</annotation></semantics></math>.
@@ -258,11 +369,63 @@ A family arrow consists of a position map
 and pointed functions
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>:</mo><msub><mi>B</mi><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>→</mo><msub><mi>A</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i:B_{f(i)}\to A_i</annotation></semantics></math>.
 A table lists the images of non-base elements in order. The interpreter
-supplies the image of the basepoint. We work here with finite
-presentations, so equality of checked tables decides equality of the
-represented arrows. The P-KLEI parser reads a single <code>finite</code>
-block for these operations. The checker expands the set names before
-constructing the tables.</p>
+supplies the image of the basepoint. Finite presentations admit an
+exhaustive check on these tables. For a list of arbitrary length I can
+give the same data by a formula.</p>
+<h2 id="the-canonical-host-for-a-list">The canonical host for a
+list</h2>
+<p>At a list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">xs</annotation></semantics></math>
+of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>k</mi><mo>∈</mo><mi>ℕ</mi><mo>∣</mo><mi>k</mi><mo>&lt;</mo><mi>n</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">I_{xs}=\{k\in\mathbb N\mid k&lt;n\}</annotation></semantics></math>.
+The inclusion
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>j</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><mo>:</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>I</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>*</mo></msub><mo>→</mo><msub><mi>ℕ</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">j_{xs}:(I_{xs})_*\to\mathbb N_*</annotation></semantics></math>
+has a retraction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">q_{xs}</annotation></semantics></math>
+taking each index outside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">I_{xs}</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><msub><mi>j</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q_{xs}j_{xs}=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>j</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><msub><mi>q</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><mo>=</mo><msub><mi>p</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">j_{xs}q_{xs}=p_{xs}</annotation></semantics></math>,
+the declared list projector. The empty list has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">I_{xs}=\varnothing</annotation></semantics></math>
+and its image fibre is the singleton pointed set.</p>
+<p>For a P-KLEI arrow
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+with backwards component
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">b_{xs}</annotation></semantics></math>,
+splitting produces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><msub><mi>b</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><msub><mi>j</mi><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">q_{xs}b_{xs}j_{f(xs)}</annotation></semantics></math>.
+Conversely, realising a fibre map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">c_{xs}</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>j</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><msub><mi>c</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><msub><mi>q</mi><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">j_{xs}c_{xs}q_{f(xs)}</annotation></semantics></math>.
+The identities just displayed and the two absorption equations show why
+both round trips recover the given maps. The construction works for all
+lists simultaneously. A constant family with fibre <code>Nat*</code>
+already has that host, with identity as projector. For symbolic lists
+the comparison commands use these canonical maps directly. They check
+the generated declarations, and each user-supplied rule is checked at
+the requested lengths and indices. The exhaustive equality and
+naturality tests below apply to finite tables.</p>
+<p>Projecting to PBase retains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mi>x</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">b_{xs}</annotation></semantics></math>
+on the entire host. Including that object in PFam gives the constant
+family. For the length-dependent projector, splitting gives only the
+live indices and the basepoint, whereas inclusion after projection
+permits all of <code>Nat*</code>. For the ambient identity both routes
+give the same constant family.</p>
+<h2 id="finite-presentations">Finite presentations</h2>
+<p>P-KLEI accepts a sequence of finite declarations. The checker expands
+set names and resolves bounded length tables to rows before translation.
+Results in P-KLEI give the carrier, direction set and projector as a
+triple, with the rows of each map in the order of its target
+directions.</p>
 <h2 id="from-a-retract-to-its-image">From a retract to its image</h2>
 <p>A P-KLEI object is a copower
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,D)</annotation></semantics></math>
@@ -312,7 +475,7 @@ give
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mi>B</mi></msub><mi>h</mi><msub><mi>s</mi><mi>A</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>r</mi><mi>A</mi></msub><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">s_B (r_B h s_A) r_A=h</annotation></semantics></math>,
 including at moving positions.</p>
 <h2 id="from-a-family-to-a-retract">From a family to a retract</h2>
-<p>Take
+<p>For a table of pointed fibres take
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>A</mi></msub><mo>=</mo><msub><mo>⋁</mo><mrow><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></msub><msub><mi>A</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">D_A=\bigvee_{i\in I} A_i</annotation></semantics></math>.
 A non-base element of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>A</mi></msub><annotation encoding="application/x-tex">D_A</annotation></semantics></math>
@@ -360,8 +523,18 @@ round-trip projector verifies the isomorphism. The comparison commands
 additionally check the two naturality squares on each supplied arrow by
 comparing the complete tables.</p>
 <h2 id="reading-the-haskell">Reading the Haskell</h2>
-<p>Start with <code>../core/src/Pointed/Image.hs</code> from the package
-root. The functions <code>splitObject</code>, <code>splitRows</code> and
+<p>Paths in this section start at <code>pointed/transforms</code>. For
+symbolic lists, see <code>../core/src/Pointed/Provenance.hs</code>. The
+compiler can give each arrow by a length rule and a backwards index
+rule. For built-in operations it can substitute the intermediate
+expressions directly. For a composite involving a custom rule it retains
+the necessary definitions so the destination checks the same
+intermediate lengths and requested origins. It keeps the full identity
+on the common host distinct from the identity on the image of the
+projector.</p>
+<p>For finite tables, start with
+<code>../core/src/Pointed/Image.hs</code>. The functions
+<code>splitObject</code>, <code>splitRows</code> and
 <code>packRows</code> implement the two splittings and their induced
 maps. The section and retraction are stored as lists of
 <code>Row</code>. The shared operation <code>composeRows</code> takes
@@ -373,19 +546,20 @@ the deterministic ordinal tags of the wedge construction.</p>
 transforms the objects and arrows in declaration order.
 <code>compareProgram</code> assembles a new, independently interpretable
 program containing the witnesses. <code>transform</code> is the text API
-shared by the browser and native executable. It reads and checks the
-input, applies the chosen construction, checks the destination program
-and prints it. <code>translate</code> exposes the same boundary to a
-Haskell client with a semantic program. All six operations handle fully
-elaborated finite declarations, so a source definition built by
-composition, evaluation or currying can travel through the same path as
-a literal table. Expansion can be large for a type with many finite
-functions.</p>
+shared by the browser and native executable. It handles symbolic list
+input via <code>Pointed.Provenance</code> and finite input via
+<code>Pointed.Language</code>. In either case it checks the input,
+applies the chosen construction and checks the destination program.
+<code>translate</code> takes an elaborated finite program from a Haskell
+client. All six operations handle fully elaborated finite declarations,
+so a source definition built by composition, evaluation or currying can
+travel through the same path as a literal table. Expansion can be large
+for a type with many finite functions.</p>
 <p>The package and the image module use Haskell 2010 with no language
 extensions. Constructors such as <code>Row</code> and <code>Arrow</code>
 are ordinary algebraic data types. <code>Either String</code> carries a
-diagnostic through a failed source check or comparison; its monad
+diagnostic through a failed source check or comparison. Its monad
 instance makes successive checks read in execution order.</p>
 </article>
-<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a href="https://github.com/flnlucatelli/POINT">P-KLEI on GitHub</a></footer></main></div>
+<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a class="lab-return" href="/lab/p-klei/about/index.html">About P-KLEI</a></footer></main></div>
 </body></html>

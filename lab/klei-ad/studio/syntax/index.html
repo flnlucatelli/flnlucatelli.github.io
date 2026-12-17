@@ -142,12 +142,13 @@ run power(3; *);</code></pre>
   <p>In the signature, <code>Q</code> already gives me the rational line with its rational directions pointed at zero. The idempotent is retained. The first call gives <code>point = 9, direction = 6</code>. In the second I supply the distinguished direction <code>*</code> and get <code>point = 9, direction = 0</code>.</p>
   <p>I can see the same convention at work in a variant. For an input of type <code>Q + Q * Q</code> the ambient directions have type <code>Q * (Q * Q)</code>. Only the summand selected by the input can contribute. A line such as <code>eval ad_result;</code> asks for the value alone.</p>
   <p>What can I do now that the backwards maps are pointed? Try adding <code>arrow gate = positive[Q];</code> and <code>arrow gated = gate . power;</code>. At 3 a seed of −1 goes back to −6 under <code>power</code>. With <code>run gated(3; -1);</code> I get 0 instead. The seed first goes through <code>gate</code>, which replaces it by its positive part. This operation preserves zero and fails to preserve addition.</p>
-  <p>Even though <code>Bool</code> is finite, I need no enumeration to use it. When I do want to specify a set by listing its elements and give an arrow by a table, I use <code>finite { … }</code> in the target editor or the P-KLEI playground.</p>
-  <p><a href="../to-p/index.html#source=def+power%28x+%3A+Q%29+%3A+Q+%3D+x%2Ax%3B%0Aeval+power%283%29%3B&amp;query=run+power%283%3B+1%29%3B">Try the square in P-KLEI</a> · <a href="../../../p-klei/studio/reference/point/#run">P-KLEI syntax</a> · <a href="../../../p-klei/studio/reference/point/#finite">Finite sets and tables</a></p>
+  <p>I can also write a finite type directly in the P-KLEI editor. In <code>type T = ([[low, high]], [[pulse]], id);</code> the two points are <code>low</code> and <code>high</code>. The directions are <code>pulse</code> and the distinguished <code>*</code>.</p>
+  <p>For a list, I use <code>[a]</code> for the points and <code>Nat*</code> for the common set of directions. At a list of length <i>n</i>, the list projector keeps indices below <i>n</i> and sends the others to <code>*</code>. These declarations belong in the P-KLEI editor. Sprig’s <code>Q[2]</code> still means a pair of rationals.</p>
+  <p><a href="../to-p/index.html#source=def+power%28x+%3A+Q%29+%3A+Q+%3D+x%2Ax%3B%0Aeval+power%283%29%3B&amp;query=run+power%283%3B+1%29%3B">Try the square in P-KLEI</a> · <a href="../../../p-klei/studio/reference/point/#run">P-KLEI syntax</a> · <a href="../../../p-klei/studio/reference/point/#finite">Finite sets and tables</a> · <a href="../../../p-klei/studio/point/#example=provenance">Trace list entries in P-KLEI</a></p>
 </section>
 
     </main>
   </div>
-  <footer class="wrap actions"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a href="https://github.com/flnlucatelli/Kar-AD">KarCHAD on GitHub</a></footer>
+  <footer class="wrap actions"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a class="lab-return" href="/lab/klei-ad/about/index.html">About KarCHAD</a></footer>
 </body>
 </html>

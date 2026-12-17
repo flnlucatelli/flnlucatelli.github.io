@@ -110,9 +110,9 @@ summary{cursor:pointer}
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="head"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">p</span> P-KLEI studio</a><a class="source-link" href="../../point/">P-KLEI playground</a></div></header>
 <div class="shell"><nav class="rail" aria-label="Studio navigation"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav><main id="main"><details class="nav-mobile"><summary>Studio pages</summary><nav aria-label="Browse studio"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav></details><p class="category">Language guide</p><h1>PBase language guide</h1><p class="reference-actions"><a href="../../base/index.html">Open PBase playground</a> · <a href="../../reference/base/index.html">Syntax and semantics</a></p><article>
-<p>In PBase, a type consists of a finite position set
+<p>In PBase, a type consists of a position set
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
-and a single finite pointed direction set
+and a single pointed direction set
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
 Thus its semantics is a copower of an object of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mrow><mi>𝐒</mi><mi>𝐞</mi><mi>𝐭</mi></mrow><mo>*</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msubsup><annotation encoding="application/x-tex">\mathbf{Set}_*^{\mathrm{op}}</annotation></semantics></math>.
@@ -124,12 +124,13 @@ and one pointed function
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>→</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">T\to S</annotation></semantics></math>
 at each
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
-<p>I can name either set. For instance,
-<code>set Port = Fin[3]; set Query = {signal}; type Input = Port * Query;</code>
+<p>I can write a finite type as <code>(X, D)</code> or
+<code>X * D</code> and name either set. For instance,
+<code>set Port = [[0..2]]; set Query = {signal}; type Input = Port * Query;</code>
 specifies three positions and two directions at each. The positions are
 labelled <code>0</code>, <code>1</code> and <code>2</code>. The two
-directions are <code>signal</code> and <code>*</code>. PBase is already
-a table language, so I write these declarations directly.</p>
+directions are <code>signal</code> and <code>*</code>. I can write a
+finite table or use a formula for lists of arbitrary length.</p>
 <h2 id="run-an-ambient-map">Run an ambient map</h2>
 <pre class="text"><code>type Switch = [low, high] * [pulse];
 arrow gate : Switch -&gt; Switch = {
@@ -146,24 +147,55 @@ basepoint <code>*</code>. In a row <code>low -&gt; high [*]</code> the
 only non-base target direction is <code>pulse</code>. Its image is the
 basepoint at <code>low</code>. The distinguished target point itself
 always maps to the distinguished source point. The last two results are
-<code>high; *</code> and <code>low; pulse</code>, respectively. The
-ambient identity acts as the identity even when its type admits a
-nontrivial idempotent.</p>
+<code>point = high, direction = *</code> and
+<code>point = low, direction = pulse</code>, respectively. The ambient
+identity acts as the identity even when its type admits a nontrivial
+idempotent.</p>
 <p>The interpreter checks that every source position has exactly one
 row, every target position exists, each row has exactly one output per
 live target direction, and all those outputs belong to the source fibre.
-Identities and <code>f . g . h</code> are ordinary ambient composition.
-There is no idempotence or absorption obligation on a PBase arrow.</p>
+<code>identity[Switch]</code> fixes each position and direction. In
+<code>f . g . h</code> the positions go through <code>h</code>,
+<code>g</code>, then <code>f</code> and the directions travel in the
+opposite order. There is no idempotence or absorption obligation on a
+PBase arrow.</p>
+<h2 id="lists-with-a-common-cotangent-host">Lists with a common
+cotangent host</h2>
+<p>A point of <code>[a]</code> is a list of entries of type
+<code>a</code>. At every such point I take <code>Nat*</code>, the
+natural numbers with an extra point <code>*</code>, as my set of
+directions.</p>
+<pre class="text"><code>type L[a] = ([a], Nat*);
+arrow fused : L[a] -&gt; L[a] = take(2) . reverse;
+arrow stay  : L[a] -&gt; L[a] = identity[L[a]];
+
+run fused([10,20,30,40,50]; 0);
+run fused([10,20,30,40,50]; 2);
+run stay([10,20]; 2);</code></pre>
+<p>The first two calls return <code>[50, 40]</code> with directions
+<code>4</code> and <code>*</code>. The arrow <code>fused</code> sends
+the question about output index 2 to the basepoint since the result has
+only two entries.</p>
+<p><code>origins fused(5);</code> gives <code>[4, 3]</code> and
+<code>important fused(5);</code> gives <code>[[3, 4]]</code>. These
+commands inspect only actual entries. For example,
+<code>origins stay(2);</code> gives <code>[0, 1]</code>.</p>
+<p>What about the last call? I get direction <code>2</code>. The
+identity of the ambient type fixes <strong>every</strong> direction,
+including one beyond the end of the list. If I project the identity of
+the corresponding P-KLEI retract into PBase, I obtain an arrow sending
+this same direction to <code>*</code>. <a href="../../guide/maps/index.html#lists-at-every-length">Compare the two
+translations</a>.</p>
 <h2 id="simple-types-and-their-operations">Simple types and their
 operations</h2>
-<p>Use <code>type P = product(A,B);</code> for paired positions with the
-wedge of the two direction sets. Its maps are <code>fst(A,B)</code>,
-<code>snd(A,B)</code> and <code>pair(f,g)</code>. The basepoint is
-shared by both summands. The non-base directions are tagged with
-<code>L:</code> or <code>R:</code>. <code>unit</code> has one position
-and the one-element pointed set. <code>empty</code> has no positions.
-The maps <code>terminal(A)</code> and <code>initial(B)</code> witness
-their universal properties.</p>
+<p>For finite presentations use <code>type P = product(A,B);</code> for
+paired positions with the wedge of the two direction sets. Its maps are
+<code>fst(A,B)</code>, <code>snd(A,B)</code> and <code>pair(f,g)</code>.
+The basepoint is shared by both summands. The non-base directions are
+tagged with <code>L:</code> or <code>R:</code>. <code>unit</code> has
+one position and the one-element pointed set. <code>empty</code> has no
+positions. The maps <code>terminal(A)</code> and <code>initial(B)</code>
+witness their universal properties.</p>
 <p>The command <code>sum(A,B)</code> accepts equally sized direction
 sets, or a summand with no positions. It tags the positions and chooses
 one host. Different names for equally many live directions are
@@ -209,10 +241,12 @@ Give each map a signature, as in
 <code>arrow result : X -&gt; Y = f . g;</code>.
 <code>run f(x; d);</code> supplies an input point and a direction at its
 computed target. <code>show X;</code> and <code>show f;</code> display
-the elaborated objects and arrows. <code>typeof f;</code> displays its
-signature. <code>equal f,g;</code> compares two parallel arrows at every
-point and direction. Declarations, queries and table rows end with
-semicolons. Quoted strings admit names containing punctuation or spaces.
+the elaborated objects and arrows. For a standalone finite arrow,
+include the declarations of its endpoints as well.
+<code>typeof f;</code> displays its signature. On finite tables
+<code>equal f,g;</code> compares two parallel arrows at every point and
+direction. Declarations, queries and table rows end with semicolons.
+Quoted strings admit names containing punctuation or spaces.
 <code>--</code> starts a line comment.</p>
 <p>From this folder,
 <code>cabal run exe:pbase -- examples/composition.wig</code> executes
@@ -222,5 +256,5 @@ the sample. The Haskell module <code>PBase</code> exports
 are described in the <a href="../../guide/kernel/index.html">implementation
 notes</a>.</p>
 </article>
-<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a href="https://github.com/flnlucatelli/POINT">P-KLEI on GitHub</a></footer></main></div>
+<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a class="lab-return" href="/lab/p-klei/about/index.html">About P-KLEI</a></footer></main></div>
 </body></html>

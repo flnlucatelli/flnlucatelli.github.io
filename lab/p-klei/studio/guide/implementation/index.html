@@ -140,16 +140,65 @@ nonnegative part. This preserves zero and fails to preserve addition.
 Once I have the pointed action of <code>square</code>, I can compose it
 with this operation. The interpreter evaluates both functions at the
 supplied arguments.</p>
+<h2 id="an-entry-and-its-origin">An entry and its origin</h2>
+<p>For a list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">xs</annotation></semantics></math>
+of type <code>[a]</code>, the lookup function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>x</mi><mi>s</mi></mrow><mo accent="true">̂</mo></mover><mo>:</mo><msub><mi>ℕ</mi><mo>*</mo></msub><mo>→</mo><msub><mi>a</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\widehat{xs}:\mathbb N_*\to a_*</annotation></semantics></math>
+returns the entry at a valid index. It returns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math>
+for every other query, including
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math>
+itself. The direction projector acts on the same input but returns the
+<strong>index</strong> instead of the entry when that index is valid. At
+<code>[10,20]</code>, lookup sends 1 to 20 and the projector sends 1 to
+1. Both send 2 to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math>.</p>
+<p>In <code>take(2) . reverse</code>, the result has length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m=\min(2,n)</annotation></semantics></math>
+for input length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+On receiving an output index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&lt;</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">j&lt;m</annotation></semantics></math>,
+the backwards map of <code>take(2)</code> returns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+and that of <code>reverse</code> returns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">n-1-j</annotation></semantics></math>.
+The remaining queries go to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math>.
+I can compute these origins from the length alone. When the input
+entries are available I read them in that order. In particular I can
+recover the output without building a reversed list first.</p>
+<p><code>Pointed.ListValues</code> checks the list entries.
+<code>Pointed.Lists</code> composes length and index rules.
+<code>Pointed.Provenance</code> interprets the list declarations and
+observations in each of the three languages. <code>origins</code>
+evaluates the backwards map on each valid index in output order.
+<code>important</code> collects the distinct input indices in increasing
+order. For the input length 5 these observations give
+<code>[4, 3]</code> and <code>[[3, 4]]</code>. At length zero they give
+<code>[]</code> and <code>[[]]</code>. I can carry the rule through the
+<a href="../../guide/maps/index.html#lists-at-every-length">translations</a>
+at every length.</p>
 <h2 id="when-i-give-a-table">When I give a table</h2>
-<p>A <code>finite { … }</code> block introduces a local calculation. In
-<code>set Level = {low, high};</code>, the order in which I list the
-elements is significant if I subsequently use <code>Level</code> to
+<p>In <code>set Level = [[low, high]];</code>, the order in which I list
+the elements is significant if I subsequently use <code>Level</code> to
 index the columns of a table. Elaboration replaces a set name by its
-list of elements, so the transformations on checked tables need no extra
-case for a named set. In particular, <code>Fin[3]</code> and
-<code>{0,1,2}</code> elaborate to the same list. A transformation with
-target P-KLEI prints the resulting declarations inside a new
-<code>finite</code> block.</p>
+list of elements. For instance, <code>[[0..2]]</code> and
+<code>[[0,1,2]]</code> elaborate to the same list. Both bounds are
+included. For finite input a transformation with target P-KLEI prints
+the resulting types as triples and the arrows as tables. For a symbolic
+list program it retains the rules for arbitrary lengths.</p>
+<p>When I write <code>set Entry = [[2,5]]; type A = [Entry];</code>, a
+list can have any length and each entry is either 2 or 5. When I
+restrict the lengths to <code>[[2,5]]</code> I can tabulate the
+projector of <code>List[[2,5]]</code> using one column for each index in
+<code>[[0..4]]</code>. At length two I keep directions 0 and 1 and send
+the remaining three to the basepoint. At length five I keep all five.
+Both the explicit rows and the list abbreviation give the same input to
+the table translations. When I leave the length arbitrary I can instead
+compute the origin of a requested entry using the length and the index
+supplied at run time.</p>
 <p><code>Pointed.Syntax</code> parses declarations with
 <code>ReadP</code> from <code>base</code>. A table in an
 <code>arrow</code> declaration, an explicit <code>project</code> term
@@ -223,8 +272,8 @@ is sent to the argument by evaluation. A query sent to the basepoint by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math>
 selects its tagged direction in the function component. PFam records
 these possibilities one fibre at a time. P-KLEI uses a common host with
-a projector. PBase can represent the result when all the required fibres
-fit one uniform pointed set.</p>
+a projector. PBase can represent the result exactly when all the
+required fibres are isomorphic to one common pointed set.</p>
 <h2 id="language-extensions-in-the-interpreter">Language extensions in
 the interpreter</h2>
 <p>For the ordinary declarations I reuse the typed Haskell kernel of
@@ -232,7 +281,7 @@ V-KLEI. In <code>Pointed.Ordinary</code>, <code>GADTs</code> keep an
 arrow together with witnesses for its endpoints, and
 <code>TypeFamilies</code> give the types of its points and directions.
 The underlying kernel uses these and several further GHC extensions.</p>
-<table>
+<div style="overflow-x:auto" role="region" aria-label="Implementing the pointed languages" tabindex="0"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -288,20 +337,20 @@ for trigonometric operations, from building a chain of deferred
 additions.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="in-the-browser">In the browser</h2>
 <p>The adapter in <code>riet-web/Main.hs</code> runs the same
 interpreter and compilers as the native executables. GHC compiles them
 to WebAssembly using WASI. A worker supplies the program on standard
 input and returns the output and diagnostics to the page. In the P-KLEI
-editor I send the additional observation separately. The parser can then
-interpret it in the final finite block if there is one at the end of the
-program. Stopping a run terminates that worker. The studio allows
-fifteen seconds and 512 KiB of output per run, which matters when a
-function type has many finite inhabitants.</p>
+editor I send the additional observation separately. For an older
+program ending in a local <code>finite</code> block, the observation
+still belongs to that block. Stopping a run terminates that worker. The
+studio allows fifteen seconds and 512 KiB of output per run, which
+matters when a function type has many finite inhabitants.</p>
 <p>For the concrete grammar, Haskell representation and tests, see the
 <a href="../../guide/kernel/index.html">core implementation notes</a>.</p>
 <p>The browser interpreter uses GNU MP. Its <a href="../../runtime/NOTICE.txt">licences and relinking instructions</a> accompany the <a href="../../runtime/relink.zip">object files and sources</a>.</p>
 </article>
-<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a href="https://github.com/flnlucatelli/POINT">P-KLEI on GitHub</a></footer></main></div>
+<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a class="lab-return" href="/lab/p-klei/about/index.html">About P-KLEI</a></footer></main></div>
 </body></html>

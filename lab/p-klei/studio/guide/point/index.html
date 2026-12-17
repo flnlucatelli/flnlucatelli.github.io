@@ -121,10 +121,8 @@ consists of a set of positions, a single ambient pointed set of
 directions and an idempotent on this pair. It is the idempotent that
 plays the role of the identity. It might very well move an ambient
 point.</p>
-<p><a
-href="../../point/">Open the
-playground</a> · <a
-href="../../reference/point/">Syntax
+<p><a href="../../point/index.html">Open the
+playground</a> · <a href="../../reference/point/index.html">Syntax
 and runnable examples</a></p>
 <h2 id="writing-an-arrow">Writing an arrow</h2>
 <pre class="text"><code>arrow square(x : Q) : Q = x*x | w =&gt; 2*x*w;
@@ -146,7 +144,7 @@ particular linear map is the transpose of the derivative of the first
 function is a further assertion. I could have written <code>3*x*w</code>
 instead. It would have passed the very same check.</p>
 <h3 id="how-do-i-declare-a-type">How do I declare a type?</h3>
-<table>
+<div style="overflow-x:auto" role="region" aria-label="P-KLEI language guide" tabindex="0"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -159,55 +157,60 @@ instead. It would have passed the very same check.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td><code>type L[a] = [a];</code></td>
+<td>Lists of elements of type <code>a</code>. A direction asks for one
+entry by its index, or gives the basepoint <code>*</code>.</td>
+</tr>
+<tr class="even">
 <td><code>type Scalar = Q;</code></td>
 <td>A second name for the rational line. Both points and directions are
 rational numbers. The distinguished direction is 0.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>type Plane = Q[2];</code></td>
 <td>Two rational coordinates, with direction <code>(0,0)</code> as
-basepoint. I can use <code>Q[n]</code> in any of the supported
-dimensions, including 0.</td>
+basepoint. I can use <code>Q[n]</code> for dimensions 0 through
+4096.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>type Index = Nat;</code></td>
 <td>A natural number, including 0. The only direction is
 <code>()</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>type Offset = Int;</code></td>
 <td>An integer of either sign or zero, again with a single
 direction.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>type Switch = Bool;</code></td>
 <td>The two positions <code>false</code> and <code>true</code>, with
 just one direction, printed as <code>()</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>type Start = Unit;</code></td>
 <td>One position <code>()</code> and one direction. <code>Void</code>
 has no positions.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>type Gate = (Bool, Q, id);</code></td>
 <td>Boolean positions again, this time with rational directions. The
 projector is the identity.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>type Reading = Q + Q * Q;</code></td>
 <td>A rational number or a pair of rational numbers. The product binds
 more tightly than the sum.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>A declaration such as <code>type Scalar = Q;</code> is an alias. With
 <code>type Line = (Q, Q, id);</code> I declare a new object, making the
-same choices of points, directions and projector. The checker
-distinguishes independently declared triples by name. This matters when
-composing arrows. The first entry in a triple specifies a set. The
-second specifies a space of directions pointed at zero. In particular
-<code>Zero</code> is the one-element space.</p>
+same choices of points, directions and projector. For these numeric
+types the checker distinguishes independently declared triples by name.
+This matters when composing arrows. The first entry in a triple
+specifies a set. The second specifies a space of directions pointed at
+zero. In particular <code>Zero</code> is the one-element space.</p>
 <pre class="text"><code>type Switch = Bool;
 arrow bit(on : Switch) : Q =
   if on then 1 else 0
@@ -298,16 +301,18 @@ discussed below, uses a wedge. These two constructions have different
 universal properties.</p>
 <h3 id="a-backwards-action-which-is-only-pointed">A backwards action
 which is only pointed</h3>
-<p>After the declaration of <code>square</code> I can write</p>
-<pre class="text"><code>arrow gate = positive[Q];
+<p>I can compose <code>square</code> with the positive part of the
+incoming direction.</p>
+<pre class="text"><code>arrow square(x : Q) : Q = x*x | w =&gt; 2*x*w;
+arrow gate = positive[Q];
 arrow gated = gate . square;
 run square(3; -1);
 run gated(3; -1);</code></pre>
 <p>Both calls give 9. In the composite the direction goes through
 <code>gate</code> first. The positive part of −1 is 0, so I get 0 in
 place of −6. This operation preserves zero and fails to preserve
-addition. More on the distinction and
-the translation from Sprig</p>
+addition. <a href="../../../../klei-ad/studio/to-p/">More on the distinction and
+the translation from Sprig</a></p>
 <h2 id="what-am-i-assuming">What am I assuming?</h2>
 <p>Consider the endomorphism that sends every rational point to zero and
 leaves the direction alone. Applying it a second time still gives zero
@@ -333,46 +338,317 @@ arrows. Hence <code>run roundTrip(7; 3);</code> returns
 <code>point = 0, direction = 3</code>. In the last observation I use
 <code>project[Origin]</code> and <code>embed</code> on points alone and
 get <code>0</code>.</p>
+<h2 id="lists-and-positions">Lists and positions</h2>
+<p><a href="../../point/index.html#example=provenance">Open
+the list example in the studio</a></p>
+<p>Suppose I am given <code>[7,7,7,7,7]</code>. I reverse this list and
+keep the first two entries. I get <code>[7,7]</code>. Which two
+occurrences of 7 did I keep?</p>
+<pre class="text"><code>arrow f : [a] -&gt; [a] = take(2) . reverse;
+run f([7,7,7,7,7]; 0);
+run f([7,7,7,7,7]; 1);</code></pre>
+<p>The first answer gives direction <code>4</code> and the second gives
+<code>3</code>. I count from zero. The first 7 in the result came from
+the last place in the input and the second from the penultimate
+place.</p>
+<h3 id="lists-as-points">Lists as points</h3>
+<p>I write <code>[a]</code> for the type of lists with entries of type
+<code>a</code>. For example, <code>[]</code>, <code>[-2,7]</code> and
+<code>[10,20,30,40,50]</code> are points of <code>[Int]</code>. The same
+arrow works at <code>[Bool]</code>, <code>[Q]</code>,
+<code>[Int * Bool]</code> and <code>[[Int]]</code>. In the last case an
+entry is itself a list, and a direction selects an entry of the outer
+list. I can name a particular type by writing
+<code>type A = [Int];</code> or name the whole family by writing
+<code>type L[a] = [a];</code>.</p>
+<p>I use <code>set I = [[a]];</code> to declare a singleton set with
+label <code>a</code>. In a list type, <code>[[a]]</code> is a list of
+lists.</p>
+<p>Each list has entries of a single type. I can apply the same
+polymorphic arrow to <code>[true,false]</code> and then to
+<code>[10,20]</code>. A single list such as <code>[true,20]</code> would
+fail the type check.</p>
+<p>What if <strong>each entry</strong> must be 2 or 5? I name the set
+first.</p>
+<pre class="text"><code>set Entry = [[2,5]];
+type A = [Entry];
+arrow pick : A -&gt; A = take(2) . reverse;
+run pick([2,5,5]; 0);
+origins pick(3);
+important pick(3);</code></pre>
+<p>The lists <code>[]</code>, <code>[5]</code>, <code>[2,5,5]</code> and
+<code>[2,2,2,2]</code> are all points of <code>A</code>. I get
+<code>point = [5, 5], direction = 2</code>. The two fives came from
+indices <code>[2, 1]</code>, so the set of indices read is
+<code>[[1, 2]]</code>. To restrict the <strong>length</strong> to 2 or 5
+I use <a href="#a-finite-choice-of-lengths">a table of shapes</a>.</p>
+<p>Which questions can I ask at <code>[10,20]</code>?</p>
+<pre class="text"><code>eval length([10,20]);
+eval indices([10,20]);
+eval lookup([10,20], 1);
+eval lookup([10,20], 2);
+eval lookup([10,20], *);</code></pre>
+<p>The first two answers are the length <code>2</code> and the set of
+valid indices <code>[[0, 1]]</code>. The lookups give <code>20</code>,
+<code>*</code> and <code>*</code>. Both an out-of-range index and the
+distinguished query give the extra point. In particular, <code>[]</code>
+is the empty list and <code>[[]]</code> in the result of
+<code>indices</code> denotes the empty set.</p>
+<h3 id="one-cotangent-host-for-all-lengths">One cotangent host for all
+lengths</h3>
+<p>I take the pointed set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℕ</mi><mo>*</mo></msub><mo>=</mo><mi>ℕ</mi><mo>⊔</mo><mo stretchy="false" form="prefix">{</mo><mi>*</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathbb{N}_*=\mathbb{N}\sqcup\{*\}</annotation></semantics></math>,
+written <code>Nat*</code>, as the common host. Index 0 is an ordinary
+index. The distinguished element is <code>*</code>. Here is the full
+declaration of the list object.</p>
+<pre class="text"><code>type L[a] = ([a], Nat*,
+    xs =&gt; xs | k =&gt; if k &lt; length(xs) then k else *);
+
+arrow rev   : L[a] -&gt; L[a] = reverse;
+arrow take2 : L[a] -&gt; L[a] = take(2);
+arrow fused : L[a] -&gt; L[a] = take2 . rev;
+
+run fused([10,20,30,40,50]; 0);
+run fused([10,20,30,40,50]; 1);
+run fused([10,20,30,40,50]; 2);
+
+-- Now use only the input length.
+origins fused(5);
+important fused(5);</code></pre>
+<p>In the triple the first entry specifies the points, the second the
+common host and the third the projector. The projector fixes the list
+itself. At a list of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+it fixes the indices below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+sends the remaining indices to <code>*</code> and fixes <code>*</code>.
+Applying it twice has the same effect as applying it once. The image at
+the empty list consists of <code>*</code> alone. In this list
+declaration the checker recognises the displayed projector. To keep the
+full ambient identity instead, I can write
+<code>type H[a] = ([a], Nat*, id);</code>.</p>
+<p>The five observations give</p>
+<pre class="text"><code>point = [50, 40], direction = 4
+point = [50, 40], direction = 3
+point = [50, 40], direction = *
+origins = [4, 3]
+important = [[3, 4]]</code></pre>
+<p>Why does the third query give <code>*</code>? There is an input entry
+at index 2, but the <strong>output</strong> has length two. I supplied a
+question at the output.</p>
+<h3 id="which-input-entries-matter">Which input entries matter?</h3>
+<p><code>origins</code> asks the backwards map about each valid output
+index in turn. It keeps both the order and any repetitions.
+<code>important</code> collects these input indices in increasing order,
+with each index listed once. Both commands consider only actual entries,
+even for an arrow on the whole host. The cotangent supplied in each
+individual query is still a single element of <code>Nat*</code>.</p>
+<p>For <code>[a]</code>, <code>run</code> takes the list itself. Both
+<code>origins</code> and <code>important</code> accept a list or just
+its length. Try <code>origins fused(5);</code> and
+<code>important fused(5);</code>. Even without the entries I can tell
+that the result will read index 4 first and index 3 second. At length
+one it reads just index 0. At length zero it reads nothing.</p>
+<p>I can check the calculation by applying the same program to
+<code>[0,1,2,3,4]</code>. These structural arrows copy entries according
+to their indices. For any such arrow
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+on the list retract, write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>x</mi><mi>s</mi></mrow><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat{xs}</annotation></semantics></math>
+for lookup extended by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>x</mi><mi>s</mi></mrow><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>*</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>*</mi></mrow><annotation encoding="application/x-tex">\widehat{xs}(*)=*</annotation></semantics></math>.
+Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mover><mrow><mi>x</mi><mi>s</mi></mrow><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>f</mi><mrow><mi>x</mi><mi>s</mi></mrow><mi>♯</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat{f(xs)}(j)=\widehat{xs}(f^\sharp_{xs}(j)).
+</annotation></semantics></math> The left side reads an output entry.
+The right side first finds its origin and then reads the input there.
+This interpretation describes a single origin for each entry. An
+operation adding two entries together would need a different account of
+dependence.</p>
+<h3 id="the-length-and-index-rules">The length and index rules</h3>
+<p>I can give the same rule for <code>reverse</code> or
+<code>take(2)</code> by writing a length expression and a backwards
+index expression. Here I use the older numeric notation
+<code>List[Q]</code> because it also accepts a bare length in
+<code>run</code>.</p>
+<pre class="text"><code>type A = List[Q];
+arrow rev(n : A) : A = n | j =&gt; n - 1 - j;
+arrow take2(n : A) : A = min(n,2) | j =&gt; j;
+arrow fused : A -&gt; A = take2 . rev;
+
+run fused(5; 0);
+run fused([10,20,30,40,50]; 0);
+run fused([10,20,30,40,50]; 1);</code></pre>
+<p>Here <code>n</code> is the input length and <code>j</code> is an
+index in the <strong>output</strong>, counting from zero. The expression
+before the bar computes a length. The expression after
+<code>j =&gt;</code> computes an index in the input. Reversal preserves
+the length and counts from the other end. Taking the first two entries
+changes the length to <code>min(n,2)</code> and keeps the indices.</p>
+<p>The first query supplies only a length. The other two supply the
+entries as well.</p>
+<pre class="text"><code>point = 2, direction = 4
+point = [50, 40], direction = 4
+point = [50, 40], direction = 3</code></pre>
+<p>A plain <code>List</code> works with lengths. I use
+<code>List[Nat]</code>, <code>List[Int]</code> or <code>List[Q]</code>
+to supply natural numbers, signed integers or exact rationals
+respectively. The same index computation applies to each of them. A
+question about the first entry of the result goes through
+<code>take2</code> first and then through <code>rev</code>. With input
+length five, the answer is <code>5 - 1 - 0 = 4</code>. Interchanging the
+two arrows changes the length seen by <code>rev</code>.</p>
+<p>To inspect the calculation I add <code>show fused;</code>. P-KLEI
+substitutes the intermediate length and index expressions. For the
+example above it prints a rule that I can run on its own.</p>
+<pre class="text"><code>type A = List[Q];
+arrow fused(n : A) : A = min(n, 2) | j =&gt; ((n - 1) - j);</code></pre>
+<p>With <code>rev . take2</code> the origin would be
+<code>((min(n, 2) - 1) - j)</code>. For five entries this reads
+positions 1 and 0.</p>
+<p>To translate this example at arbitrary lengths, replace
+<code>List[Q]</code> with <code>[Q]</code> and
+<code>run fused(5; 0);</code> with <code>origins fused(5);</code>. The
+same two arrow rules work unchanged.</p>
+<h3 id="writing-a-rule-for-every-length">Writing a rule for every
+length</h3>
+<p>Here is a rule that drops the first entry and leaves the empty list
+empty.</p>
+<pre class="text"><code>type A = [Int];
+arrow tail(n : A) : A = max(0,n - 1) | j =&gt; j + 1;
+run tail([-2,7,9]; 0);
+run tail([]; 0);</code></pre>
+<p>The first answer is <code>point = [7, 9], direction = 1</code>. The
+second is <code>point = [], direction = *</code>. For <code>[Q]</code> I
+can supply integers, fractions and decimal literals in the same list.
+For instance, <code>[-2,7/3,1.5]</code> has last entry <code>3/2</code>
+in exact arithmetic.</p>
+<p>If I add
+<code>arrow pick : A -&gt; A = take(2) . tail; show pick;</code>, the
+displayed program includes the declaration of <code>tail</code> and the
+composite. Retaining the intermediate rule lets the interpreter check
+each length and each requested index when I run the displayed
+program.</p>
+<p>In a list rule I can use natural number literals, parentheses,
+<code>+</code>, <code>-</code>, <code>*</code>, <code>min(a,b)</code>,
+<code>max(a,b)</code> and <code>if lt(a,b) then u else v</code>. The
+length expression can mention the input length. The backwards clause can
+also mention the requested output index. At both ends of a symbolic list
+arrow I use the same element type and the same choice of projector. A
+list rule has to supply a nonnegative output length and a valid input
+index for every live output index. With arbitrary lengths, the
+interpreter checks the output length at the requested input length and
+checks each origin it needs to compute. Supplying the entries requires
+all the output indices. A finite presentation checks every declared
+length and every live index.</p>
+<p>For example, consider
+<code>arrow bad(n : A) : A = n | j =&gt; j + 1;</code>. For five input
+entries the last output index, 4, would have to read input index 5. Thus
+<code>origins bad(5);</code> raises an error. This differs from asking
+for a position outside the output. For instance,
+<code>run tail([-2,7,9]; 2);</code> gives
+<code>point = [7, 9], direction = *</code> because the output has only
+two entries.</p>
+<h3 id="a-finite-choice-of-lengths">A finite choice of lengths</h3>
+<p>To see a finite table of <strong>shapes</strong>, I can choose just
+the lengths I want. Its points are now the lengths themselves. I can use
+<code>reverse</code> and <code>take(2)</code> for the two
+operations.</p>
+<pre class="text"><code>type A = List[[2,5]];
+arrow rev : A -&gt; A = reverse;
+arrow take2 : A -&gt; A = take(2);
+arrow fused : A -&gt; A = take2 . rev;
+
+run fused(5; 0);
+run fused(5; 1);</code></pre>
+<p>How many lengths have I allowed? In <code>List[[2,5]]</code> the
+comma gives me just two, namely 2 and 5. If I write
+<code>List[[0..5]]</code> instead, the two dots give me every length
+from 0 through 5, including the empty list and singletons. Each declared
+arrow must send every source length to a declared target length. Here
+reversal preserves each length, and <code>take(2)</code> sends lengths
+above two to two while preserving the shorter ones.</p>
+<p>Why are there five columns in the table below? The longest list has
+five entries. I count them from zero, so their indices are
+<code>0, 1, 2, 3, 4</code>. I write this set as <code>[[0..4]]</code>.
+Both ends of the range are included. In general the largest length
+determines the number of columns, up to 4096.</p>
+<h3 id="the-same-calculation-with-the-projector-written-out">The same
+calculation with the projector written out</h3>
+<pre class="text"><code>type A = ([[2,5]], [[0..4]], {
+  2 -&gt; 2 [0,1,*,*,*];
+  5 -&gt; 5 [0,1,2,3,4];
+});
+
+arrow rev : A -&gt; A = {
+  2 -&gt; 2 [1,0,*,*,*];
+  5 -&gt; 5 [4,3,2,1,0];
+};
+arrow take2 : A -&gt; A = {
+  2 -&gt; 2 [0,1,*,*,*];
+  5 -&gt; 2 [0,1,*,*,*];
+};
+arrow fused : A -&gt; A = take2 . rev;
+
+run fused(5; 0);
+run fused(5; 1);
+run fused(5; 2);</code></pre>
+<p>In the triple, <code>[[2,5]]</code> gives the two shapes and
+<code>[[0..4]]</code> gives the five names for directions. The projector
+in the third slot keeps all five indices at length five. At length two
+it keeps 0 and 1 and sends the remaining three to the basepoint
+<code>*</code>. This basepoint is implicit and has no column of its
+own.</p>
+<p>Read the row <code>5 -&gt; 2 [4,3,*,*,*];</code> from
+<code>show fused;</code> one column at a time. Output indices 0 and 1
+read input indices 4 and 3. The next three entries are <code>*</code>
+because the result has length two. This explains the answer
+<code>point = 2, direction = *</code> to the third query.</p>
+<p>For the <a href="../../guide/maps/index.html">translations</a> I give
+either a finite table program or a symbolic program with lists such as
+<code>[a]</code>. In the first case <code>run fused(5; 0);</code> takes
+a shape. In the second, <code>run fused([10,20,30,40,50]; 0);</code>
+takes the list itself.</p>
 <h2 id="finite-sets-and-tables">Finite sets and tables</h2>
-<p>Suppose now that I want to give every value of a function, including
-its action on each available question. I enclose this calculation in
-<code>finite { … }</code>. A declaration such as
-<code>set Level = {low, high};</code> names a set. To make an object I
-still have to say what the directions are and choose an idempotent.</p>
+<p>I can specify the two components of a map by giving every row. First
+I name two sets and choose the idempotent. The notation
+<code>(points, directions, projector)</code> is the same as for the
+rational line above. I can name a finite set with
+<code>set I = [[2,5]];</code> or <code>type I = [[2,5]];</code> and use
+<code>I</code> in either of the first two slots. Here I use a table in
+the third slot.</p>
 <h3 id="choose-a-type-and-run-its-identity">Choose a type and run its
 identity</h3>
-<pre class="text"><code>finite {
-  -- A retract may move a position and act differently there.
-  set Level = {low, high};
-  set Pulse = {pulse};
-  type Flag = Level * Pulse split {
-    low  -&gt; high [*];
-    high -&gt; high [pulse];
-  };
-  arrow keep : Flag -&gt; Flag = identity[Flag];
-  run keep(low; pulse);
-  run keep(high; pulse);
-}</code></pre>
-<p>In <code>Level * Pulse</code> the first set gives the positions. I
-use the elements of the second to name the non-base directions and
+<pre class="text"><code>-- A retract may move a position and act differently there.
+set Level = [[low, high]];
+set Pulse = [[pulse]];
+type Flag = (Level, Pulse, {
+  low  -&gt; high [*];
+  high -&gt; high [pulse];
+});
+arrow keep : Flag -&gt; Flag = identity[Flag];
+run keep(low; pulse);
+run keep(high; pulse);</code></pre>
+<p>In <code>(Level, Pulse, …)</code> the first set gives the positions.
+I use the elements of the second to name the non-base directions and
 adjoin <code>*</code>. Thus <code>Pulse</code> is a singleton, whereas
-the pointed set of directions has two elements. I can use the names
-again or write either enumeration in place, as in
-<code>Level * [pulse]</code> or <code>[low, high] * [pulse]</code>. The
-empty set <code>set E = {};</code> gives no positions in
-<code>E * Pulse</code> and just the distinguished direction in
-<code>Level * E</code>.</p>
-<p>Declarations belong to their block. I put the observations of a table
-inside the same braces. After the closing brace I can continue an
-ordinary calculation, with precisely the names I had before entering the
-block. Each of the examples below is a complete program.</p>
+the pointed set of directions has two elements. I can replace either set
+name by its definition. For instance,
+<code>type T = ([[low, high]], [[pulse]], id);</code> uses the identity
+projector. The empty set <code>set E = [[]];</code> gives no positions
+in <code>(E, Pulse, id)</code> and just the distinguished direction in
+<code>(Level, E, id)</code>.</p>
+<p>I can put observations directly after the declarations. Older
+programs with <code>finite { … }</code> blocks and
+<code>X * D split { … }</code> remain valid. The braces of a
+<code>finite</code> block delimit its local names.</p>
 <p>The two results are <code>point = high, direction = *</code> and
 <code>point = high, direction = pulse</code>. The first argument of
 <code>run</code> is an ambient source position. The second is a
 direction at the resulting target position. The returned direction
 belongs to the source. In every direction set <code>*</code> is
-distinguished. The notation <code>[pulse]</code> therefore names a
-two-element pointed set.</p>
+distinguished. The notation <code>[[pulse]]</code> in the direction slot
+therefore gives a two-element pointed set.</p>
 <p>Write an object as
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>S</mi><mo>,</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,S,e)</annotation></semantics></math>,
 with
@@ -384,19 +660,17 @@ The checker tests
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>x</mi></msub><msub><mi>p</mi><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>=</mo><msub><mi>p</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">p_xp_{u(x)}=p_x</annotation></semantics></math>
 at every position. In particular, the row at a moving position may
-differ from the row at its image. Omitting <code>split { ... }</code>
-supplies the identity projector. Two type names can refer to the same
-checked presentation.</p>
+differ from the row at its image. Writing <code>id</code> in the third
+slot supplies the identity projector. Two type names can refer to the
+same checked presentation.</p>
 <h2 id="declare-a-morphism">Declare a morphism</h2>
-<pre class="text"><code>finite {
-  type Flag = [low, high] * [pulse] split {
-    low  -&gt; high [*];
-    high -&gt; high [pulse];
-  };
-  arrow h : Flag -&gt; Flag = {low -&gt; high [*]; high -&gt; high [pulse];};
-  arrow normalized : Flag -&gt; Flag = project {low -&gt; low [pulse]; high -&gt; high [pulse];};
-  equal h, normalized;
-}</code></pre>
+<pre class="text"><code>type Flag = ([[low, high]], [[pulse]], {
+  low  -&gt; high [*];
+  high -&gt; high [pulse];
+});
+arrow h : Flag -&gt; Flag = {low -&gt; high [*]; high -&gt; high [pulse];};
+arrow normalized : Flag -&gt; Flag = project {low -&gt; low [pulse]; high -&gt; high [pulse];};
+equal h, normalized;</code></pre>
 <p>A table gives exactly one row per source position. The target
 direction list fixes the order of its entries. Each entry names a source
 direction or the basepoint. A pointed map must preserve the basepoint,
@@ -417,26 +691,24 @@ from a well-typed ambient table. It supplies a genuine Karoubi arrow.
 Every equation here is decidable by finite enumeration.</p>
 <h2 id="which-way-does-a-composite-go">Which way does a composite
 go?</h2>
-<pre class="text"><code>finite {
-  set Source = {fresh, cached};
-  set Queries = {sensor};
+<pre class="text"><code>set Source = [[fresh, cached]];
+set Queries = [[sensor]];
 
-  type Reading = Source * Queries split {
-    fresh  -&gt; fresh  [sensor];
-    cached -&gt; cached [*];
-  };
-  type Display = [shown] * [origin, colour];
-  type Log = [entry] * [source];
-  arrow display : Reading -&gt; Display = project {
-    fresh  -&gt; shown [sensor, *];
-    cached -&gt; shown [sensor, *];
-  };
-  arrow record : Display -&gt; Log = { shown -&gt; entry [origin]; };
-  arrow trace : Reading -&gt; Log = record . display;
-  run display(fresh; colour);
-  run trace(fresh; source);
-  run trace(cached; source);
-}</code></pre>
+type Reading = (Source, Queries, {
+  fresh  -&gt; fresh  [sensor];
+  cached -&gt; cached [*];
+});
+type Display = ([[shown]], [[origin, colour]], id);
+type Log = ([[entry]], [[source]], id);
+arrow display : Reading -&gt; Display = project {
+  fresh  -&gt; shown [sensor, *];
+  cached -&gt; shown [sensor, *];
+};
+arrow record : Display -&gt; Log = { shown -&gt; entry [origin]; };
+arrow trace : Reading -&gt; Log = record . display;
+run display(fresh; colour);
+run trace(fresh; source);
+run trace(cached; source);</code></pre>
 <p>The table for <code>display</code> has two columns because the target
 has two named directions. In the first row, <code>origin</code> gives
 <code>sensor</code> and <code>colour</code> gives <code>*</code>. The
@@ -458,43 +730,75 @@ checked, inserting the intermediate identity leaves the table
 unchanged.</p>
 <h3 id="an-initial-segment">An initial segment</h3>
 <p>I often want to distinguish three elements without giving them names.
-In a finite presentation I write <code>Fin[3]</code> for the ordered
-list of labels <code>0, 1, 2</code>. Here I permute the ports of a
-device, leaving the signals alone.</p>
-<pre class="text"><code>finite {
-  set Port = Fin[3];
-  set Query = {signal};
-  type Input = Port * Query;
-  arrow rotate : Input -&gt; Input = {
-    0 -&gt; 1 [signal];
-    1 -&gt; 2 [signal];
-    2 -&gt; 0 [signal];
-  };
-  run rotate(2; signal);
-}</code></pre>
+I write <code>[[0..2]]</code> for the set <code>[[0,1,2]]</code>. Here I
+permute the ports of a device, leaving the signals alone.</p>
+<pre class="text"><code>set Port = [[0..2]];
+set Query = [[signal]];
+type Input = (Port, Query, id);
+arrow rotate : Input -&gt; Input = {
+  0 -&gt; 1 [signal];
+  1 -&gt; 2 [signal];
+  2 -&gt; 0 [signal];
+};
+run rotate(2; signal);</code></pre>
 <p>The answer is <code>point = 0, direction = signal</code>. If I ask
-for port 3 the interpreter rejects the observation. In contrast with the
-argument of <code>next</code> above, the input here is a label in a
-table. There is no arithmetic on the labels. I could have written
-<code>type Input = Fin[3] * [signal];</code>. On the right of
-<code>*</code>, <code>Fin[3]</code> would give three named directions
-and the additional basepoint. <code>Fin[0]</code> denotes the empty
-list. I allow at most 4096 elements in one such abbreviation.</p>
+for port 3 the interpreter rejects the observation. I could equally well
+have written <code>type Input = ([[0..2]], [[signal]], id);</code>.</p>
+<div style="overflow-x:auto" role="region" aria-label="P-KLEI language guide" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Notation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>[[2,5]]</code></td>
+<td>Two labels, 2 and 5.</td>
+</tr>
+<tr class="even">
+<td><code>[[2..5]]</code></td>
+<td>Four consecutive labels, 2, 3, 4 and 5.</td>
+</tr>
+<tr class="odd">
+<td><code>[[]]</code></td>
+<td>The empty set. In a direction slot only the basepoint remains.</td>
+</tr>
+<tr class="even">
+<td><code>[2,5]</code> in <code>run f([2,5]; 0);</code></td>
+<td>A list containing the entries 2 and 5.</td>
+</tr>
+<tr class="odd">
+<td><code>[4,3,*,*,*]</code> in a row</td>
+<td>The answers to five direction queries in column order.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A range runs in ascending order, including both endpoints. For
+example, <code>[[-1..1]]</code> gives the three labels <code>-1</code>,
+<code>0</code> and <code>1</code>. Equal endpoints give a singleton. A
+range can contain up to 4096 labels. List lengths must be nonnegative.
+Older programs using <code>Fin[k]</code> still work. This spelling
+counts labels starting at zero, so <code>Fin[5]</code> means
+<code>[[0..4]]</code> and <code>Fin[0]</code> means
+<code>[[]]</code>.</p>
 <span id="split-an-idempotent-on-a-riet-object" aria-hidden="true"></span><span id="split-an-idempotent-on-a-point-object" aria-hidden="true"></span><h2 id="split-an-idempotent-on-a-p-klei-object">Split an idempotent on a
 P-KLEI object</h2>
-<pre class="text"><code>finite {
-  type S = [x] * [a, b];
-  arrow discard : S -&gt; S = {x -&gt; x [a, *];};
-  type A = split(discard);
-  arrow insert : A -&gt; S = section(discard);
-  arrow shrink : S -&gt; A = retraction(discard);
-  arrow ab : S -&gt; S = insert . shrink;
-  arrow ba : A -&gt; A = shrink . insert;
-  arrow idA : A -&gt; A = identity[A];
-  equal ab, discard;
-  equal ba, idA;
-  run idA(x; b);
-}</code></pre>
+<pre class="text"><code>type S = ([[x]], [[a, b]], id);
+arrow discard : S -&gt; S = {x -&gt; x [a, *];};
+type A = split(discard);
+arrow insert : A -&gt; S = section(discard);
+arrow shrink : S -&gt; A = retraction(discard);
+arrow ab : S -&gt; S = insert . shrink;
+arrow ba : A -&gt; A = shrink . insert;
+arrow idA : A -&gt; A = identity[A];
+equal ab, discard;
+equal ba, idA;
+run idA(x; b);</code></pre>
 <p>Here <code>discard</code> is an endomorphism in
 <strong>P-KLEI</strong>. The declaration <code>split(discard)</code>
 checks idempotence and installs its underlying ambient arrow as the new
@@ -533,22 +837,20 @@ The projector at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>,</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(f,\alpha)</annotation></semantics></math>
 fixes the directions belonging to that position and sends the others to
 the basepoint.</p>
-<pre class="text"><code>finite {
-  type L = [x] * [a];
-  type H = exp(L,L);
-  type P = product(H,L);
-  arrow apply : P -&gt; L = eval(L,L);
-  show H;
-  show apply;
-  run apply(m0@x; a);
-  run apply(m1@x; a);
-}</code></pre>
+<pre class="text"><code>type L = ([[x]], [[a]], id);
+type H = exp(L,L);
+type P = product(H,L);
+arrow apply : P -&gt; L = eval(L,L);
+show H;
+show apply;
+run apply(m0@x; a);
+run apply(m1@x; a);</code></pre>
 <p>At position <code>m0</code> the zero map leaves the direction
 <code>x@a</code> to the function, so evaluation returns
 <code>"L:x@a"</code>. At <code>m1</code> the identity uses its argument,
 so evaluation returns <code>"R:a"</code>. The point in both cases is
 <code>x</code>.</p>
-<table>
+<div style="overflow-x:auto" role="region" aria-label="P-KLEI language guide" tabindex="0"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -601,15 +903,15 @@ or
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>:</mo><mi>X</mi><mo>→</mo><msup><mi>B</mi><mi>A</mi></msup></mrow><annotation encoding="application/x-tex">k:X\to B^A</annotation></semantics></math></td>
 </tr>
 </tbody>
-</table>
-<p>Name the endpoint types before using them in a map signature. The
-interpreter elaborates declarations in order. <code>show A;</code>
-prints the computed object, <code>show f;</code> prints the table,
-<code>typeof f;</code> prints its signature, and <code>equal f,g;</code>
-decides equality of parallel arrows. Use semicolons after declarations,
-observations and individual rows. A name with punctuation or spaces can
-be written as a quoted string. A line comment starts with
-<code>--</code>.</p>
+</table></div>
+<p>For a table, name the endpoint types before using them in a map
+signature. The interpreter elaborates declarations in order.
+<code>show A;</code> prints the computed object, <code>show f;</code>
+prints the table, <code>typeof f;</code> prints its signature, and
+<code>equal f,g;</code> decides equality of parallel arrows. Use
+semicolons after declarations, observations and individual rows. A name
+with punctuation or spaces can be written as a quoted string. A line
+comment starts with <code>--</code>.</p>
 <p>From this folder,
 <code>cabal run exe:p-klei -- examples/function.riet</code> runs the
 example. The Haskell module <code>PKlei</code> runs the whole language
@@ -618,5 +920,5 @@ with <code>run</code>. Its <code>readProgram</code> and
 presentation with the table compilers. The parser, elaborator and table
 operations are described in the <a href="../../guide/kernel/index.html">implementation notes</a>.</p>
 </article>
-<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a href="https://github.com/flnlucatelli/POINT">P-KLEI on GitHub</a></footer></main></div>
+<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a class="lab-return" href="/lab/p-klei/about/index.html">About P-KLEI</a></footer></main></div>
 </body></html>

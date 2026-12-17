@@ -110,8 +110,8 @@ summary{cursor:pointer}
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="head"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">p</span> P-KLEI studio</a><a class="source-link" href="../../point/">P-KLEI playground</a></div></header>
 <div class="shell"><nav class="rail" aria-label="Studio navigation"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav><main id="main"><details class="nav-mobile"><summary>Studio pages</summary><nav aria-label="Browse studio"><h2>Playgrounds</h2><a href="../../point/index.html">P-KLEI</a><a href="../../base/index.html">PBase</a><a href="../../fam/index.html">PFam</a><h2>Transformations</h2><a href="../../fam/from-point/index.html">Split an idempotent</a><a href="../../point/from-fam/index.html">Realise a family</a><a href="../../base/projection/index.html">Project to the base</a><a href="../../fam/from-base/index.html">Include a copower</a><h2>Syntax and semantics</h2><a href="../../reference/point/index.html">P-KLEI</a><a href="../../reference/base/index.html">PBase</a><a href="../../reference/fam/index.html">PFam</a><h2>Notes</h2><a href="../../guide/background/index.html">Mathematical background</a><a href="../../guide/implementation/index.html">Haskell implementation</a><a href="../../guide/maps/index.html">Translations</a></nav></details><p class="category">Language guide</p><h1>PFam language guide</h1><p class="reference-actions"><a href="../../fam/index.html">Open PFam playground</a> · <a href="../../reference/fam/index.html">Syntax and semantics</a></p><article>
-<p>PFam interprets types as finite families of finite pointed sets, with
-the direction maps pointing backwards. An object
+<p>PFam interprets types as families of pointed sets, with the direction
+maps pointing backwards. An object
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>,</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(I,A_i)</annotation></semantics></math>
 assigns a separate pointed set
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>i</mi></msub><annotation encoding="application/x-tex">A_i</annotation></semantics></math>
@@ -133,31 +133,60 @@ arrow call : Door -&gt; Bell = {
 };
 run call(shut; tap);
 run call(open; tap);</code></pre>
-<p>The answers are <code>ring; *</code> and <code>ring; push</code>. The
-fibre of <code>shut</code> contains its basepoint and has no other
-directions. Its table cannot send <code>tap</code> anywhere else. Both
-queries accept the distinguished direction <code>*</code> at
-<code>ring</code>, whose image must also be <code>*</code>. A table
-lists only the images of the non-base target directions, in their
-declared order. The checker verifies totality on positions, pointedness
-by construction, row lengths and fibre membership.</p>
+<p>The answers are <code>point = ring, direction = *</code> and
+<code>point = ring, direction = push</code>. The fibre of
+<code>shut</code> contains its basepoint and has no other directions.
+Its table cannot send <code>tap</code> anywhere else. Both queries
+accept the distinguished direction <code>*</code> at <code>ring</code>,
+whose image must also be <code>*</code>. A table lists only the images
+of the non-base target directions, in their declared order. The checker
+verifies totality on positions, pointedness by construction, row lengths
+and fibre membership.</p>
 <p>When two fibres have the same description, I can name the set of
 their non-base elements once. In
 <code>set D = {hit}; type A = {0 : D; 1 : []; 2 : D;};</code> the two
 outer fibres each have two elements, with just one at the middle
-position. I can also write <code>Fin[2]</code> for the two labels
+position. I can also write <code>[[0..1]]</code> for the two labels
 <code>0</code> and <code>1</code>. I make these declarations directly in
 PFam.</p>
+<h2 id="a-fibre-of-indices-at-each-list">A fibre of indices at each
+list</h2>
+<p>Which directions do I have at the list <code>[10,20]</code>? I have
+its indices 0 and 1 and the distinguished element <code>*</code>. At
+<code>[]</code> I have only <code>*</code>. I can specify this family
+for all lengths in one declaration.</p>
+<pre class="text"><code>type L[a] = ([a], xs =&gt; indices(xs)*);
+arrow fused : L[a] -&gt; L[a] = take(2) . reverse;
+
+run fused([10,20,30,40,50]; 0);
+run fused([10,20,30,40,50]; 1);
+run fused([]; *);</code></pre>
+<p>The first two calls give the point <code>[50, 40]</code> and
+directions <code>4</code> and <code>3</code>. Asking about index 2 at
+this output would be ill-typed in this family. The third call gives
+<code>[]</code> and <code>*</code>. This is the family I get by
+splitting the list projector of P-KLEI.</p>
+<p>I can also declare <code>type C[a] = ([a], xs =&gt; Nat*);</code>. In
+this constant family every natural number is available at every list. <a href="../../guide/maps/index.html#lists-at-every-length">Including the PBase
+object</a> gives this family. I can use
+<code>arrow pick : C[a] -&gt; C[a] = take(2) . reverse;</code> here.
+Then <code>run pick([10,20,30,40,50]; 2);</code> is a valid query and
+returns direction <code>*</code>.</p>
+<p>For both families, <code>origins</code> and <code>important</code>
+inspect the actual entries of the output. For instance,
+<code>origins fused(5);</code> gives <code>[4, 3]</code> and
+<code>important fused(5);</code> gives <code>[[3, 4]]</code>.</p>
 <h2 id="products-sums-and-function-types">Products, sums and function
 types</h2>
-<p>Form the terminal and initial objects with <code>unit</code> and
-<code>empty</code>. <code>product(A,B)</code> pairs positions and wedges
-their directions. <code>sum(A,B)</code> takes the disjoint union of
-positions with their individual fibres. Use <code>fst(A,B)</code>,
-<code>snd(A,B)</code>, <code>pair(f,g)</code>, <code>inl(A,B)</code>,
-<code>inr(A,B)</code> and <code>case(f,g)</code> for the corresponding
-maps. <code>terminal(A)</code> and <code>initial(B)</code> are the
-unique arrows to the terminal object and from the initial object.</p>
+<p>In a finite presentation, form the terminal and initial objects with
+<code>unit</code> and <code>empty</code>. <code>product(A,B)</code>
+pairs positions and wedges their directions. <code>sum(A,B)</code> takes
+the disjoint union of positions with their individual fibres. Use
+<code>fst(A,B)</code>, <code>snd(A,B)</code>, <code>pair(f,g)</code>,
+<code>inl(A,B)</code>, <code>inr(A,B)</code> and <code>case(f,g)</code>
+for the corresponding maps. <code>terminal(A)</code> and
+<code>initial(B)</code> are the unique arrows to the terminal object and
+from the initial object.</p>
 <p>A position of <code>exp(A,B)</code> is a map
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>,</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">m=(f,\alpha):A\to B</annotation></semantics></math>.
 The direction set there is
@@ -198,14 +227,16 @@ compares the result with the original map.</p>
 <h2 id="syntax-and-execution">Syntax and execution</h2>
 <p>Declare <code>type Alias = Earlier;</code> to name an existing
 presentation. <code>arrow h : A -&gt; C = f . g;</code> composes in
-right-to-left order; <code>identity[A]</code> is its ordinary identity.
-<code>run h(x; d);</code> computes a point, then acts on the supplied
-direction at that point. <code>show A;</code> and <code>show h;</code>
-print the complete family and the complete arrow. <code>typeof h;</code>
-displays the declared signature and <code>equal f,g;</code> decides
-equality of parallel arrows. Each declaration, query and row ends with a
-semicolon. For names with spaces or punctuation, use double quotes. A
-line comment starts with <code>--</code>.</p>
+right-to-left order. The ordinary identity at <code>A</code> is
+<code>identity[A]</code>. <code>run h(x; d);</code> computes a point,
+then acts on the supplied direction at that point. <code>show A;</code>
+and <code>show h;</code> print the family and the arrow. For a
+standalone finite arrow, include its endpoint declarations as well.
+<code>typeof h;</code> displays the declared signature. On finite tables
+<code>equal f,g;</code> decides equality of parallel arrows. Each
+declaration, query and row ends with a semicolon. For names with spaces
+or punctuation, use double quotes. A line comment starts with
+<code>--</code>.</p>
 <p>From this folder,
 <code>cabal run exe:pfam -- examples/function.tak</code> evaluates a
 function type. The Haskell module <code>PFam</code> exports
@@ -214,5 +245,5 @@ function type. The Haskell module <code>PFam</code> exports
 are described in the <a href="../../guide/kernel/index.html">implementation
 notes</a>.</p>
 </article>
-<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a href="https://github.com/flnlucatelli/POINT">P-KLEI on GitHub</a></footer></main></div>
+<footer class="project-links"><a class="lab-reference-link" href="/lab/references/index.html">References</a><a class="lab-return" href="/lab/p-klei/about/index.html">About P-KLEI</a></footer></main></div>
 </body></html>
